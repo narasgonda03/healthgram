@@ -34,7 +34,11 @@ const HealthGramHomePage = () => {
             time="July 5, 2025 at 1:06 PM· Lower Hutt City, New Zealand"
             calories={280}
             avgHR={145}
-            activityMap="/Assets/healthgram/lunch-run.png"
+            activityMap={[
+              '/Assets/healthgram/lunch-run.png',
+              '/Assets/healthgram/secondimage.png',
+              '/Assets/healthgram/lunch-run2.png',
+            ]}
             kudos={3}
             image="/Assets/healthgram/imagesecond.png"
             title="Lunch Run"
