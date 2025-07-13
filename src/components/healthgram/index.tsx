@@ -1,54 +1,23 @@
-import Sidebar from './sidebar';
-import MidContent from './midContent';
-import { ActivityCard } from './cards';
+import MainContentAndCards from './mainContent';
+import Profile from './profile';
+import SuggestionsList from './Suggestions';
 
 const HealthGramHomePage = () => {
   return (
     <>
-      <div className=" ml-12 flex flex-1 flex-col px-4 py-6">
-        <MidContent />
-      </div>
-      <div className="flex min-h-screen">
-        <Sidebar />
-        <div className="-ml-96 -mt-11 flex-1 px-4 py-6">
-          <ActivityCard
-            userName="Tushar Shendkar"
-            userAvatar="/Assets/user.svg"
-            time="Yesterday at 11:18 AM"
-            calories={300}
-            avgHR={150}
-            kudos={5}
-            image="/Assets/healthgram/imagethird.png"
-            title="Morning Ride"
-            comment={{
-              name: 'Ajay Supekar',
-              avatar: '/Assets/user.svg',
-              message: 'Great job!',
-              timeAgo: '2 hours ago',
-            }}
-          />
+      <div className="min-h-screen bg-[#F5F7FF] px-5 py-6">
+        <div className="flex flex-col lg:flex-row gap-7 w-full max-w-[1400px] mx-auto">
+          <div className="w-full lg:w-[422px] h-[407px] rounded-lg opacity-100">
+            <Profile />
+          </div>
 
-          <ActivityCard
-            userName="Ramesh Pawar"
-            userAvatar="/Assets/user.svg"
-            time="July 5, 2025 at 1:06 PM· Lower Hutt City, New Zealand"
-            calories={280}
-            avgHR={145}
-            activityMap={[
-              '/Assets/healthgram/lunch-run.png',
-              '/Assets/healthgram/secondimage.png',
-              '/Assets/healthgram/lunch-run2.png',
-            ]}
-            kudos={3}
-            image="/Assets/healthgram/imagesecond.png"
-            title="Lunch Run"
-            comment={{
-              name: 'Meena Jain',
-              avatar: '/Assets/user.svg',
-              message: 'Impressive ride!',
-              timeAgo: '1 hour ago',
-            }}
-          />
+          <div className="w-full lg:w-[500px] h-[2851px] flex flex-col gap-6 rounded-lg opacity-100">
+            <MainContentAndCards />
+          </div>
+
+          <div className="w-full lg:flex-1 hidden lg:block">
+            <SuggestionsList />
+          </div>
         </div>
       </div>
     </>

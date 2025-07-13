@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
 
@@ -12,17 +12,22 @@ export const AutoScrollingimage = ({ images }: Props) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const [sliderRef, instanceRef] = useKeenSlider({
-    loop: true,
+    loop: images.length > 1,
     slides: { perView: 1 },
     slideChanged(slider) {
       setCurrentSlide(slider.track.details.rel);
     },
-    created(slider) {
-      setInterval(() => {
-        slider.next();
-      }, 3000);
-    },
   });
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      instanceRef.current?.next();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [images.length, instanceRef]);
 
   return (
     <div className="w-full">
@@ -37,17 +42,20 @@ export const AutoScrollingimage = ({ images }: Props) => {
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-center space-x-2">
-        {images.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => instanceRef.current?.moveToIdx(idx)}
-            className={`h-2 w-2 rounded-full ${
-              idx === currentSlide ? 'bg-black' : 'bg-gray-400'
-            }`}
-          />
-        ))}
-      </div>
+
+      {images.length > 1 && (
+        <div className="mt-2 flex justify-center space-x-2">
+          {images.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => instanceRef.current?.moveToIdx(idx)}
+              className={`h-2 w-2 rounded-full ${
+                idx === currentSlide ? 'bg-black' : 'bg-gray-400'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

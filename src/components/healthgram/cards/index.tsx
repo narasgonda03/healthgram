@@ -5,11 +5,8 @@ type ActivityProps = {
   userName: string;
   userAvatar: string;
   time: string;
-  calories: number;
-  avgHR: number;
-  kudos: number;
-  image?: string;
-  title: string;
+  message: string;
+  Likes: number;
   activityMap?: string[];
   comment: {
     name: string;
@@ -22,55 +19,41 @@ export const ActivityCard = ({
   userName,
   userAvatar,
   time,
-  calories,
-  avgHR,
-  kudos,
-  image,
-  title,
+  message,
+  Likes,
+
   activityMap,
   comment,
 }: ActivityProps) => {
   return (
-    <div className="mx-auto mt-4 w-full max-w-xl space-y-4 rounded-xl bg-white p-6 shadow-md">
+    <div className="w-full mt-2 space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
         <img
           src={userAvatar}
           alt={userName}
-          className="h-14 w-14 rounded-full"
+          className="h-[38px] w-[38px] rounded-full"
         />
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
           <p className="text-sm text-gray-500">{time}</p>
         </div>
       </div>
-      {image && (
-        <div className="flex items-center gap-2">
-          <img src={image} alt="activity" className="h-16 w-16 object-cover" />
-          <p className="text-xl font-semibold hover:text-blue-500">{title}</p>
-        </div>
-      )}
-      <div className="grid grid-cols-3 gap-4 text-center text-sm">
-        <div>
-          <p className="font-medium">Time</p>
-          <p className="text-gray-700">1h 0m</p>
-        </div>
-        <div>
-          <p className="font-medium">Cal</p>
-          <p className="text-gray-700">{calories} Cal</p>
-        </div>
-        <div>
-          <p className="font-medium">Avg HR</p>
-          <p className="text-gray-700">{avgHR} bpm</p>
-        </div>
-      </div>
 
       {activityMap && activityMap.length > 0 && (
         <AutoScrollingimage images={activityMap} />
       )}
+
+      <p className="text-base text-gray-900">
+        <span className="font-semibold hover:text-blue-500 mr-2">
+          {userName}
+        </span>
+        {message}
+      </p>
+
       <div className="text-sm text-gray-700 flex justify-between items-center">
-        <p>{kudos} kudos · 1 comment</p>
+        <p>{Likes} Likes · 1 comment</p>
       </div>
-      <div className="flex justify-around text-sm text-gray-600 border-t pt-2">
+      <div className="flex justify-around text-sm text-gray-600 ">
         <div className="flex items-center gap-2 hover:text-black cursor-pointer p-2 rounded-md hover:bg-gray-100 transition">
           <ThumbsUp className="h-5 w-5" />
           <span>Like</span>
@@ -89,8 +72,8 @@ export const ActivityCard = ({
         </div>
       </div>
 
-      <div className="border-t pt-4">
-        <div className="flex space-x-3 mb-4">
+      <div className="border-t ">
+        <div className="flex space-x-3 ">
           <img
             src={comment.avatar}
             alt={comment.name}
