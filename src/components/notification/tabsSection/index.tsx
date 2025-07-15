@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import FollowsList from '../followsList';
+import LikesCommentsList from '../likesCommentsList';
 
 export default function TabsSection() {
   const [activeTab, setActiveTab] = useState<'Follows' | 'Likes/Comments'>(
@@ -10,7 +11,7 @@ export default function TabsSection() {
 
   return (
     <div className="w-full md:w-2/9">
-      <h2 className="block md:hidden text-center text-lg font-semibold mb-4">
+      <h2 className="block md:hidden text-center text-lg font-semibold">
         Notification
       </h2>
 
@@ -32,7 +33,7 @@ export default function TabsSection() {
 
       {activeTab === 'Follows' && <FollowsList />}
       {activeTab === 'Likes/Comments' && (
-        <div className="p-4 text-gray-500">No data available.</div>
+        <div><LikesCommentsList/></div>
       )}
     </div>
   );

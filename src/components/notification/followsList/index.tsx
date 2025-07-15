@@ -8,7 +8,7 @@ const dummyFollowers = Array(8).fill({
 
 export default function FollowsList() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       {dummyFollowers.map((follower, index) => (
         <FollowerCard key={index} {...follower} />
       ))}
