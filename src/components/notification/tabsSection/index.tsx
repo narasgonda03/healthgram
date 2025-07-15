@@ -33,7 +33,9 @@ export default function TabsSection() {
 
       {activeTab === 'Follows' && <FollowsList />}
       {activeTab === 'Likes/Comments' && (
-        <div><LikesCommentsList/></div>
+        <div>
+          <LikesCommentsList />
+        </div>
       )}
     </div>
   );
