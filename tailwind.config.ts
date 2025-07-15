@@ -1,6 +1,4 @@
 import type { Config } from 'tailwindcss';
-// import tailwindcssAnimate from 'tailwindcss-animate';
-// import tailwindScrollbarHide from 'tailwind-scrollbar-hide';
 
 const config: Config = {
   darkMode: ['class'],
@@ -118,6 +116,5 @@ const config: Config = {
       },
     },
   },
-  // plugins: [tailwindcssAnimate, tailwindScrollbarHide],
 };
 export default config;
