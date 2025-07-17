@@ -1,4 +1,5 @@
 import HealthGramHomePage from '@/components/healthgram';
+import React from 'react';
 
 export default function Home() {
   return (
