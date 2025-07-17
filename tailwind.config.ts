@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
-// import tailwindcssAnimate from 'tailwindcss-animate';
-// import tailwindScrollbarHide from 'tailwind-scrollbar-hide';
+import tailwindcssAnimate from 'tailwindcss-animate';
+import tailwindScrollbarHide from 'tailwind-scrollbar-hide';
 
 const config: Config = {
   darkMode: ['class'],
@@ -60,6 +60,8 @@ const config: Config = {
         warning: {
           '100': '#FFF5D6',
         },
+        hfpBlue: '#2d2a8f',
+        hfpLight: '#e4e1fb',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -118,6 +120,6 @@ const config: Config = {
       },
     },
   },
-  // plugins: [tailwindcssAnimate, tailwindScrollbarHide],
+  plugins: [tailwindcssAnimate, tailwindScrollbarHide],
 };
 export default config;
