@@ -56,6 +56,8 @@ const config: Config = {
           '500': '#DBDCFF',
           '600': '#313399',
           '700': '#2E294A',
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
         },
         warning: {
           '100': '#FFF5D6',
@@ -72,23 +74,108 @@ const config: Config = {
         sans: ['var(--font-inter)', 'sans-serif'],
       },
       fontSize: {
-        'heading-1': ['1.25rem', { fontWeight: '500' }],
-        'desktop-heading-1': ['1.75rem', { fontWeight: '500' }],
-        'heading-2': ['1rem', { fontWeight: '400' }],
-        'heading-4': ['2rem', { fontWeight: '500' }],
-        'heading-2-medium': ['1rem', { fontWeight: '500' }],
-        'desktop-heading-2': ['1rem', { fontWeight: '400' }],
-        'desktop-heading-2-medium': ['1rem', { fontWeight: '500' }],
-        'heading-3': ['0.875rem', { fontWeight: '400' }],
-        'desktop-heading-3': ['1.25rem', { fontWeight: '500' }],
-        'heading-3-light': ['0.875rem', { fontWeight: '300' }],
-        'heading-3-medium': ['0.875rem', { fontWeight: '500' }],
-        description: ['0.75rem', { fontWeight: '400' }],
-        'desktop-description': ['1rem', { fontWeight: '400' }],
-        title: ['0.5rem', { fontWeight: '400' }],
-        'title-medium': ['0.5rem', { fontWeight: '500' }],
-        'desktop-title': ['1.25rem', { fontWeight: '400' }],
-        'desktop-title-medium': ['1.25rem', { fontWeight: '500' }],
+        'heading-1': [
+          '1.25rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'desktop-heading-1': [
+          '1.75rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'heading-2': [
+          '1rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'heading-4': [
+          '2rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'heading-2-medium': [
+          '1rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'desktop-heading-2': [
+          '1rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'desktop-heading-2-medium': [
+          '1rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'heading-3': [
+          '0.875rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'desktop-heading-3': [
+          '1.25rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'heading-3-light': [
+          '0.875rem',
+          {
+            fontWeight: '300',
+          },
+        ],
+        'heading-3-medium': [
+          '0.875rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        description: [
+          '0.75rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'desktop-description': [
+          '1rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        title: [
+          '0.5rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'title-medium': [
+          '0.5rem',
+          {
+            fontWeight: '500',
+          },
+        ],
+        'desktop-title': [
+          '1.25rem',
+          {
+            fontWeight: '400',
+          },
+        ],
+        'desktop-title-medium': [
+          '1.25rem',
+          {
+            fontWeight: '500',
+          },
+        ],
       },
       keyframes: {
         'accordion-down': {
