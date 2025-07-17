@@ -10,19 +10,19 @@ export default function TabsSection() {
   );
 
   return (
-    <div className="w-full md:w-2/9">
-      <h2 className="block md:hidden text-center text-lg font-semibold">
+    <div className="md:w-2/9 w-full">
+      <h2 className="block text-center text-lg font-semibold md:hidden">
         Notification
       </h2>
 
-      <div className="flex border-b border-gray-300 mb-4">
+      <div className="mb-4 flex border-b border-gray-300">
         {['Follows', 'Likes/Comments'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab as 'Follows' | 'Likes/Comments')}
-            className={`py-2 px-4 font-medium ${
+            className={`px-4 py-2 font-medium ${
               activeTab === tab
-                ? 'text-blue-600 border-b-2 border-blue-600'
+                ? 'border-b-2 border-blue-600 text-blue-600'
                 : 'text-gray-500'
             }`}
           >

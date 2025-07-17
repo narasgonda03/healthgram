@@ -8,7 +8,7 @@ type Props = {
 
 export default function FollowerCard({ name, image, time }: Props) {
   return (
-    <div className="bg-white shadow rounded-lg p-3 flex items-center justify-between">
+    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
       <div className="flex items-center gap-3">
         <Image
           src={image}
@@ -18,17 +18,17 @@ export default function FollowerCard({ name, image, time }: Props) {
           className="rounded-full object-cover"
         />
         <div className="text-sm">
-          <p className="font-semibold ">
+          <p className="font-semibold">
             {name}
-            <span className="text-gray-800 font-medium">
+            <span className="font-medium text-gray-800">
               {' '}
               started following you.{' '}
             </span>
-            <span className="text-gray-500 font-medium">{time}</span>
+            <span className="font-medium text-gray-500">{time}</span>
           </p>
         </div>
       </div>
-      <button className="bg-[#4d4ee2] text-white px-4 py-1 rounded-full text-sm">
+      <button className="rounded-full bg-[#4d4ee2] px-4 py-1 text-sm text-white">
         Following
       </button>
     </div>
