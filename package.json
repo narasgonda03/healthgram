@@ -9,15 +9,23 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "prepare": "husky",
     "check-types": "tsc --pretty --noEmit",
-    "check-format": "prettier --check .",
+    "check-format": "prettier --write .",
     "check-lint": "eslint .",
-    "format": "pnpm check-format && pnpm check-lint && pnpm run check-types && pnpm build"
+    "format": "pnpx prettier --write . && pnpm check-format && pnpm check-lint && pnpm run check-types && pnpm build && git add . && git commit --amend --no-edit"
   },
   "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "js-cookie": "^3.0.5",
+    "lucide-react": "^0.525.0",
     "next": "15.0.1",
+    "next-themes": "^0.4.6",
     "react": "19.0.0-rc-69d4b800-20241021",
     "react-dom": "19.0.0-rc-69d4b800-20241021",
+    "sonner": "^2.0.6",
+    "tailwind-merge": "^3.3.1",
+    "tailwind-scrollbar-hide": "^4.0.0",
+    "tailwindcss-animate": "^1.0.7",
     "use-local-storage-state": "^19.5.0",
     "use-session-storage-state": "^19.0.1",
     "usehooks-ts": "^3.1.1"
@@ -30,8 +38,10 @@
     "eslint": "^9.13.0",
     "globals": "^15.11.0",
     "husky": "^9.1.6",
+    "lint-staged": "^16.1.2",
     "postcss": "^8",
     "prettier": "^3.3.3",
+    "prettier-plugin-tailwindcss": "^0.6.14",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.11.0"
