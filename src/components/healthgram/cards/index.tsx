@@ -123,7 +123,7 @@ export const ActivityCard = ({
             />
             <button
               onClick={addComment}
-              className="bg-[#3E2ED1] text-white px-4 py-1 rounded-3xl text-sm"
+              className="bg-[#3E2ED1] text-white px-4 py-1 rounded-3xl text-xm"
             >
               Post
             </button>
@@ -132,86 +132,115 @@ export const ActivityCard = ({
       )}
 
       <div className="border-t pt-2">
-        {comments.map((c, i) => (
-          <div key={i} className="flex space-x-3 mb-4">
-            <img
-              src={userAvatar}
-              alt={c.author}
-              className="h-8 w-8 rounded-full"
-            />
-            <div className="w-full">
-              <div className="flex items-center justify-between text-sm">
-                <p className="font-medium hover:text-blue-500">{c.author}</p>
-                <span className="text-gray-700 text-xs">{c.time}</span>
-              </div>
-              <p className="text-sm text-gray-700">{c.message}</p>
-
-              <div className="flex items-center gap-4 mt-1 text-xs text-gray-600">
-                <button
-                  onClick={() => toggleCommentLike(c.id)}
-                  className={`flex items-center gap-1 hover:text-blue-600 ${
-                    likedComments[c.id] ? 'text-blue-600' : ''
-                  }`}
-                >
-                  <ThumbsUp className="h-4 w-4" />
-                  <span>Like</span>
-                </button>
-
-                <button
-                  onClick={() => setReplyToId(c.id)}
-                  className="flex items-center gap-1 hover:text-blue-500"
-                >
-                  <Reply className="h-4 w-4" />
-                  <span>Reply</span>
-                </button>
-              </div>
-
-              {replyToId === c.id && (
-                <div className="mt-2 flex gap-2 items-center">
-                  <img
-                    src={userAvatar}
-                    alt="you"
-                    className="h-6 w-6 rounded-full"
-                  />
-                  <input
-                    type="text"
-                    value={replyInput}
-                    onChange={(e) => setReplyInput(e.target.value)}
-                    className="border p-1 px-3 rounded-xl text-sm w-full"
-                    placeholder="Write a reply..."
-                  />
-                  <button
-                    onClick={addReply}
-                    className="text-white bg-[#3E2ED1] text-xs px-4 py-1 rounded-xl"
-                  >
-                    Reply
-                  </button>
+        {!showComments ? (
+          comments.length > 0 && (
+            <div className="flex space-x-3 mb-2">
+              <img
+                src={userAvatar}
+                alt="latest-comment"
+                className="h-8 w-8 rounded-full"
+              />
+              <div className="w-full">
+                <div className="flex justify-between text-sm">
+                  <p className="font-medium hover:text-blue-500">
+                    {comments[comments.length - 1].author}
+                  </p>
+                  <span className="text-xs text-gray-500">
+                    {comments[comments.length - 1].time}
+                  </span>
                 </div>
-              )}
-
-              {c.replies?.map((reply) => (
-                <div key={reply.id} className="flex mt-2 ml-6 space-x-2">
-                  <img
-                    src={userAvatar}
-                    alt="reply"
-                    className="h-7 w-7 rounded-full"
-                  />
-                  <div>
-                    <div className="flex justify-between text-sm">
-                      <p className="font-medium hover:text-blue-500">
-                        {reply.author}
-                      </p>
-                      <span className="text-xs ml-1 text-gray-500">
-                        {reply.time}
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-700">{reply.message}</p>
-                  </div>
-                </div>
-              ))}
+                <p className="text-sm text-gray-700">
+                  {comments[comments.length - 1].message}
+                </p>
+              </div>
             </div>
+          )
+        ) : (
+          <div className="max-h-60 overflow-y-auto pr-2 space-y-4">
+            {comments.map((c, i) => (
+              <div key={i} className="flex space-x-3">
+                <img
+                  src={userAvatar}
+                  alt={c.author}
+                  className="h-8 w-8 rounded-full"
+                />
+                <div className="w-full">
+                  <div className="flex items-center justify-between text-sm">
+                    <p className="font-medium hover:text-blue-500">
+                      {c.author}
+                    </p>
+                    <span className="text-gray-700 text-xs">{c.time}</span>
+                  </div>
+                  <p className="text-sm text-gray-700">{c.message}</p>
+
+                  <div className="flex items-center gap-4 mt-1 text-xs text-gray-600">
+                    <button
+                      onClick={() => toggleCommentLike(c.id)}
+                      className={`flex items-center gap-1 hover:text-blue-600 ${
+                        likedComments[c.id] ? 'text-blue-600' : ''
+                      }`}
+                    >
+                      <ThumbsUp className="h-4 w-4" />
+                      <span>Like</span>
+                    </button>
+
+                    <button
+                      onClick={() => setReplyToId(c.id)}
+                      className="flex items-center gap-1 hover:text-blue-500"
+                    >
+                      <Reply className="h-4 w-4" />
+                      <span>Reply</span>
+                    </button>
+                  </div>
+
+                  {replyToId === c.id && (
+                    <div className="mt-2 flex gap-2 items-center">
+                      <img
+                        src={userAvatar}
+                        alt="you"
+                        className="h-6 w-6 rounded-full"
+                      />
+                      <input
+                        type="text"
+                        value={replyInput}
+                        onChange={(e) => setReplyInput(e.target.value)}
+                        className="border p-1 px-3 rounded-xl text-sm w-full"
+                        placeholder="Write a reply..."
+                      />
+                      <button
+                        onClick={addReply}
+                        className="text-white bg-[#3E2ED1] text-xs px-4 py-1 rounded-xl"
+                      >
+                        Reply
+                      </button>
+                    </div>
+                  )}
+
+                  {c.replies?.map((reply) => (
+                    <div key={reply.id} className="flex mt-2 ml-6 space-x-2">
+                      <img
+                        src={userAvatar}
+                        alt="reply"
+                        className="h-7 w-7 rounded-full"
+                      />
+                      <div>
+                        <div className="flex justify-between text-sm">
+                          <p className="font-medium hover:text-blue-500">
+                            {reply.author}
+                          </p>
+                          <span className="text-xs ml-1 text-gray-500">
+                            {reply.time}
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-700">{reply.message}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
