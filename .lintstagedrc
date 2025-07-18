@@ -1,0 +1,7 @@
+'*.{js,mjs,cjs,ts,tsx}':
+  - prettier --write
+  - eslint . --fix
+  - git add
+'*.{json,md,yml}':
+  - prettier --write
+  - git add
