@@ -156,7 +156,7 @@ export const ActivityCard = ({
             </div>
           )
         ) : (
-          <div className="max-h-60 overflow-y-auto pr-2 space-y-4">
+          <div className="max-h-60 overflow-y-auto pr-2 space-y-4 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
             {comments.map((c, i) => (
               <div key={i} className="flex space-x-3">
                 <img
