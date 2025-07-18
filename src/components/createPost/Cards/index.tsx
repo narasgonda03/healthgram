@@ -8,7 +8,7 @@ export default function CreatePostCard() {
     distanceUnit: 'kilometers',
     elevation: '',
     elevationUnit: 'meters',
-    duration: { hr: '', min: '', sec: '' },
+    duration: { hr: '01', min: '00', sec: '00' },
     sport: 'Run',
     date: '',
     time: '',
@@ -35,6 +35,7 @@ export default function CreatePostCard() {
     { id: 'commute', label: 'Commute' },
     { id: 'treadmill', label: 'Treadmill' },
   ];
+
   // eslint-disable-next-line no-undef
   const handleChange = (
     e: React.ChangeEvent<
@@ -42,7 +43,6 @@ export default function CreatePostCard() {
     >
   ) => {
     const { name, value } = e.target;
-
     if (name === 'hr' || name === 'min' || name === 'sec') {
       setForm((prev) => ({
         ...prev,
@@ -56,27 +56,24 @@ export default function CreatePostCard() {
     }
   };
 
+  const [date, setDate] = useState('2025-07-17');
+  const [time, setTime] = useState('21:50');
+  const [duration, setDuration] = useState({ hr: '01', min: '00', sec: '00' });
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const handleCheckbox = (section: string) => {
-    setForm((prev) => ({
-      ...prev,
-      [section]: {},
-    }));
-  };
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6">Upload Post</h1>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+    <div className="w-4/5 mx-auto p-6">
+      <h1 className="text-3xl font-bold mb-6">Upload Post</h1>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
         <div>
-          <label className="block text-sm font-medium">Distance</label>
-          <div className="flex">
+          <label className="block text-sm font-medium py-1">Distance</label>
+          <div className="flex flex-auto ">
             <input
               type="text"
               name="distance"
               value={form.distance}
               onChange={handleChange}
-              className="border rounded-l px-3 py-2 w-full"
+              className="border rounded-l px-3 py-2"
             />
             <select
               name="distanceUnit"
@@ -90,49 +87,63 @@ export default function CreatePostCard() {
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium">Duration</label>
-          <div className="grid grid-cols-3 text-gray-900 gap-1">
-            <input
-              type="text"
-              name="hr"
-              value={form.duration.hr}
-              onChange={handleChange}
-              placeholder="01"
-              className="border px-2 py-2 text-center"
-            />
-            <input
-              type="text"
-              name="min"
-              value={form.duration.min}
-              onChange={handleChange}
-              placeholder="00"
-              className="border px-2 py-2 text-center"
-            />
-            <input
-              type="text"
-              name="sec"
-              value={form.duration.sec}
-              onChange={handleChange}
-              placeholder="00"
-              className="border px-2 py-2 text-center"
-            />
+          <label className="block text-sm font-medium py-1">Duration</label>
+          <div className="flex border border-gray-300 text-center">
+            <div className="flex items-center border-r border-gray-300 px-3 py-2">
+              <input
+                type="text"
+                value={duration.hr}
+                onChange={(e) =>
+                  setDuration({ ...duration, hr: e.target.value })
+                }
+                className="w-full text-center outline-none"
+                placeholder="00"
+              />
+              <span className="text-sm text-gray-400 ml-1">hr</span>
+            </div>
+            <div className="flex items-center border-r border-gray-300 px-3 py-2">
+              <input
+                type="text"
+                value={duration.min}
+                onChange={(e) =>
+                  setDuration({ ...duration, min: e.target.value })
+                }
+                className="w-full text-center outline-none"
+                placeholder="00"
+              />
+              <span className="text-sm text-gray-400">min</span>
+            </div>
+            <div className="flex items-center px-3 py-2 ">
+              <input
+                type="text"
+                value={duration.sec}
+                onChange={(e) =>
+                  setDuration({ ...duration, sec: e.target.value })
+                }
+                className="w-full text-center outline-none"
+                placeholder="00"
+              />
+              <span className="text-sm text-gray-400 ml-1">s</span>
+            </div>
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium">Elevation</label>
-          <div className="flex">
+          <label className="block text-sm font-medium px-4 py-1">
+            Elevation
+          </label>
+          <div className="flex flex-auto px-4">
             <input
               type="text"
               name="elevation"
               value={form.elevation}
               onChange={handleChange}
-              className="border rounded-l px-3 py-2 w-full"
+              className="border rounded-l px-4 py-2 "
             />
             <select
               name="elevationUnit"
               value={form.elevationUnit}
               onChange={handleChange}
-              className="border border-l-0 rounded-r px-2 py-2"
+              className="border border-l-0 rounded-r px-4 py-2"
             >
               <option>meters</option>
               <option>feet</option>
@@ -140,16 +151,15 @@ export default function CreatePostCard() {
           </div>
         </div>
       </div>
-
-      <hr className="my-6" />
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <hr className="my-6 bg-black" />
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-4">
         <div>
           <label className="block text-sm font-medium">Sport</label>
           <select
             name="sport"
             value={form.sport}
             onChange={handleChange}
-            className="border rounded px-3 py-2 w-full"
+            className="border rounded px-1 py-2 w-full"
           >
             <option>Run</option>
             <option>Ride</option>
@@ -157,25 +167,20 @@ export default function CreatePostCard() {
           </select>
         </div>
 
-        <div className="flex gap-2">
-          <div className="flex-1">
-            <label className="block text-sm font-medium">Date</label>
+        <div className="">
+          <label className="block text-sm font-medium">Date & Time</label>
+          <div className="flex border border-gray-300 overflow-hidden w-fit">
             <input
               type="date"
-              name="date"
-              value={form.date}
-              onChange={handleChange}
-              className="border rounded px-3 py-2 w-full"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="px-1 py-1 border-r border-gray-300 outline-none"
             />
-          </div>
-          <div className="flex-1">
-            <label className="block text-sm font-medium">Time</label>
             <input
               type="time"
-              name="time"
-              value={form.time}
-              onChange={handleChange}
-              className="border rounded px-3 py-2 w-full"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+              className="px-1 py-1 outline-none"
             />
           </div>
         </div>
@@ -193,22 +198,16 @@ export default function CreatePostCard() {
           />
         </div>
       </div>
-      <div className="mb-6">
-        <label className="block text-sm font-medium">Description</label>
-        <div className="grid md:grid-cols-2 ">
-          <textarea
-            name="description"
-            value={form.description}
-            onChange={handleChange}
-            rows={4}
-            placeholder="How'd it go? Share more about your activity and use @ to tag someone."
-            className="border rounded px-3 py-2 w-full"
-          />
-        </div>
+      <div className="space-y-2">
+        <label className="block font-medium">Description</label>
+        <textarea
+          placeholder="How'd it go? Share more about your activity and use @ to tag someone."
+          className="w-1/2 border border-gray-300 rounded px-3 py-2 h-28"
+        />
       </div>
       <hr className="my-6" />
       <div className="max-w-screen-xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 ">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4 ">
           <div>
             <label className="block text-sm font-medium mb-1">
               Type of Run
@@ -218,7 +217,7 @@ export default function CreatePostCard() {
               value={form.typeOfRun}
               onChange={(e) => setForm({ ...form, typeOfRun: e.target.value })}
             >
-              <option value="">Select</option>
+              <option value=""></option>
               <option value="race">Race</option>
               <option value="long">Long</option>
               <option value="tempo">Tempo</option>
@@ -226,17 +225,17 @@ export default function CreatePostCard() {
           </div>
 
           <div>
-            <h2 className="font-normal mb-2">Tags</h2>
+            <h2 className="block text-sm font-medium mb-1">Tags</h2>
             <div className="flex gap-4">
               {tags.map((tag) => (
                 <label
                   key={tag.id}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md border border-gray-300 text-sm font-medium cursor-pointer
-              ${selectedTag === tag.id ? 'bg-gray-100' : ''}
+                  className={`flex items-center gap-2 px-2 py-2 rounded-md border border-gray-500 text-sm font-medium cursor-pointer
+              ${selectedTag === tag.id ? 'bg-gray-400' : ''}
             `}
                   style={{
                     clipPath:
-                      'polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%)',
+                      'polygon(10% 0, 100% 10, 100% 100%, 10% 100%, 0 50%)',
                   }}
                 >
                   <input
@@ -252,23 +251,6 @@ export default function CreatePostCard() {
               ))}
             </div>
           </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">Shoes</label>
-            <div className="flex gap-2">
-              <select
-                className="border w-full rounded px-3 py-2"
-                value={form.shoes}
-                onChange={(e) => setForm({ ...form, shoes: e.target.value })}
-              >
-                <option>No Shoes</option>
-                <option>Nike Zoom</option>
-                <option>Adidas Ultraboost</option>
-              </select>
-              <button className="text-blue-600 text-sm font-medium">
-                + New Shoes
-              </button>
-            </div>
-          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           <div>
@@ -282,38 +264,6 @@ export default function CreatePostCard() {
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Perceived Exertion
-            </label>
-            <div className="flex flex-initial gap-2">
-              <p className="text-sm mb-1">How did that activity feel?</p>
-              <input
-                type="range"
-                min={0}
-                max={10}
-                value={form.perceivedEffort}
-                onChange={(e) =>
-                  setForm({ ...form, perceivedEffort: Number(e.target.value) })
-                }
-                className="w-full"
-              />
-              <div className="flex justify-between text-sm text-gray-500 mt-1">
-                <span>Easy</span>
-                <span>Moderate</span>
-                <span>Max Effort</span>
-              </div>
-              <p className="text-xs text-gray-600 mt-3">
-                <strong>What is Perceived Exertion?</strong>
-                <p>
-                  {' '}
-                  Perceived Exertion is how hard your workout felt overall. It
-                  helps track how your body is responding. It can be used
-                  instead of heart rate data.
-                </p>
-              </p>
-            </div>
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -338,34 +288,101 @@ export default function CreatePostCard() {
               </div>
             </div>
           </div>
-          <div>
-            <label className="block text-sm font-semibold mb-2">
-              Hidden Details
+        </div>
+        <div className="p-2 max-w-4xl mx-auto">
+          <div className="mb-6">
+            <label
+              htmlFor="shoes"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Shoes
             </label>
-            <div className="space-y-2">
-              {['startTime', 'calories', 'pace'].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={
-                      form.hiddenDetails[
-                        item as keyof typeof form.hiddenDetails
-                      ]
-                    }
-                    onChange={() => handleCheckbox('hiddenDetails')}
-                  />
-                  <label className="text-sm">
-                    {item
-                      .split(/(?=[A-Z])/)
-                      .join(' ')
-                      .replace(/\b\w/g, (l) => l.toUpperCase())}
-                  </label>
-                </div>
-              ))}
+            <div className="flex items-center space-x-2">
+              <select
+                id="shoes"
+                name="shoes"
+                className="mt-1 block w-60 rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              >
+                <option>No Shoes</option>
+              </select>
+              <button className="text-blue-600 hover:underline text-sm">
+                + New Shoes
+              </button>
+            </div>
+          </div>
+          <div className="mb-6">
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-gray-700">
+                Perceived Exertion
+                <span className="text-gray-400 text-xs px-3 cursor-pointer">
+                  ⓘ
+                </span>
+              </label>
+            </div>
+            <p className="mt-2 text-sm text-gray-600">
+              How did that activity feel?
+            </p>
+            <div className="mt-3">
+              <input
+                type="range"
+                min="1"
+                max="10"
+                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+              />
+              <div className="flex justify-between text-xs text-gray-500 mt-1">
+                <span>Easy</span>
+                <span>Moderate</span>
+                <span>Max Effort</span>
+              </div>
+            </div>
+            <div className="mt-4 p-4 bg-gray-100 rounded-md text-sm text-gray-700">
+              <strong className="block font-semibold mb-1">
+                What Is Perceived Exertion?
+              </strong>
+              <p>
+                Perceived Exertion is how hard your workout felt overall. Add it
+                to your activities to track how your body is responding to your
+                training. Perceived Exertion can also be used in place of heart
+                rate data with subscription features, so you can better
+                understand how your fitness is trending over time.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-gray-700">
+                Hidden Details
+                <span className="text-gray-400 text-xs cursor-pointer px-2">
+                  ⓘ
+                </span>
+              </label>
+            </div>
+            <div className="mt-3 space-y-2">
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Start Time</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Calories</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Pace</span>
+              </label>
             </div>
           </div>
         </div>
-        <div className="flex gap-4 pt-4">
+        <div className="flex gap-4 max-2xl pt-4">
           <button className="bg-blue-700 text-white px-5 py-2 rounded">
             Create
           </button>
