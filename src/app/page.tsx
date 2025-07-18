@@ -1,10 +1,10 @@
-import NotificationPage from '@/components/notification';
+import HealthGramHomePage from '@/components/healthgram';
 import React from 'react';
 
 export default function Home() {
   return (
     <div>
-      <NotificationPage />
+      <HealthGramHomePage />
     </div>
   );
 }
