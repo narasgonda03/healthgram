@@ -1,16 +1,21 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 
 const UserProfileDashboard: React.FC = () => {
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-  const rows = 4;
-  const cols = 7;
-  const totalCells = rows * cols;
+  // const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const icons = [
+    { src: '/icons/run.png', alt: 'Run', dotColor: 'bg-green-100' },
+    { src: '/Assets/imagefour.png', alt: 'Bike', dotColor: 'bg-purple-100' },
+    { src: '/icons/swim.png', alt: 'Swim', dotColor: 'bg-sky-100' },
+    { src: '/icons/other.png', alt: 'Other', dotColor: 'bg-gray-300' },
+  ];
 
   return (
-    <div className="w-f mx-auto flex flex-col items-center justify-between p-6 md:flex-row">
+    <div className="w-f mx-auto flex flex-col items-center justify-between p-4 md:flex-row">
       <div className="">
-        <div className="relative h-32 w-32 overflow-hidden rounded-full">
+        <div className="relative h-32 w-32 overflow-hidden rounded-full py-14">
           <Image src="/user.svg" alt="Profile" fill className="object-cover" />
         </div>
         <div className="py-8">
@@ -31,28 +36,24 @@ const UserProfileDashboard: React.FC = () => {
           </p>
         </div>
       </div>
-      <div className="mt-4 grid items-center px-2 text-center sm:mt-0">
-        <div className="px-9">
-          <p className="text-sm text-gray-500">Last 4 Weeks</p>
-          <p className="text-6xl font-bold">0</p>
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between px-28 py-20 md:flex-row">
+        <div className="mb-6 py-8 text-center md:mb-0 md:text-left">
+          <p className="text-sm font-medium text-black">Last 4 Weeks</p>
+          <p className="text-7xl font-bold text-black">0</p>
           <p className="mt-1 text-sm text-gray-500">Total Activities</p>
         </div>
-      </div>
-      <div className="inline-block text-center">
-        {/* Day labels */}
-        <div className="mb-2 grid grid-cols-7 gap-2 text-sm font-semibold text-black">
-          {days.map((day, i) => (
-            <div key={i}>{day}</div>
-          ))}
-        </div>
-
-        {/* Activity dots */}
-        <div className="grid grid-cols-7 gap-2">
-          {Array.from({ length: totalCells }).map((_, i) => (
-            <div
-              key={i}
-              className="mx-auto h-1.5 w-1.5 rounded-full bg-gray-300"
-            ></div>
+        <div className="mt-6 flex gap-6 py-8 md:mt-0">
+          {icons.map((item, i) => (
+            <div key={i} className="flex flex-col items-center space-y-1">
+              <div className={`h-2 w-2 rounded-full ${item.dotColor}`} />
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={20}
+                height={20}
+                className="object-contain"
+              />
+            </div>
           ))}
         </div>
       </div>
