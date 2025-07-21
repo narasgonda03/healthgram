@@ -1,7 +1,7 @@
 import UserProfileDashboard from '@/components/user-dashboard';
 import ProfileStats from '@/components/user-dashboard/profile-Status';
 
-export default function UserDashboard() {
+export default function UserDashboardPage() {
   return (
     <div>
       <UserProfileDashboard />
