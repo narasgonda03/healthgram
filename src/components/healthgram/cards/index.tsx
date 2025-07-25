@@ -1,4 +1,5 @@
 'use client';
+import { cn } from '@/lib/utils';
 import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/useActivityInteractions';
@@ -73,9 +74,10 @@ export const ActivityCard = ({
 
       <div className="flex justify-around gap-6 text-sm text-gray-600">
         <div
-          className={`flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100 ${
-            liked ? 'text-blue-600' : ''
-          }`}
+          className={cn(
+            'flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100',
+            liked && 'text-blue-600'
+          )}
           onClick={toggleLike}
         >
           <ThumbsUp className="h-7 w-7" />
