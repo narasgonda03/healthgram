@@ -17,18 +17,18 @@ export default function ProfileForm() {
   const handleSubmit = () => {};
 
   return (
-    <div className="flex flex-col w-full md:w-2/3 bg-white p-6 rounded-lg shadow">
-      <div className="block md:hidden text-center text-lg font-semibold">
-        <h2 className="text-lg font-semibold mb-4">Profile</h2>
-        <div className="flex justify-center mb-2">
+    <div className="flex w-full flex-col rounded-lg bg-white p-6 shadow md:w-2/3">
+      <div className="block text-center text-lg font-semibold md:hidden">
+        <h2 className="mb-4 text-lg font-semibold">Profile</h2>
+        <div className="mb-2 flex justify-center">
           <img
             src="/user.svg"
             alt="Profile"
-            className="w-28 h-28 rounded-full object-cover border-4 border-white mb-2"
+            className="mb-2 h-28 w-28 rounded-full border-4 border-white object-cover"
           />
         </div>
-        <p className="font-semibold text-lg">User Name</p>
-        <p className="text-gray-500 text-sm mb-6">@user_name</p>
+        <p className="text-lg font-semibold">User Name</p>
+        <p className="mb-6 text-sm text-gray-500">@user_name</p>
       </div>
       <div className="mb-4">
         <label className="block text-sm font-medium">Name</label>
@@ -38,7 +38,7 @@ export default function ProfileForm() {
           placeholder="Enter name"
           value={formData.name}
           onChange={handleChange}
-          className="w-full border border-[#ccc] rounded-lg px-3 py-2 mt-1 outline-none"
+          className="mt-1 w-full rounded-lg border border-[#ccc] px-3 py-2 outline-none"
         />
       </div>
 
@@ -50,7 +50,7 @@ export default function ProfileForm() {
           placeholder="@user_name"
           value={formData.username}
           onChange={handleChange}
-          className="w-full border border-[#ccc] rounded-lg px-3 py-2 mt-1 outline-none"
+          className="mt-1 w-full rounded-lg border border-[#ccc] px-3 py-2 outline-none"
         />
       </div>
 
@@ -61,7 +61,7 @@ export default function ProfileForm() {
           placeholder="Enter details"
           value={formData.bio}
           onChange={handleChange}
-          className="w-full border border-[#ccc] rounded-lg px-3 py-2 mt-1 outline-none h-24"
+          className="mt-1 h-24 w-full rounded-lg border border-[#ccc] px-3 py-2 outline-none"
         />
       </div>
 
@@ -71,7 +71,7 @@ export default function ProfileForm() {
           name="specialty"
           value={formData.specialty}
           onChange={handleChange}
-          className="w-full border border-[#ccc] rounded-lg px-3 py-2 mt-1 outline-none"
+          className="mt-1 w-full rounded-lg border border-[#ccc] px-3 py-2 outline-none"
         >
           <option value="">Select</option>
         </select>
@@ -79,7 +79,7 @@ export default function ProfileForm() {
 
       <button
         onClick={handleSubmit}
-        className="w-full bg-[#312e81] hover:bg-[#3730a3] text-white py-2 rounded-full font-semibold"
+        className="w-full rounded-full bg-[#312e81] py-2 font-semibold text-white hover:bg-[#3730a3]"
       >
         Save
       </button>
