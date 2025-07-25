@@ -1,19 +1,21 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function Profile() {
   return (
-    <div className="bg-violet-100 rounded-xl p-4 shadow text-center">
-      <div className="flex justify-center mb-4">
+    <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
+      <div className="mb-4 flex justify-center">
         <img
           src="/Assets/user.svg"
           alt="userProfile"
-          className="h-24 w-30 rounded-full"
+          className="w-30 h-24 rounded-full"
         />
       </div>
       <h2 className="text-lg font-semibold">User name</h2>
       <p className="text-gray-500">Profession</p>
 
-      <div className="flex justify-around text-sm my-4">
+      <div className="my-4 flex justify-around text-sm">
         <div>
           <p className="font-bold">40</p>
           <p>Posts</p>
@@ -28,10 +30,10 @@ export default function Profile() {
         </div>
       </div>
 
-      <button className="bg-[#3E2ED1] text-white w-full py-2 rounded-2xl mb-3">
-        Edit Profile
+      <button className="mb-3 w-full rounded-2xl bg-[#3E2ED1] py-2 text-white">
+        <Link href="/edit-profile"> Edit Profile</Link>
       </button>
-      <button className="border border-[#3E2ED1] text-[#3E2ED1] w-full py-2 rounded-2xl">
+      <button className="w-full rounded-2xl border border-[#3E2ED1] py-2 text-[#3E2ED1]">
         Share Profile
       </button>
     </div>
