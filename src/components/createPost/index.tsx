@@ -1,9 +1,9 @@
-import CreatePostCard from './Cards';
+import CreatePostForm from './Cards';
 
 export default function CreatePost() {
   return (
     <div>
-      <CreatePostCard />
+      <CreatePostForm />
     </div>
   );
 }
