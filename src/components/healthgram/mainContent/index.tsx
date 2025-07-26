@@ -7,22 +7,22 @@ export default function MainContentAndCards() {
   const [activeTab, setActiveTab] = useState<'ForYou' | 'Following'>('ForYou');
   return (
     <>
-      <div className="w-full h-full flex flex-col gap-6">
-        <div className="bg-white p-4 rounded-xl shadow">
+      <div className="flex h-full w-full flex-col gap-6">
+        <div className="rounded-xl bg-white p-4 shadow">
           <div className="relative">
             <textarea
-              className="w-full border border-[#3E2ED1] rounded-xl p-4 pr-12 text-xl resize-none focus:outline-none focus:ring-1 focus:ring-[#3E2ED1] placeholder:text-gray-400"
+              className="w-full resize-none rounded-xl border border-[#3E2ED1] p-4 pr-12 text-xl placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-[#3E2ED1]"
               placeholder="Enter details"
               rows={6}
             ></textarea>
 
-            <div className="absolute bottom-2 right-3 flex gap-3 text-[#9CA3AF] mb-2">
-              <Smile className="w-5 h-5 cursor-pointer hover:text-[#3E2ED1]" />
-              <Paperclip className="w-5 h-5 cursor-pointer hover:text-[#3E2ED1]" />
+            <div className="absolute bottom-2 right-3 mb-2 flex gap-3 text-[#9CA3AF]">
+              <Smile className="h-5 w-5 cursor-pointer hover:text-[#3E2ED1]" />
+              <Paperclip className="h-5 w-5 cursor-pointer hover:text-[#3E2ED1]" />
             </div>
           </div>
 
-          <button className="mt-3.5 bg-[#3E2ED1] text-white w-full py-2 rounded-2xl font-medium">
+          <button className="mt-3.5 w-full rounded-2xl bg-[#3E2ED1] py-2 font-medium text-white">
             Add Post
           </button>
         </div>
@@ -33,7 +33,7 @@ export default function MainContentAndCards() {
               onClick={() => setActiveTab('ForYou')}
               className={`pb-2 font-semibold ${
                 activeTab === 'ForYou'
-                  ? 'text-gray-700 border-b-2 border-[#3E2ED1]'
+                  ? 'border-b-2 border-[#3E2ED1] text-gray-700'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
@@ -43,17 +43,17 @@ export default function MainContentAndCards() {
               onClick={() => setActiveTab('Following')}
               className={`pb-2 font-semibold ${
                 activeTab === 'Following'
-                  ? 'text-gray-700 border-b-2 border-[#3E2ED1]'
+                  ? 'border-b-2 border-[#3E2ED1] text-gray-700'
                   : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               Following
             </button>
           </div>
-          <p className="font-semibold text-gray-700 -mb-4">Trending</p>
+          <p className="-mb-4 font-semibold text-gray-700">Trending</p>
         </div>
 
-        <div className=" space-y-4 object-cover ">
+        <div className="space-y-4 object-cover">
           <ActivityCard
             userName="Tushar Shendkar"
             userAvatar="/Assets/user.svg"
