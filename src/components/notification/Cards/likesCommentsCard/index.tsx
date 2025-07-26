@@ -16,7 +16,7 @@ export default function LikesCommentsCard({
   postImage,
 }: Props) {
   return (
-    <div className="bg-white shadow rounded-lg p-2 flex items-center justify-between">
+    <div className="flex items-center justify-between rounded-lg bg-white p-2 shadow">
       <div className="flex items-center gap-3">
         <Image
           src={image}
@@ -25,10 +25,10 @@ export default function LikesCommentsCard({
           height={40}
           className="rounded-full object-cover"
         />
-        <div className="text-sm ">
+        <div className="text-sm">
           <p className="font-semibold">
-            {name} <span className="text-gray-800 font-medium">{message}</span>
-            <span className="text-gray-500 font-medium"> {time}</span>
+            {name} <span className="font-medium text-gray-800">{message}</span>
+            <span className="font-medium text-gray-500"> {time}</span>
           </p>
         </div>
       </div>
