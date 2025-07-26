@@ -71,16 +71,6 @@ img {
   }
 } */
 
-@font-face {
-  font-family: 'Inter';
-  src: url('/Fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf');
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/Fonts/Inter/Inter-VariableFont_opsz,wght.ttf');
-}
-
 body {
   background-color: #f8f9ff;
   color: black;
