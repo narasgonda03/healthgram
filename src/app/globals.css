@@ -147,8 +147,6 @@ input[type='number'] {
   border: 1px solid red;
 }
 
-
-
 @layer base {
   * {
     @apply border-border;

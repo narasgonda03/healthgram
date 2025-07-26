@@ -47,7 +47,7 @@ export const ActivityCard = ({
   } = useActivityInteractions(activityId, Likes);
 
   return (
-    <div className="w-full mt-2 space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
+    <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
         <img
           src={userAvatar}
@@ -65,36 +65,36 @@ export const ActivityCard = ({
       )}
 
       <p className="text-base text-gray-900">
-        <span className="font-semibold hover:text-blue-500 mr-2">
+        <span className="mr-2 font-semibold hover:text-blue-500">
           {userName}
         </span>
         {message}
       </p>
 
-      <div className="flex justify-around text-sm gap-6 text-gray-600">
+      <div className="flex justify-around gap-6 text-sm text-gray-600">
         <div
-          className={`flex items-center gap-2 cursor-pointer p-2 rounded-md hover:bg-gray-100 transition ${
+          className={`flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100 ${
             liked ? 'text-blue-600' : ''
           }`}
           onClick={toggleLike}
         >
           <ThumbsUp className="h-7 w-7" />
-          <p className="text-xl items-center">{likes}</p>
+          <p className="items-center text-xl">{likes}</p>
         </div>
 
         <div
-          className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 transition cursor-pointer"
+          className="flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100"
           onClick={toggleCommentsVisibility}
         >
           <MessageSquare className="h-7 w-7" />
-          <p className="text-xl items-center">{comments.length}</p>
+          <p className="items-center text-xl">{comments.length}</p>
         </div>
 
-        <div className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 transition">
+        <div className="flex items-center gap-2 rounded-md p-2 transition hover:bg-gray-100">
           <Repeat className="h-7 w-7" />
         </div>
 
-        <div className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-100 transition">
+        <div className="flex items-center gap-2 rounded-md p-2 transition hover:bg-gray-100">
           <Send className="h-7 w-7" />
         </div>
       </div>
@@ -108,7 +108,7 @@ export const ActivityCard = ({
             </div>
           )}
 
-          <div className="flex gap-2 items-center mt-2">
+          <div className="mt-2 flex items-center gap-2">
             <img
               src={userAvatar}
               alt={userName}
@@ -116,14 +116,14 @@ export const ActivityCard = ({
             />
             <input
               type="text"
-              className="w-full p-2 text-sm border border-gray-300 rounded-2xl"
+              className="w-full rounded-2xl border border-gray-300 p-2 text-sm"
               placeholder="Write a comment..."
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
             />
             <button
               onClick={addComment}
-              className="bg-[#3E2ED1] text-white px-4 py-1 rounded-3xl text-xm"
+              className="text-xm rounded-3xl bg-[#3E2ED1] px-4 py-1 text-white"
             >
               Post
             </button>
@@ -134,7 +134,7 @@ export const ActivityCard = ({
       <div className="border-t pt-2">
         {!showComments ? (
           comments.length > 0 && (
-            <div className="flex space-x-3 mb-2">
+            <div className="mb-2 flex space-x-3">
               <img
                 src={userAvatar}
                 alt="latest-comment"
@@ -156,7 +156,7 @@ export const ActivityCard = ({
             </div>
           )
         ) : (
-          <div className="max-h-60 overflow-y-auto pr-2 space-y-4 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
+          <div className="max-h-60 space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300">
             {comments.map((c, i) => (
               <div key={i} className="flex space-x-3">
                 <img
@@ -169,11 +169,11 @@ export const ActivityCard = ({
                     <p className="font-medium hover:text-blue-500">
                       {c.author}
                     </p>
-                    <span className="text-gray-700 text-xs">{c.time}</span>
+                    <span className="text-xs text-gray-700">{c.time}</span>
                   </div>
                   <p className="text-sm text-gray-700">{c.message}</p>
 
-                  <div className="flex items-center gap-4 mt-1 text-xs text-gray-600">
+                  <div className="mt-1 flex items-center gap-4 text-xs text-gray-600">
                     <button
                       onClick={() => toggleCommentLike(c.id)}
                       className={`flex items-center gap-1 hover:text-blue-600 ${
@@ -194,7 +194,7 @@ export const ActivityCard = ({
                   </div>
 
                   {replyToId === c.id && (
-                    <div className="mt-2 flex gap-2 items-center">
+                    <div className="mt-2 flex items-center gap-2">
                       <img
                         src={userAvatar}
                         alt="you"
@@ -204,12 +204,12 @@ export const ActivityCard = ({
                         type="text"
                         value={replyInput}
                         onChange={(e) => setReplyInput(e.target.value)}
-                        className="border p-1 px-3 rounded-xl text-sm w-full"
+                        className="w-full rounded-xl border p-1 px-3 text-sm"
                         placeholder="Write a reply..."
                       />
                       <button
                         onClick={addReply}
-                        className="text-white bg-[#3E2ED1] text-xs px-4 py-1 rounded-xl"
+                        className="rounded-xl bg-[#3E2ED1] px-4 py-1 text-xs text-white"
                       >
                         Reply
                       </button>
@@ -217,7 +217,7 @@ export const ActivityCard = ({
                   )}
 
                   {c.replies?.map((reply) => (
-                    <div key={reply.id} className="flex mt-2 ml-6 space-x-2">
+                    <div key={reply.id} className="ml-6 mt-2 flex space-x-2">
                       <img
                         src={userAvatar}
                         alt="reply"
@@ -228,7 +228,7 @@ export const ActivityCard = ({
                           <p className="font-medium hover:text-blue-500">
                             {reply.author}
                           </p>
-                          <span className="text-xs ml-1 text-gray-500">
+                          <span className="ml-1 text-xs text-gray-500">
                             {reply.time}
                           </span>
                         </div>
