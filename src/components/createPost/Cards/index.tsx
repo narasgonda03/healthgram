@@ -1,31 +1,8 @@
 'use client';
 
-import { useState } from 'react';
 import React from 'react';
 export default function CreatePostForm() {
-  const [form, setForm] = useState({
-    distance: '',
-    distanceUnit: 'kilometers',
-    elevation: '',
-    elevationUnit: 'meters',
-    duration: { hr: '01', min: '00', sec: '00' },
-    sport: 'Run',
-    date: '',
-    time: '',
-    title: '',
-    description: '',
-    typeOfRun: '',
-    tags: { commute: false, treadmill: false },
-    shoes: '',
-    notes: '',
-    perceivedEffort: 0,
-    hiddenDetails: {
-      startTime: false,
-      calories: false,
-      pace: false,
-    },
-    privacy: 'everyone',
-  });
+  // ...existing code...
 
   type TagOption = {
     id: string;
@@ -35,31 +12,6 @@ export default function CreatePostForm() {
     { id: 'commute', label: 'Commute' },
     { id: 'treadmill', label: 'Treadmill' },
   ];
-
-   
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    if (name === 'hr' || name === 'min' || name === 'sec') {
-      setForm((prev) => ({
-        ...prev,
-        duration: {
-          ...prev.duration,
-          [name]: value,
-        },
-      }));
-    } else {
-      setForm((prev) => ({ ...prev, [name]: value }));
-    }
-  };
-
-  const [date, setDate] = useState('2025-07-17');
-  const [time, setTime] = useState('21:50');
-  const [duration, setDuration] = useState({ hr: '01', min: '00', sec: '00' });
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   return (
     <div className="mx-auto w-4/5 p-6">
@@ -71,14 +23,10 @@ export default function CreatePostForm() {
             <input
               type="text"
               name="distance"
-              value={form.distance}
-              onChange={handleChange}
               className="rounded-l border px-3 py-2"
             />
             <select
               name="distanceUnit"
-              value={form.distanceUnit}
-              onChange={handleChange}
               className="rounded-r border border-l-0 px-2 py-2"
             >
               <option>kilometers</option>
@@ -92,10 +40,6 @@ export default function CreatePostForm() {
             <div className="flex items-center border-r border-gray-300 px-3 py-2">
               <input
                 type="text"
-                value={duration.hr}
-                onChange={(e) =>
-                  setDuration({ ...duration, hr: e.target.value })
-                }
                 className="w-full text-center outline-none"
                 placeholder="00"
               />
@@ -104,10 +48,6 @@ export default function CreatePostForm() {
             <div className="flex items-center border-r border-gray-300 px-3 py-2">
               <input
                 type="text"
-                value={duration.min}
-                onChange={(e) =>
-                  setDuration({ ...duration, min: e.target.value })
-                }
                 className="w-full text-center outline-none"
                 placeholder="00"
               />
@@ -116,10 +56,6 @@ export default function CreatePostForm() {
             <div className="flex items-center px-3 py-2">
               <input
                 type="text"
-                value={duration.sec}
-                onChange={(e) =>
-                  setDuration({ ...duration, sec: e.target.value })
-                }
                 className="w-full text-center outline-none"
                 placeholder="00"
               />
@@ -135,14 +71,10 @@ export default function CreatePostForm() {
             <input
               type="text"
               name="elevation"
-              value={form.elevation}
-              onChange={handleChange}
               className="rounded-l border px-4 py-2"
             />
             <select
               name="elevationUnit"
-              value={form.elevationUnit}
-              onChange={handleChange}
               className="rounded-r border border-l-0 px-4 py-2"
             >
               <option>meters</option>
@@ -155,12 +87,7 @@ export default function CreatePostForm() {
       <div className="mb-4 grid grid-cols-1 gap-8 md:grid-cols-4">
         <div>
           <label className="block text-sm font-medium">Sport</label>
-          <select
-            name="sport"
-            value={form.sport}
-            onChange={handleChange}
-            className="w-full rounded border px-1 py-2"
-          >
+          <select name="sport" className="w-full rounded border px-1 py-2">
             <option>Run</option>
             <option>Ride</option>
             <option>Walk</option>
@@ -172,16 +99,9 @@ export default function CreatePostForm() {
           <div className="flex w-fit overflow-hidden border border-gray-300">
             <input
               type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
               className="border-r border-gray-300 px-1 py-1 outline-none"
             />
-            <input
-              type="time"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-              className="px-1 py-1 outline-none"
-            />
+            <input type="time" className="px-1 py-1 outline-none" />
           </div>
         </div>
       </div>
@@ -191,8 +111,6 @@ export default function CreatePostForm() {
           <input
             type="text"
             name="title"
-            value={form.title}
-            onChange={handleChange}
             placeholder="Lunch Run"
             className="w-full rounded border px-3 py-2"
           />
@@ -212,11 +130,7 @@ export default function CreatePostForm() {
             <label className="mb-1 block text-sm font-medium">
               Type of Run
             </label>
-            <select
-              className="w-full rounded border px-3 py-2"
-              value={form.typeOfRun}
-              onChange={(e) => setForm({ ...form, typeOfRun: e.target.value })}
-            >
+            <select className="w-full rounded border px-3 py-2">
               <option value=""></option>
               <option value="race">Race</option>
               <option value="long">Long</option>
@@ -230,7 +144,7 @@ export default function CreatePostForm() {
               {tags.map((tag) => (
                 <label
                   key={tag.id}
-                  className={`flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-sm font-medium ${selectedTag === tag.id ? 'bg-gray-400' : ''} `}
+                  className={`flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-sm font-medium`}
                   style={{
                     clipPath:
                       'polygon(10% 0, 100% 10, 100% 100%, 10% 100%, 0 50%)',
@@ -240,8 +154,6 @@ export default function CreatePostForm() {
                     type="radio"
                     name="tag"
                     value={tag.id}
-                    checked={selectedTag === tag.id}
-                    onChange={() => setSelectedTag(tag.id)}
                     className="form-radio text-blue-600"
                   />
                   {tag.label}
@@ -259,8 +171,6 @@ export default function CreatePostForm() {
               placeholder="Jot down private notes here. Only you can see these."
               rows={5}
               className="w-full rounded border px-3 py-2"
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
             />
           </div>
         </div>
@@ -271,11 +181,7 @@ export default function CreatePostForm() {
             </label>
             <div className="space-y-2 rounded border p-3">
               <div className="flex items-start gap-2">
-                <input
-                  type="radio"
-                  checked={form.privacy === 'everyone'}
-                  onChange={() => setForm({ ...form, privacy: 'everyone' })}
-                />
+                <input type="radio" />
                 <div>
                   <p className="text-sm font-medium">Everyone</p>
                   <p className="text-xs text-gray-500">
