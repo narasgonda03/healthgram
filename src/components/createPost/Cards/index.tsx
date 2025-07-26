@@ -37,7 +37,6 @@ export default function CreatePostCard() {
     { id: 'treadmill', label: 'Treadmill' },
   ];
 
-   
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
