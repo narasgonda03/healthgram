@@ -27,11 +27,25 @@ export class ActivityService {
 
   static async getActivities() {
     try {
-      const response = await this.client.get('api/healthgram/activity/list');
+      const response = await this.client.get('api/healthgram/activity');
       return response.data;
     } catch (error) {
       console.log(error);
       throw new Error('Failed to get activities');
+    }
+  }
+  static async getActivityDetails(id: string | number) {
+    try {
+      const response = await this.client.get(
+        'api/healthgram/activity/details',
+        {
+          params: { id },
+        }
+      );
+      return response.data;
+    } catch (error) {
+      console.log(error);
+      throw new Error('Failed to get activity details');
     }
   }
 }

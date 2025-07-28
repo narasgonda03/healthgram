@@ -1,8 +1,12 @@
+'use client';
+import { useActivities } from '@/hooks/activity/activity.action';
 import MainContentAndCards from './mainContent';
 import Profile from './profile';
 import SuggestionsList from './Suggestions';
 
 const HealthGramHomePage = () => {
+  const { activities } = useActivities();
+  console.log('Activities:', activities.data);
   return (
     <div className="py-auto min-h-screen px-4">
       <div className="mx-auto my-auto flex w-full max-w-[1400px] flex-col gap-7 lg:flex-row">
