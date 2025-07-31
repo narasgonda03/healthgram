@@ -1,5 +1,5 @@
 import { FollowerService } from '@/lib/services/follower.service';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export const useFollowers = () => {
   const followers = useQuery({
@@ -9,6 +9,26 @@ export const useFollowers = () => {
       return data;
     },
   });
-
   return { followers };
+};
+
+export const useAddFollower = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: FollowerService.addFollower,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['followers'] });
+    },
+  });
+};
+
+export const useDeleteFollower = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (followerId: number) =>
+      FollowerService.deleteFollower(followerId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['followers'] });
+    },
+  });
 };
