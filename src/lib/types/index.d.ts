@@ -1,0 +1,1 @@
+type JWT = `Bearer ${string}`;
