@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-// import FollowsList from '../followsList';
+import FollowsList from '../followsList';
 import LikesCommentsList from '../likesCommentsList';
 
 export default function TabsSection() {
@@ -31,7 +31,7 @@ export default function TabsSection() {
         ))}
       </div>
 
-      {/* {activeTab === 'Follows' && <FollowsList />} */}
+      {activeTab === 'Follows' && <FollowsList />}
       {activeTab === 'Likes/Comments' && (
         <div>
           <LikesCommentsList />

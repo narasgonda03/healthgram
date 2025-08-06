@@ -1,21 +1,31 @@
-// import { useFollowers } from '@/hooks/activity/follower.action';
-// import FollowerCard from '../Cards/followerCard';
+'use client';
+import React from 'react';
+import { useFollowers } from '@/hooks/activity/follower.action';
+import FollowerCard from '../Cards/followerCard';
 
-// export default function FollowsList() {
-//   const { followers } = useFollowers();
+export default function FollowsList() {
+  const { followers } = useFollowers();
+  console.log(followers.data, 'data');
+  //   if (isLoading) return <p>Loading followers...</p>;
+  //   if (isError) return <p>Error loading followers.</p>;
 
-//   // if (isLoading) return <p>Loading followers...</p>;
-//   // if (isError) return <p>Error loading followers.</p>;
-
-//   return (
-//     <div className="flex flex-col gap-2">
-//       <FollowerCard
-//         key={followers.data.id}
-//         firstName={followers.data.friendFirstName || 'Unknown'}
-//         lastName={followers.data.friendLastName || ''}
-//         image="/user.svg"
-//         createdAt={followers.data.createdAt}
-//       />
-//     </div>
-//   );
-// }
+  return (
+    <div className="flex flex-col gap-2">
+      {followers.data &&
+      Array.isArray(followers.data.data) &&
+      followers.data.data.length > 0 ? (
+        followers.data.data.map((follower: any) => (
+          <FollowerCard
+            key={follower.id}
+            firstName={follower.friendFirstName || 'Unknown'}
+            lastName={follower.friendLastName || ''}
+            image="/user.svg"
+            createdAt={follower.createdAt}
+          />
+        ))
+      ) : (
+        <p>No followers found.</p>
+      )}
+    </div>
+  );
+}
