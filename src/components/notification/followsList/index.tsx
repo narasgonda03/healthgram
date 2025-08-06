@@ -1,17 +1,21 @@
+import { useFollowers } from '@/hooks/activity/follower.action';
 import FollowerCard from '../Cards/followerCard';
 
-const dummyFollowers = Array(8).fill({
-  name: 'User Name',
-  image: '/user.svg',
-  time: '2w',
-});
-
 export default function FollowsList() {
+  const { followers } = useFollowers();
+
+  // if (isLoading) return <p>Loading followers...</p>;
+  // if (isError) return <p>Error loading followers.</p>;
+
   return (
     <div className="flex flex-col gap-2">
-      {dummyFollowers.map((follower, index) => (
-        <FollowerCard key={index} {...follower} />
-      ))}
+      <FollowerCard
+        key={followers.data.id}
+        firstName={followers.data.friendFirstName || 'Unknown'}
+        lastName={followers.data.friendLastName || ''}
+        image="/user.svg"
+        createdAt={followers.data.createdAt}
+      />
     </div>
   );
 }

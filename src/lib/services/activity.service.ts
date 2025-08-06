@@ -27,7 +27,7 @@ export class ActivityService {
 
   static async getActivities() {
     try {
-      const response = await this.client.get('api/healthgram/activity/list');
+      const response = await this.client.get('/api/healthgram/activity/list');
       return response.data;
     } catch (error) {
       console.log(error);
