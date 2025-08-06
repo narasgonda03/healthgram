@@ -3,9 +3,13 @@ import { useActivities } from '@/hooks/activity/activity.action';
 import MainContentAndCards from './mainContent';
 import Profile from './profile';
 import SuggestionsList from './Suggestions';
+import { useActivityCategories } from '@/hooks/activity/useActivityCategories';
 
 const HealthGramHomePage = () => {
   const { activities } = useActivities();
+  const { data: activityCategories } = useActivityCategories();
+  console.log('Activity Categories:', activityCategories);
+
   console.log('Activities:', activities.data);
   return (
     <div className="py-auto min-h-screen px-4">
