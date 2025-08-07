@@ -194,8 +194,7 @@ export default function CreatePostForm() {
               className="w-full rounded border px-3 py-2"
             />
           </div>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="md:grid-col-2 grid grid-cols-1 gap-6"></div>
           <div>
             <label className="mb-2 block text-sm font-semibold">
               Privacy Controls
@@ -217,102 +216,103 @@ export default function CreatePostForm() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="mx-auto max-w-4xl p-2">
-          <div className="mb-6">
-            <label
-              htmlFor="shoes"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Shoes
-            </label>
-            <div className="flex items-center space-x-2">
-              <select
-                id="shoes"
-                name="shoes"
-                className="mt-1 block w-60 rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
-              >
-                <option>No Shoes</option>
-              </select>
-              <button className="text-sm text-blue-600 hover:underline">
-                + New Shoes
-              </button>
-            </div>
-          </div>
-          <div className="mb-6">
-            <div className="flex items-center justify-between">
-              <label className="block text-sm font-medium text-gray-700">
-                Perceived Exertion
-                <span className="cursor-pointer px-3 text-xs text-gray-400">
-                  ⓘ
-                </span>
-              </label>
-            </div>
-            <p className="mt-2 text-sm text-gray-600">
-              How did that activity feel?
-            </p>
-            <div className="mt-3">
-              <input
-                type="range"
-                min="1"
-                max="10"
-                name="perceivedEffort"
-                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
-              />
-              <div className="mt-1 flex justify-between text-xs text-gray-500">
-                <span>Easy</span>
-                <span>Moderate</span>
-                <span>Max Effort</span>
+            <div className="mx-auto max-w-4xl p-2">
+              <div className="mb-6">
+                <label
+                  htmlFor="shoes"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  Shoes
+                </label>
+                <div className="flex items-center space-x-2">
+                  <select
+                    id="shoes"
+                    name="shoes"
+                    className="mt-1 block w-60 rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+                  >
+                    <option>No Shoes</option>
+                  </select>
+                  <button className="text-sm text-blue-600 hover:underline">
+                    + New Shoes
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="mt-4 rounded-md bg-gray-100 p-4 text-sm text-gray-700">
-              <strong className="mb-1 block font-semibold">
-                What Is Perceived Exertion?
-              </strong>
-              <p>
-                Perceived Exertion is how hard your workout felt overall. Add it
-                to your activities to track how your body is responding to your
-                training. Perceived Exertion can also be used in place of heart
-                rate data with subscription features, so you can better
-                understand how your fitness is trending over time.
-              </p>
-            </div>
-          </div>
-          <div>
-            <div className="flex items-center justify-between">
-              <label className="block text-sm font-medium text-gray-700">
-                Hidden Details
-                <span className="cursor-pointer px-2 text-xs text-gray-400">
-                  ⓘ
-                </span>
-              </label>
-            </div>
-            <div className="mt-3 space-y-2">
-              <label className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  name="hiddenDetailsStartTime"
-                  className="form-checkbox h-4 w-4 text-blue-600"
-                />
-                <span className="text-sm text-gray-700">Start Time</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  name="hiddenDetailsCalories"
-                  className="form-checkbox h-4 w-4 text-blue-600"
-                />
-                <span className="text-sm text-gray-700">Calories</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  name="hiddenDetailsPace"
-                  className="form-checkbox h-4 w-4 text-blue-600"
-                />
-                <span className="text-sm text-gray-700">Pace</span>
-              </label>
+              <div className="mb-6">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Perceived Exertion
+                    <span className="cursor-pointer px-3 text-xs text-gray-400">
+                      ⓘ
+                    </span>
+                  </label>
+                </div>
+                <p className="mt-2 text-sm text-gray-600">
+                  How did that activity feel?
+                </p>
+                <div className="mt-3">
+                  <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    name="perceivedEffort"
+                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
+                  />
+                  <div className="mt-1 flex justify-between text-xs text-gray-500">
+                    <span>Easy</span>
+                    <span>Moderate</span>
+                    <span>Max Effort</span>
+                  </div>
+                </div>
+                <div className="mt-4 rounded-md bg-gray-100 p-4 text-sm text-gray-700">
+                  <strong className="mb-1 block font-semibold">
+                    What Is Perceived Exertion?
+                  </strong>
+                  <p>
+                    Perceived Exertion is how hard your workout felt overall.
+                    Add it to your activities to track how your body is
+                    responding to your training. Perceived Exertion can also be
+                    used in place of heart rate data with subscription features,
+                    so you can better understand how your fitness is trending
+                    over time.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Hidden Details
+                    <span className="cursor-pointer px-2 text-xs text-gray-400">
+                      ⓘ
+                    </span>
+                  </label>
+                </div>
+                <div className="mt-3 space-y-2">
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      name="hiddenDetailsStartTime"
+                      className="form-checkbox h-4 w-4 text-blue-600"
+                    />
+                    <span className="text-sm text-gray-700">Start Time</span>
+                  </label>
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      name="hiddenDetailsCalories"
+                      className="form-checkbox h-4 w-4 text-blue-600"
+                    />
+                    <span className="text-sm text-gray-700">Calories</span>
+                  </label>
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      name="hiddenDetailsPace"
+                      className="form-checkbox h-4 w-4 text-blue-600"
+                    />
+                    <span className="text-sm text-gray-700">Pace</span>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
