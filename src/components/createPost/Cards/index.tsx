@@ -1,66 +1,18 @@
 'use client';
 
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
 import React from 'react';
-export default function CreatePostCard() {
-  const [form, setForm] = useState({
-    distance: '',
-    distanceUnit: 'kilometers',
-    elevation: '',
-    elevationUnit: 'meters',
-    duration: { hr: '01', min: '00', sec: '00' },
-    sport: 'Run',
-    date: '',
-    time: '',
-    title: '',
-    description: '',
-    typeOfRun: '',
-    tags: { commute: false, treadmill: false },
-    shoes: '',
-    notes: '',
-    perceivedEffort: 0,
-    hiddenDetails: {
-      startTime: false,
-      calories: false,
-      pace: false,
-    },
-    privacy: 'everyone',
-  });
 
-  type TagOption = {
-    id: string;
-    label: string;
-  };
-  const tags: TagOption[] = [
-    { id: 'commute', label: 'Commute' },
-    { id: 'treadmill', label: 'Treadmill' },
-  ];
+type TagOption = {
+  id: string;
+  label: string;
+};
+const tags: TagOption[] = [
+  { id: 'commute', label: 'Commute' },
+  { id: 'treadmill', label: 'Treadmill' },
+];
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = e.target;
-    if (name === 'hr' || name === 'min' || name === 'sec') {
-      setForm((prev) => ({
-        ...prev,
-        duration: {
-          ...prev.duration,
-          [name]: value,
-        },
-      }));
-    } else {
-      setForm((prev) => ({ ...prev, [name]: value }));
-    }
-  };
-
-  const [date, setDate] = useState('2025-07-17');
-  const [time, setTime] = useState('21:50');
-  const [duration, setDuration] = useState({ hr: '01', min: '00', sec: '00' });
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-
+export default function CreatePostForm() {
   return (
     <div className="mx-auto w-4/5 p-6">
       <h1 className="mb-6 text-3xl font-bold">Upload Post</h1>
@@ -71,15 +23,13 @@ export default function CreatePostCard() {
             <Input
               type="text"
               name="distance"
-              value={form.distance}
-              onChange={handleChange}
               className="rounded-l border px-3 py-2"
+              placeholder="Distance"
             />
             <select
               name="distanceUnit"
-              value={form.distanceUnit}
-              onChange={handleChange}
               className="rounded-r border border-l-0 px-2 py-2"
+              defaultValue="kilometers"
             >
               <option>kilometers</option>
               <option>miles</option>
@@ -92,36 +42,30 @@ export default function CreatePostCard() {
             <div className="flex items-center border-r border-gray-300 px-3 py-2">
               <input
                 type="text"
-                value={duration.hr}
-                onChange={(e) =>
-                  setDuration({ ...duration, hr: e.target.value })
-                }
+                name="hr"
                 className="w-full text-center outline-none"
                 placeholder="00"
+                defaultValue="01"
               />
               <span className="ml-1 text-sm text-gray-400">hr</span>
             </div>
             <div className="flex items-center border-r border-gray-300 px-3 py-2">
               <input
                 type="text"
-                value={duration.min}
-                onChange={(e) =>
-                  setDuration({ ...duration, min: e.target.value })
-                }
+                name="min"
                 className="w-full text-center outline-none"
                 placeholder="00"
+                defaultValue="00"
               />
               <span className="text-sm text-gray-400">min</span>
             </div>
             <div className="flex items-center px-3 py-2">
               <input
                 type="text"
-                value={duration.sec}
-                onChange={(e) =>
-                  setDuration({ ...duration, sec: e.target.value })
-                }
+                name="sec"
                 className="w-full text-center outline-none"
                 placeholder="00"
+                defaultValue="00"
               />
               <span className="ml-1 text-sm text-gray-400">s</span>
             </div>
@@ -135,15 +79,13 @@ export default function CreatePostCard() {
             <input
               type="text"
               name="elevation"
-              value={form.elevation}
-              onChange={handleChange}
               className="rounded-l border px-4 py-2"
+              placeholder="Elevation"
             />
             <select
               name="elevationUnit"
-              value={form.elevationUnit}
-              onChange={handleChange}
               className="rounded-r border border-l-0 px-4 py-2"
+              defaultValue="meters"
             >
               <option>meters</option>
               <option>feet</option>
@@ -157,9 +99,8 @@ export default function CreatePostCard() {
           <label className="block text-sm font-medium">Sport</label>
           <select
             name="sport"
-            value={form.sport}
-            onChange={handleChange}
             className="w-full rounded border px-1 py-2"
+            defaultValue="Run"
           >
             <option>Run</option>
             <option>Ride</option>
@@ -172,16 +113,10 @@ export default function CreatePostCard() {
           <div className="flex w-fit overflow-hidden border border-gray-300">
             <input
               type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
+              name="date"
               className="border-r border-gray-300 px-1 py-1 outline-none"
             />
-            <input
-              type="time"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-              className="px-1 py-1 outline-none"
-            />
+            <input type="time" name="time" className="px-1 py-1 outline-none" />
           </div>
         </div>
       </div>
@@ -191,8 +126,6 @@ export default function CreatePostCard() {
           <input
             type="text"
             name="title"
-            value={form.title}
-            onChange={handleChange}
             placeholder="Lunch Run"
             className="w-full rounded border px-3 py-2"
           />
@@ -201,6 +134,7 @@ export default function CreatePostCard() {
       <div className="space-y-2">
         <label className="block font-medium">Description</label>
         <textarea
+          name="description"
           placeholder="How'd it go? Share more about your activity and use @ to tag someone."
           className="h-28 w-1/2 rounded border border-gray-300 px-3 py-2"
         />
@@ -214,8 +148,8 @@ export default function CreatePostCard() {
             </label>
             <select
               className="w-full rounded border px-3 py-2"
-              value={form.typeOfRun}
-              onChange={(e) => setForm({ ...form, typeOfRun: e.target.value })}
+              name="typeOfRun"
+              defaultValue=""
             >
               <option value=""></option>
               <option value="race">Race</option>
@@ -230,7 +164,7 @@ export default function CreatePostCard() {
               {tags.map((tag) => (
                 <label
                   key={tag.id}
-                  className={`flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-sm font-medium ${selectedTag === tag.id ? 'bg-gray-400' : ''} `}
+                  className="flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-sm font-medium"
                   style={{
                     clipPath:
                       'polygon(10% 0, 100% 10, 100% 100%, 10% 100%, 0 50%)',
@@ -240,8 +174,6 @@ export default function CreatePostCard() {
                     type="radio"
                     name="tag"
                     value={tag.id}
-                    checked={selectedTag === tag.id}
-                    onChange={() => setSelectedTag(tag.id)}
                     className="form-radio text-blue-600"
                   />
                   {tag.label}
@@ -256,11 +188,10 @@ export default function CreatePostCard() {
               Private Notes
             </label>
             <textarea
+              name="notes"
               placeholder="Jot down private notes here. Only you can see these."
               rows={5}
               className="w-full rounded border px-3 py-2"
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
             />
           </div>
         </div>
@@ -273,8 +204,9 @@ export default function CreatePostCard() {
               <div className="flex items-start gap-2">
                 <input
                   type="radio"
-                  checked={form.privacy === 'everyone'}
-                  onChange={() => setForm({ ...form, privacy: 'everyone' })}
+                  name="privacy"
+                  value="everyone"
+                  defaultChecked
                 />
                 <div>
                   <p className="text-sm font-medium">Everyone</p>
@@ -325,6 +257,7 @@ export default function CreatePostCard() {
                 type="range"
                 min="1"
                 max="10"
+                name="perceivedEffort"
                 className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
               />
               <div className="mt-1 flex justify-between text-xs text-gray-500">
@@ -359,6 +292,7 @@ export default function CreatePostCard() {
               <label className="flex items-center space-x-2">
                 <input
                   type="checkbox"
+                  name="hiddenDetailsStartTime"
                   className="form-checkbox h-4 w-4 text-blue-600"
                 />
                 <span className="text-sm text-gray-700">Start Time</span>
@@ -366,6 +300,7 @@ export default function CreatePostCard() {
               <label className="flex items-center space-x-2">
                 <input
                   type="checkbox"
+                  name="hiddenDetailsCalories"
                   className="form-checkbox h-4 w-4 text-blue-600"
                 />
                 <span className="text-sm text-gray-700">Calories</span>
@@ -373,6 +308,7 @@ export default function CreatePostCard() {
               <label className="flex items-center space-x-2">
                 <input
                   type="checkbox"
+                  name="hiddenDetailsPace"
                   className="form-checkbox h-4 w-4 text-blue-600"
                 />
                 <span className="text-sm text-gray-700">Pace</span>
