@@ -1,4 +1,6 @@
 'use client';
+import React from 'react';
+import { Input } from '../../ui/input';
 
 export default function SuggestionsList() {
   const users = Array(5).fill('User name');
@@ -6,7 +8,7 @@ export default function SuggestionsList() {
   return (
     <div className="rounded-xl bg-violet-100 p-4 shadow">
       <h3 className="mb-4 text-lg font-semibold text-black">Quick Search</h3>
-      <input
+      <Input
         className="text-xm mb-4 w-full rounded-3xl border p-2"
         type="text"
         placeholder="Type Here To Search"
