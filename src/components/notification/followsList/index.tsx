@@ -17,10 +17,12 @@ export default function FollowsList() {
         followers.data.data.map((follower: any) => (
           <FollowerCard
             key={follower.id}
+            id={follower.friendId}
             firstName={follower.friendFirstName || 'Unknown'}
             lastName={follower.friendLastName || ''}
             image="/user.svg"
             createdAt={follower.createdAt}
+            isFollowing={follower.isFollowing ?? true}
           />
         ))
       ) : (

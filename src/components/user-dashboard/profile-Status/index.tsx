@@ -1,5 +1,5 @@
 'use client';
-
+import React from 'react';
 import Image from 'next/image';
 import { Bike, Waves, Activity } from 'lucide-react';
 import { useState } from 'react';
