@@ -27,7 +27,7 @@ export class FollowerService {
 
   static async getFollowers() {
     try {
-      const response = await this.client.get('api/healthgram/followers/list');
+      const response = await this.client.get('api/healthgram/following/list');
       return response.data;
     } catch (error) {
       console.error(error);
