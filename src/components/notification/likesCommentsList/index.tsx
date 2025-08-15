@@ -9,16 +9,17 @@ export default function LikesCommentsList() {
   return (
     <div className="flex flex-col gap-2">
       {likesComments.data &&
-      Array.isArray(likesComments.data) &&
-      likesComments.data.length > 0 ? (
-        likesComments.data.map((item: any) => (
+      Array.isArray(likesComments.data.data) &&
+      likesComments.data.data.length > 0 ? (
+        likesComments.data.data.map((item: any) => (
           <LikesCommentsCard
-            key={item.id}
-            name={`${item.friendFirstName} ${item.friendLastName}`}
+            key={item.commentId}
+            firstName={item.friendFirstName || 'Unknown'}
+            lastName={item.friendLastName || 'Unknown'}
             image="/user.svg"
             message={item.description}
             time="1w"
-            postImage="Default_pfp.svg"
+            postImage="/Default_pfp.svg"
           />
         ))
       ) : (

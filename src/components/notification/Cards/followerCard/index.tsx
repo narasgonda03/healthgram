@@ -66,7 +66,7 @@ export default function FollowerCard({
       <button
         onClick={handleFollowToggle}
         className={`rounded-full px-4 py-1 text-sm text-white ${
-          following ? 'bg-red-500' : 'bg-[#4d4ee2]'
+          following ? 'bg-blue-500' : 'bg-[#4d4ee2]'
         }`}
       >
         {following ? 'Unfollow' : 'Follow'}

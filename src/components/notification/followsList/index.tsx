@@ -19,7 +19,7 @@ export default function FollowsList() {
             key={follower.id}
             id={follower.friendId}
             firstName={follower.friendFirstName || 'Unknown'}
-            lastName={follower.friendLastName || ''}
+            lastName={follower.friendLastName || 'Unknown'}
             image="/user.svg"
             createdAt={follower.createdAt}
             isFollowing={follower.isFollowing ?? true}

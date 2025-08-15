@@ -38,7 +38,7 @@ export class FollowerService {
   static async addFollower(payload: any) {
     try {
       const response = await this.client.post(
-        '/api/healthgram/followers/add',
+        '/api/healthgram/follow/add',
         payload
       );
       return response.data;
@@ -51,7 +51,7 @@ export class FollowerService {
   static async deleteFollower(followerId: number) {
     try {
       const response = await this.client.delete(
-        `/api/healthgram/followers/delete/${followerId}`
+        `/api/healthgram/follow/delete/${followerId}`
       );
       return response.data;
     } catch (error) {
