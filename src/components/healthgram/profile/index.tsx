@@ -1,7 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-
 export default function Profile() {
   return (
     <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
@@ -31,7 +29,7 @@ export default function Profile() {
       </div>
 
       <button className="mb-3 w-full rounded-2xl bg-[#3E2ED1] py-2 text-white">
-        <Link href="/edit-profile"> Edit Profile</Link>
+        Edit Profile
       </button>
       <button className="w-full rounded-2xl border border-[#3E2ED1] py-2 text-[#3E2ED1]">
         Share Profile
