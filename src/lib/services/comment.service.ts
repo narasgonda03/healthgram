@@ -30,12 +30,14 @@ export class CommentService {
       const response = await this.client.get('api/healthgram/comments/list', {
         params,
       });
-      return response.data;
+
+      return response.data?.data ?? response.data; // flexible return
     } catch (error) {
-      console.log(error);
+      console.error('GetComments error:', error);
       throw new Error('Failed to get comments');
     }
   }
+
   static async addComment(data: any) {
     try {
       const response = await this.client.post(

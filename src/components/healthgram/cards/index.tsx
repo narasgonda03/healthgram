@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/useActivityInteractions';
+import { useComments } from '@/hooks/comments/useComments';
 
 type ActivityProps = {
   userName: string;
@@ -47,6 +48,8 @@ export const ActivityCard = ({
     toggleCommentsVisibility,
   } = useActivityInteractions(activityId, Likes);
 
+  const { data: comment } = useComments();
+  console.log('Comments:', comment);
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
