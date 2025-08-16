@@ -6,6 +6,7 @@ export const useActivities = () => {
     queryKey: ['d'],
     queryFn: async () => {
       const data = await ActivityService.getActivities();
+      console.log('Activities fetched:', data);
       return data;
     },
   });
