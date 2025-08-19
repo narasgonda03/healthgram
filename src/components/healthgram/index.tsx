@@ -1,3 +1,5 @@
+'use client';
+
 import MainContentAndCards from './mainContent';
 import Profile from './profile';
 import SuggestionsList from './Suggestions';

@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 
 type CommentType = {
+  createdAt: ReactNode;
+  description: ReactNode;
+  friendLastName: any;
+  friendFirstName: any;
+  friendImageLink: string | undefined;
   id: string;
   message: string;
   time: string;
