@@ -8,7 +8,7 @@ export default function MainContentAndCards() {
   return (
     <>
       <div className="flex h-full w-full flex-col gap-6">
-        <div className="rounded-xl bg-white p-4 shadow">
+        <div className="hidden rounded-xl bg-white p-4 shadow lg:block">
           <div className="relative">
             <textarea
               className="w-full resize-none rounded-xl border border-[#3E2ED1] p-4 pr-12 text-xl placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-[#3E2ED1]"
