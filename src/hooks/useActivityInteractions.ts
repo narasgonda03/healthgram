@@ -1,6 +1,11 @@
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
 type CommentType = {
+  createdAt: ReactNode;
+  description: ReactNode;
+  friendLastName: any;
+  friendFirstName: any;
+  friendImageLink: string | undefined;
   id: string;
   message: string;
   time: string;
@@ -79,6 +84,11 @@ export function useActivityInteractions(
       avatar: currentUser.avatar,
       replies: [],
       likes: 0,
+      createdAt: undefined,
+      description: undefined,
+      friendLastName: undefined,
+      friendFirstName: undefined,
+      friendImageLink: undefined,
     };
 
     const newComments = [...comments, newComment];
@@ -102,6 +112,11 @@ export function useActivityInteractions(
       time: formattedTime,
       author: currentUser.name,
       avatar: currentUser.avatar,
+      createdAt: undefined,
+      description: undefined,
+      friendLastName: undefined,
+      friendFirstName: undefined,
+      friendImageLink: undefined,
     };
 
     const updatedComments = comments.map((comment) => {
