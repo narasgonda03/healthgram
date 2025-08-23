@@ -1,60 +1,30 @@
+'use client';
+
+import { useLikesComments } from '@/hooks/activity/likesComments.action';
 import LikesCommentsCard from '../Cards/likesCommentsCard';
 
-const likesCommentsData = [
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'liked the post you posted.',
-    time: '1w',
-    postImage: 'Default_pfp.svg',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'posted something you might like. Wanna check it out?',
-    time: '1w',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'liked the post you posted.',
-    time: '1w',
-    postImage: 'Default_pfp.svg',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'posted something you might like. Wanna check it out?',
-    time: '1w',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'liked the post you posted.',
-    time: '1w',
-    postImage: 'Default_pfp.svg',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'posted something you might like. Wanna check it out?',
-    time: '1w',
-  },
-  {
-    name: 'User Name',
-    image: '/user.svg',
-    message: 'liked the post you posted.',
-    time: '1w',
-    postImage: 'Default_pfp.svg',
-  },
-];
-
 export default function LikesCommentsList() {
+  const { likesComments } = useLikesComments();
+
   return (
     <div className="flex flex-col gap-2">
-      {likesCommentsData.map((item, index) => (
-        <LikesCommentsCard key={index} {...item} />
-      ))}
+      {likesComments.data &&
+      Array.isArray(likesComments.data.data) &&
+      likesComments.data.data.length > 0 ? (
+        likesComments.data.data.map((item: any) => (
+          <LikesCommentsCard
+            key={item.commentId}
+            firstName={item.friendFirstName || 'Unknown'}
+            lastName={item.friendLastName || 'Unknown'}
+            image="/user.svg"
+            message={item.description}
+            time="1w"
+            postImage="/Default_pfp.svg"
+          />
+        ))
+      ) : (
+        <p>No likes or comments found.</p>
+      )}
     </div>
   );
 }
