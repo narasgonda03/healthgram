@@ -4,7 +4,7 @@ import { User } from 'lucide-react';
 const ProfileSidebar: React.FC = () => {
   return (
     <aside className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
-      <div className="mb-6 flex items-center space-x-3">
+      <div className="z-20 mb-6 flex items-center space-x-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
           <User className="text-gray-600" size={28} />
         </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import HealthGramHomePage from '@/components/healthgram';
 import React from 'react';
 
