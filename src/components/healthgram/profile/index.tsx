@@ -1,32 +1,60 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
+import { useUserProfile } from '@/hooks/activity/userProfile.action';
 
 export default function Profile() {
+  const { profile } = useUserProfile();
+
+  if (profile.isLoading) {
+    return (
+      <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
+        <p>Loading profile...</p>
+      </div>
+    );
+  }
+
+  if (profile.isError) {
+    return (
+      <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
+        <p className="text-red-500">Failed to load profile</p>
+      </div>
+    );
+  }
+
+  const data = profile.data;
+
   return (
     <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
-          <img
-            src="/Assets/user.svg"
+          <Image
+            src={data?.profileImageUrl}
             alt="userProfile"
-            className="w-30 h-24 rounded-full"
+            width={96}
+            height={96}
+            className="h-24 w-24 rounded-full object-cover"
+            unoptimized
           />
         </div>
-        <h2 className="text-lg font-semibold">User name</h2>
-        <p className="text-gray-500">Profession</p>
+        <h2 className="text-lg font-semibold">
+          {data?.firstName} {data?.lastName}
+        </h2>
+        <p className="text-gray-500">{data?.profession ?? 'Profession'}</p>
       </Link>
+
       <div className="my-4 flex justify-around text-sm">
         <div>
-          <p className="font-bold">40</p>
+          <p className="font-bold">{data?.posts ?? 0}</p>
           <p>Posts</p>
         </div>
         <div>
-          <p className="font-bold">120</p>
+          <p className="font-bold">{data?.following ?? 0}</p>
           <p>Following</p>
         </div>
         <div>
-          <p className="font-bold">2.9K</p>
+          <p className="font-bold">{data?.followers ?? 0}</p>
           <p>Followers</p>
         </div>
       </div>
