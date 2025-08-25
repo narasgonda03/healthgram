@@ -1,7 +1,7 @@
 import {
   useAddFollower,
   useDeleteFollower,
-} from '@/hooks/activity/follower.action';
+} from '@/hooks/likesComments/follower.action';
 import Image from 'next/image';
 import { useState } from 'react';
 

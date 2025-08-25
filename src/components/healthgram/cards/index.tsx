@@ -2,7 +2,7 @@
 import { cn } from '@/lib/utils';
 import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
-import { useActivityInteractions } from '@/hooks/useActivityInteractions';
+import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
 
 type ActivityProps = {

@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { useFollowers } from '@/hooks/activity/follower.action';
+import { useFollowers } from '@/hooks/likesComments/follower.action';
 import FollowerCard from '../Cards/followerCard';
 
 export default function FollowsList() {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useUserProfile } from '@/hooks/activity/userProfile.action';
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 
 export default function Profile() {
   const { profile } = useUserProfile();

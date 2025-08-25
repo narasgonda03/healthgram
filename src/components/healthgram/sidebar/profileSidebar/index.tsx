@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { User } from 'lucide-react';
-import { useUserProfile } from '@/hooks/activity/userProfile.action';
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 
 const ProfileSidebar: React.FC = () => {
   const { profile } = useUserProfile();
@@ -27,7 +27,7 @@ const ProfileSidebar: React.FC = () => {
   const data = profile.data;
 
   return (
-    <div className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
+    <div className="rounded-lg bg-indigo-900 p-6 text-white shadow-lg desktop:h-80 desktop:w-[500px]">
       <div className="z-20 mb-6 flex items-center space-x-3">
         {data?.profileImageUrl ? (
           <Image

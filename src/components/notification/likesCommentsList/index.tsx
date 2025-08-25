@@ -1,6 +1,6 @@
 'use client';
 
-import { useLikesComments } from '@/hooks/activity/likesComments.action';
+import { useLikesComments } from '@/hooks/likesComments/likesComments.action';
 import LikesCommentsCard from '../Cards/likesCommentsCard';
 
 export default function LikesCommentsList() {
