@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Input } from '@/components/ui/input';
-
+import { ChevronDown } from 'lucide-react';
 type TagOption = {
   id: string;
   label: string;
@@ -13,22 +13,44 @@ const tags: TagOption[] = [
 ];
 
 export default function CreatePostForm() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState('Everyone');
+
+  const options = [
+    {
+      label: 'Everyone',
+      description:
+        'Anyone on Strava can view this activity. This activity will be visible on segment and challenge leaderboards, and other Strava features.',
+    },
+    {
+      label: 'Followers',
+      description:
+        "Only your followers will be able to access this activity's details. This activity will not appear on segment or challenge leaderboards, but may still count toward some challenge goals.",
+    },
+    {
+      label: 'Only You',
+      description:
+        "This activity is private. Only you can view it. It won't show up on leaderboards or elsewhere on Strava, including group activities or Flybys.",
+    },
+  ];
+
+  const selectedOption = options.find((opt) => opt.label === selected);
   return (
     <div className="mx-auto w-4/5 p-6">
       <h1 className="mb-6 text-3xl font-bold">Upload Post</h1>
       <div className="mb-2 grid grid-cols-1 gap-2 md:grid-cols-3">
         <div>
-          <label className="block py-1 text-sm font-medium">Distance</label>
+          <label className="block py-1 text-xs">Distance</label>
           <div className="flex flex-auto">
             <Input
               type="text"
               name="distance"
-              className="rounded-l border px-3 py-2"
+              className="rounded-l border px-3 py-2 text-xs"
               placeholder="Distance"
             />
             <select
               name="distanceUnit"
-              className="rounded-r border border-l-0 px-2 py-2"
+              className="rounded-r border border-l-0 px-2 py-2 text-xs"
               defaultValue="kilometers"
             >
               <option>kilometers</option>
@@ -37,9 +59,9 @@ export default function CreatePostForm() {
           </div>
         </div>
         <div>
-          <label className="block py-1 text-sm font-medium">Duration</label>
+          <label className="block py-1 text-xs">Duration</label>
           <div className="flex border border-gray-300 text-center">
-            <div className="flex items-center border-r border-gray-300 px-3 py-2">
+            <div className="flex items-center border-r border-gray-300 px-3">
               <input
                 type="text"
                 name="hr"
@@ -47,9 +69,9 @@ export default function CreatePostForm() {
                 placeholder="00"
                 defaultValue="01"
               />
-              <span className="ml-1 text-sm text-gray-400">hr</span>
+              <span className="ml-1 text-xs text-gray-400">hr</span>
             </div>
-            <div className="flex items-center border-r border-gray-300 px-3 py-2">
+            <div className="flex items-center border-r border-gray-300 px-3">
               <input
                 type="text"
                 name="min"
@@ -57,9 +79,9 @@ export default function CreatePostForm() {
                 placeholder="00"
                 defaultValue="00"
               />
-              <span className="text-sm text-gray-400">min</span>
+              <span className="text-xs text-gray-400">min</span>
             </div>
-            <div className="flex items-center px-3 py-2">
+            <div className="flex items-center px-3 py-1">
               <input
                 type="text"
                 name="sec"
@@ -67,24 +89,22 @@ export default function CreatePostForm() {
                 placeholder="00"
                 defaultValue="00"
               />
-              <span className="ml-1 text-sm text-gray-400">s</span>
+              <span className="ml-1 text-xs text-gray-400">s</span>
             </div>
           </div>
         </div>
         <div>
-          <label className="block px-4 py-1 text-sm font-medium">
-            Elevation
-          </label>
+          <label className="block px-4 py-1 text-xs">Elevation</label>
           <div className="flex flex-auto px-4">
             <input
               type="text"
               name="elevation"
-              className="rounded-l border px-4 py-2"
+              className="rounded-l border px-4 py-2 text-xs"
               placeholder="Elevation"
             />
             <select
               name="elevationUnit"
-              className="rounded-r border border-l-0 px-4 py-2"
+              className="rounded-r border border-l-0 px-4 py-2 text-xs"
               defaultValue="meters"
             >
               <option>meters</option>
@@ -96,10 +116,10 @@ export default function CreatePostForm() {
       <hr className="my-6 bg-black" />
       <div className="mb-4 grid grid-cols-1 gap-8 md:grid-cols-4">
         <div>
-          <label className="block text-sm font-medium">Sport</label>
+          <label className="block text-xs">Sport</label>
           <select
             name="sport"
-            className="w-full rounded border px-1 py-2"
+            className="w-full rounded border px-1 py-2 text-sm"
             defaultValue="Run"
           >
             <option>Run</option>
@@ -109,7 +129,7 @@ export default function CreatePostForm() {
         </div>
 
         <div className="">
-          <label className="block text-sm font-medium">Date & Time</label>
+          <label className="block text-xs">Date & Time</label>
           <div className="flex w-fit overflow-hidden border border-gray-300">
             <input
               type="date"
@@ -121,207 +141,229 @@ export default function CreatePostForm() {
         </div>
       </div>
       <div className="mb-4">
-        <label className="block text-sm font-medium">Title</label>
+        <label className="ttext-xs block">Title</label>
         <div className="grid md:grid-cols-2">
           <input
             type="text"
             name="title"
             placeholder="Lunch Run"
-            className="w-full rounded border px-3 py-2"
+            className="w-full rounded border px-3 py-2 text-sm"
           />
         </div>
       </div>
       <div className="space-y-2">
-        <label className="block font-medium">Description</label>
+        <label className="block text-xs">Description</label>
         <textarea
           name="description"
           placeholder="How'd it go? Share more about your activity and use @ to tag someone."
-          className="h-28 w-1/2 rounded border border-gray-300 px-3 py-2"
+          className="h-28 w-1/2 rounded border border-gray-300 px-3 py-2 text-sm"
         />
       </div>
       <hr className="my-6" />
-      <div className="max-w-screen-xl">
-        <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-5">
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Type of Run
-            </label>
-            <select
-              className="w-full rounded border px-3 py-2"
-              name="typeOfRun"
-              defaultValue=""
-            >
-              <option value=""></option>
-              <option value="race">Race</option>
-              <option value="long">Long</option>
-              <option value="tempo">Tempo</option>
-            </select>
-          </div>
+      <div className="flex">
+        <div className="w-2/4">
+          <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div>
+              <label className="mb-1 block text-xs">Type of Run</label>
+              <select
+                className="w-full rounded border px-3 py-2 text-sm"
+                name="typeOfRun"
+                defaultValue=""
+              >
+                <option value=""></option>
+                <option value="race">Race</option>
+                <option value="long">Long</option>
+                <option value="tempo">Tempo</option>
+              </select>
+            </div>
 
-          <div>
-            <h2 className="mb-1 block text-sm font-medium">Tags</h2>
-            <div className="flex gap-4">
-              {tags.map((tag) => (
-                <label
-                  key={tag.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-sm font-medium"
-                  style={{
-                    clipPath:
-                      'polygon(10% 0, 100% 10, 100% 100%, 10% 100%, 0 50%)',
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="tag"
-                    value={tag.id}
-                    className="form-radio text-blue-600"
-                  />
-                  {tag.label}
-                </label>
-              ))}
+            <div>
+              <h2 className="mb-1 block text-xs">Tags</h2>
+              <div className="flex gap-4">
+                {tags.map((tag) => (
+                  <label
+                    key={tag.id}
+                    className="flex cursor-pointer items-center gap-2 rounded-md border border-gray-500 px-2 py-2 text-xs"
+                    style={{
+                      clipPath:
+                        'polygon(10% 0, 100% 10, 100% 100%, 10% 100%, 0 50%)',
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name="tag"
+                      value={tag.id}
+                      className="form-radio text-blue-600"
+                    />
+                    {tag.label}
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="mr-4 grid grid-cols-1 gap-2">
+            <div className="w-full">
+              <label className="mb-1 text-xs">Private Notes</label>
+              <textarea
+                name="notes"
+                placeholder="Jot down private notes here. Only you can see these."
+                rows={5}
+                className="w-full rounded border px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div className="w-full rounded-md border bg-white p-4 shadow">
+              <h3 className="mb-2 text-sm">Privacy Controls</h3>
+              <p className="text-xs">WHO CAN SEE?</p>
+
+              {/* Selected option (always visible) */}
+              <div
+                className="mt-2 flex cursor-pointer items-center justify-between"
+                onClick={() => setIsOpen(!isOpen)}
+              >
+                <div>
+                  <p className="text-xs font-semibold">
+                    {selectedOption?.label}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {selectedOption?.description}
+                  </p>
+                </div>
+                <ChevronDown
+                  className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                />
+              </div>
+
+              {/* Dropdown options (excluding selected one) */}
+              {isOpen && (
+                <div className="mt-3 space-y-3">
+                  {options
+                    .filter((opt) => opt.label !== selected)
+                    .map((opt) => (
+                      <div
+                        key={opt.label}
+                        className="cursor-pointer border-t-2 pt-2"
+                        onClick={() => {
+                          setSelected(opt.label);
+                          setIsOpen(false);
+                        }}
+                      >
+                        <p className="text-xs font-semibold">{opt.label}</p>
+                        <p className="text-xs text-gray-500">
+                          {opt.description}
+                        </p>
+                      </div>
+                    ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Private Notes
+        <div className="mx-auto w-2/4 max-w-4xl p-2">
+          <div className="mb-6">
+            <label htmlFor="shoes" className="block text-xs text-gray-700">
+              Shoes
             </label>
-            <textarea
-              name="notes"
-              placeholder="Jot down private notes here. Only you can see these."
-              rows={5}
-              className="w-full rounded border px-3 py-2"
-            />
-          </div>
-          <div className="md:grid-col-2 grid grid-cols-1 gap-6"></div>
-          <div>
-            <label className="mb-2 block text-sm font-semibold">
-              Privacy Controls
-            </label>
-            <div className="space-y-2 rounded border p-3">
-              <div className="flex items-start gap-2">
-                <input
-                  type="radio"
-                  name="privacy"
-                  value="everyone"
-                  defaultChecked
-                />
-                <div>
-                  <p className="text-sm font-medium">Everyone</p>
-                  <p className="text-xs text-gray-500">
-                    Anyone can view this activity on leaderboards, segments,
-                    etc.
-                  </p>
-                </div>
-              </div>
+            <div className="flex items-center space-x-2">
+              <select
+                id="shoes"
+                name="shoes"
+                className="mt-1 block w-60 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              >
+                <option className="text-sm">No Shoes</option>
+              </select>
+              <button className="text-sm text-blue-600 hover:underline">
+                + New Shoes
+              </button>
             </div>
-            <div className="mx-auto max-w-4xl p-2">
-              <div className="mb-6">
-                <label
-                  htmlFor="shoes"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Shoes
-                </label>
-                <div className="flex items-center space-x-2">
-                  <select
-                    id="shoes"
-                    name="shoes"
-                    className="mt-1 block w-60 rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
-                  >
-                    <option>No Shoes</option>
-                  </select>
-                  <button className="text-sm text-blue-600 hover:underline">
-                    + New Shoes
-                  </button>
-                </div>
-              </div>
-              <div className="mb-6">
-                <div className="flex items-center justify-between">
-                  <label className="block text-sm font-medium text-gray-700">
-                    Perceived Exertion
-                    <span className="cursor-pointer px-3 text-xs text-gray-400">
-                      ⓘ
-                    </span>
-                  </label>
-                </div>
-                <p className="mt-2 text-sm text-gray-600">
+          </div>
+          <div className="mb-6">
+            <div className="flex items-center justify-between">
+              <label className="block text-xs text-gray-700">
+                Perceived Exertion
+                <span className="cursor-pointer px-3 text-xs text-gray-400">
+                  ⓘ
+                </span>
+              </label>
+            </div>
+            <div className="flex">
+              <div className="mr-4 mt-7 w-2/4">
+                <p className="mb-3 text-sm font-semibold text-gray-600">
                   How did that activity feel?
                 </p>
-                <div className="mt-3">
+                <div className="mt-6">
                   <input
                     type="range"
                     min="1"
                     max="10"
                     name="perceivedEffort"
-                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
+                    className="h-1 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
                   />
-                  <div className="mt-1 flex justify-between text-xs text-gray-500">
+                  <div className="mt-2 flex justify-between text-xs text-gray-500">
                     <span>Easy</span>
                     <span>Moderate</span>
                     <span>Max Effort</span>
                   </div>
                 </div>
-                <div className="mt-4 rounded-md bg-gray-100 p-4 text-sm text-gray-700">
-                  <strong className="mb-1 block font-semibold">
-                    What Is Perceived Exertion?
-                  </strong>
-                  <p>
-                    Perceived Exertion is how hard your workout felt overall.
-                    Add it to your activities to track how your body is
-                    responding to your training. Perceived Exertion can also be
-                    used in place of heart rate data with subscription features,
-                    so you can better understand how your fitness is trending
-                    over time.
-                  </p>
-                </div>
               </div>
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="block text-sm font-medium text-gray-700">
-                    Hidden Details
-                    <span className="cursor-pointer px-2 text-xs text-gray-400">
-                      ⓘ
-                    </span>
-                  </label>
-                </div>
-                <div className="mt-3 space-y-2">
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="checkbox"
-                      name="hiddenDetailsStartTime"
-                      className="form-checkbox h-4 w-4 text-blue-600"
-                    />
-                    <span className="text-sm text-gray-700">Start Time</span>
-                  </label>
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="checkbox"
-                      name="hiddenDetailsCalories"
-                      className="form-checkbox h-4 w-4 text-blue-600"
-                    />
-                    <span className="text-sm text-gray-700">Calories</span>
-                  </label>
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="checkbox"
-                      name="hiddenDetailsPace"
-                      className="form-checkbox h-4 w-4 text-blue-600"
-                    />
-                    <span className="text-sm text-gray-700">Pace</span>
-                  </label>
-                </div>
+              <div className="mt-4 w-2/4 rounded-md bg-gray-100 p-4 text-xs text-gray-700">
+                <strong className="mb-1 block font-semibold">
+                  What Is Perceived Exertion?
+                </strong>
+                <p>
+                  Perceived Exertion is how hard your workout felt overall. Add
+                  it to your activities to track how your body is responding to
+                  your training. Perceived Exertion can also be used in place of
+                  heart rate data with subscription features, so you can better
+                  understand how your fitness is trending over time.
+                </p>
               </div>
             </div>
           </div>
+          <div>
+            <div className="flex items-center justify-between">
+              <label className="block text-xs text-gray-700">
+                Hidden Details
+                <span className="cursor-pointer px-2 text-xs text-gray-400">
+                  ⓘ
+                </span>
+              </label>
+            </div>
+            <div className="mt-3 space-y-2">
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  name="hiddenDetailsStartTime"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Start Time</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  name="hiddenDetailsCalories"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Calories</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  name="hiddenDetailsPace"
+                  className="form-checkbox h-4 w-4 text-blue-600"
+                />
+                <span className="text-sm text-gray-700">Pace</span>
+              </label>
+            </div>
+          </div>
         </div>
-        <div className="max-2xl flex gap-4 pt-4">
-          <button className="rounded bg-blue-700 px-5 py-2 text-white">
-            Create
-          </button>
-          <button className="font-medium text-blue-600">Cancel</button>
-        </div>
+      </div>
+      <hr className="my-6" />
+      <div className="max-2xl flex gap-4 pt-4">
+        <button className="rounded bg-blue-700 px-5 py-2 text-white">
+          Create
+        </button>
+        <button className="font-medium text-blue-600">Cancel</button>
       </div>
     </div>
   );
