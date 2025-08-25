@@ -31,7 +31,14 @@ const ProfileSidebar: React.FC = () => {
       <div className="z-20 mb-6 flex items-center space-x-3">
         {data?.profileImageUrl ? (
           <Image
-            src={data.profileImageUrl}
+            src={
+              data.profileImageUrl ||
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+            }
+            onError={(e) =>
+              (e.currentTarget.src =
+                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+            }
             alt="User Profile"
             width={48}
             height={48}

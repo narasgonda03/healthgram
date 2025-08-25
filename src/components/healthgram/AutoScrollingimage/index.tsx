@@ -35,9 +35,16 @@ export const AutoScrollingimage = ({ images }: Props) => {
         {images.map((img, i) => (
           <div className="keen-slider__slide" key={i}>
             <img
-              src={img}
+              src={
+                img ||
+                'https://talentclick.com/wp-content/uploads/2021/08/placeholder-image.png'
+              }
+              onError={(e) =>
+                (e.currentTarget.src =
+                  'https://talentclick.com/wp-content/uploads/2021/08/placeholder-image.png')
+              }
               alt={`Slide ${i}`}
-              className="max-h-[300px] w-full object-cover"
+              className="h-80 w-full object-cover"
             />
           </div>
         ))}

@@ -2,9 +2,18 @@
 import { Smile, Paperclip } from 'lucide-react';
 import { ActivityCard } from '../cards';
 import { useState } from 'react';
+import { useActivityFeed } from '@/hooks/activity/useActivityFeed';
 
 export default function MainContentAndCards() {
   const [activeTab, setActiveTab] = useState<'ForYou' | 'Following'>('ForYou');
+  const { data, isLoading, isError, error } = useActivityFeed();
+  console.log('Activity Feed Data:', data);
+  console.log('API raw data:', data);
+
+  const activities = data?.data || [];
+
+  if (error) console.error('Activity Feed Error:', error);
+
   return (
     <>
       <div className="flex h-full w-full flex-col gap-6">
@@ -50,94 +59,36 @@ export default function MainContentAndCards() {
               Following
             </button>
           </div>
-          <p className="-mb-4 font-semibold text-gray-700">Trending</p>
-        </div>
+          {/* <p className="-mb-4 font-semibold text-gray-700">Trending</p> */}
+          <div className="space-y-4 object-cover">
+            {isLoading && <div>Loading...</div>}
+            {isError && <div>Error loading activities.</div>}
 
-        <div className="space-y-4 object-cover">
-          <ActivityCard
-            userName="Tushar Shendkar"
-            userAvatar="/Assets/user.svg"
-            time="Posted 7 hrs ago"
-            activityMap={['/Assets/healthgram/firstimage.png']}
-            message="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-          labore et dolore magna aliqua. "
-            Likes={3}
-            comment={{
-              name: 'Ajay Supekar',
-              avatar: '/Assets/user.svg',
-              message: 'Great job!',
-              timeAgo: '2 hrs ago',
-            }}
-          />
-
-          <ActivityCard
-            userName="Ramesh Pawar"
-            userAvatar="/Assets/user.svg"
-            time="Posted 2 hrs ago"
-            activityMap={[
-              '/Assets/healthgram/firstimage.png',
-              '/Assets/healthgram/secondimage.png',
-              '/Assets/healthgram/thirdimage.png',
-            ]}
-            message="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-"
-            Likes={3}
-            comment={{
-              name: 'Meena Jain',
-              avatar: '/Assets/user.svg',
-              message: 'Impressive ride!',
-              timeAgo: '1 hour ago',
-            }}
-          />
-          <ActivityCard
-            userName="Tushar Shendkar"
-            userAvatar="/Assets/user.svg"
-            time="Posted 7 hrs ago"
-            activityMap={['/Assets/healthgram/firstimage.png']}
-            message="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-          labore et dolore magna aliqua. "
-            Likes={3}
-            comment={{
-              name: 'Ajay Supekar',
-              avatar: '/Assets/user.svg',
-              message: 'Great job!',
-              timeAgo: '2 hrs ago',
-            }}
-          />
-          <ActivityCard
-            userName="Tushar Shendkar"
-            userAvatar="/Assets/user.svg"
-            time="Posted 7 hrs ago"
-            activityMap={['/Assets/healthgram/firstimage.png']}
-            message="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-          labore et dolore magna aliqua. "
-            Likes={3}
-            comment={{
-              name: 'Ajay Supekar',
-              avatar: '/Assets/user.svg',
-              message: 'Great job!',
-              timeAgo: '2 hrs ago',
-            }}
-          />
-          <ActivityCard
-            userName="Ramesh Pawar"
-            userAvatar="/Assets/user.svg"
-            time="Posted 2 hrs ago"
-            activityMap={[
-              '/Assets/healthgram/firstimage.png',
-              '/Assets/healthgram/secondimage.png',
-              '/Assets/healthgram/thirdimage.png',
-            ]}
-            message="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-"
-            Likes={3}
-            comment={{
-              name: 'Meena Jain',
-              avatar: '/Assets/user.svg',
-              message: 'Impressive ride!',
-              timeAgo: '1 hour ago',
-            }}
-          />
+            {activities.length > 0 ? (
+              activities.map((activity: any) => (
+                <ActivityCard
+                  key={activity.id}
+                  userName={`${activity.userFirstName} ${activity.userLastName}`}
+                  userAvatar={activity.imageLink || '/Assets/user.svg'}
+                  time={`Posted on ${activity.createdAt}`}
+                  activityMap={activity.imageLink ? [activity.imageLink] : []}
+                  message={
+                    activity.title +
+                    (activity.description ? `: ${activity.description}` : '')
+                  }
+                  Likes={activity.likeCount}
+                  comment={{
+                    name: activity.userFirstName,
+                    avatar: activity.imageLink || '/Assets/user.svg',
+                    message: activity.description || '',
+                    timeAgo: '',
+                  }}
+                />
+              ))
+            ) : (
+              <div>No activities found.</div>
+            )}
+          </div>
         </div>
       </div>
     </>

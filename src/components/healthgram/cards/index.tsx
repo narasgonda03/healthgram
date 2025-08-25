@@ -54,9 +54,16 @@ export const ActivityCard = ({
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
         <img
-          src={userAvatar}
+          src={
+            userAvatar ||
+            'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+          }
+          onError={(e) =>
+            (e.currentTarget.src =
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+          }
           alt={userName}
-          className="h-[38px] w-[38px] rounded-full"
+          className="h-[38px] w-[38px] rounded-full bg-cover"
         />
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
