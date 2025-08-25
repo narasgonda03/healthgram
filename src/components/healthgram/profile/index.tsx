@@ -30,7 +30,14 @@ export default function Profile() {
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
           <Image
-            src={data?.profileImageUrl}
+            src={
+              data?.profileImageUrl ||
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+            }
+            onError={(e) =>
+              (e.currentTarget.src =
+                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+            }
             alt="userProfile"
             width={96}
             height={96}

@@ -126,4 +126,13 @@ export class ActivityService {
       throw new Error('Failed to add activity like');
     }
   }
+  static async getfetchActivityFeed() {
+    try {
+      const response = await this.client.get('api/healthgram/activity/feed');
+      return response.data;
+    } catch (error) {
+      console.log(error);
+      throw new Error('Failed to get activity feed');
+    }
+  }
 }
