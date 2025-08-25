@@ -1,15 +1,53 @@
+'use client';
+
 import React from 'react';
+import Image from 'next/image';
 import { User } from 'lucide-react';
+import { useUserProfile } from '@/hooks/activity/userProfile.action';
 
 const ProfileSidebar: React.FC = () => {
-  return (
-    <aside className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
-      <div className="z-20 mb-6 flex items-center space-x-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
-          <User className="text-gray-600" size={28} />
-        </div>
-        <h2 className="text-lg font-semibold">RUPESH ARJUN</h2>
+  const { profile } = useUserProfile();
+
+  if (profile.isLoading) {
+    return (
+      <div className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
+        <p>Loading...</p>
       </div>
+    );
+  }
+
+  if (profile.isError) {
+    return (
+      <div className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
+        <p className="text-red-400">Failed to load profile</p>
+      </div>
+    );
+  }
+
+  const data = profile.data;
+
+  return (
+    <div className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
+      <div className="z-20 mb-6 flex items-center space-x-3">
+        {data?.profileImageUrl ? (
+          <Image
+            src={data.profileImageUrl}
+            alt="User Profile"
+            width={48}
+            height={48}
+            className="h-12 w-12 rounded-full object-cover"
+            unoptimized
+          />
+        ) : (
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
+            <User className="text-gray-600" size={28} />
+          </div>
+        )}
+        <h2 className="text-lg font-semibold">
+          {data?.firstName} {data?.lastName}
+        </h2>
+      </div>
+
       <nav className="flex flex-col space-y-4 text-sm">
         <a
           href="/create-post"
@@ -33,7 +71,7 @@ const ProfileSidebar: React.FC = () => {
           Log in/Sign in
         </a>
       </nav>
-    </aside>
+    </div>
   );
 };
 
