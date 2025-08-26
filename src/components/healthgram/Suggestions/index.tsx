@@ -2,10 +2,7 @@
 import React, { useState } from 'react';
 import { Input } from '../../ui/input';
 import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommendation.action';
-import {
-  useAddFollower,
-  useDeleteFollower,
-} from '@/hooks/likesComments/follower.action';
+import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 
 export default function SuggestionsList() {
@@ -13,7 +10,6 @@ export default function SuggestionsList() {
 
   const { recommendations } = useUserRecommendations({ page: 1 });
   const { mutate: followUser } = useAddFollower();
-  const { mutate: unfollowUser } = useDeleteFollower();
 
   if (recommendations.isLoading) {
     return (
@@ -75,21 +71,12 @@ export default function SuggestionsList() {
               </div>
             </div>
 
-            {user.isFollowing ? (
-              <button
-                onClick={() => unfollowUser(user.userId)}
-                className="text-xm rounded-3xl bg-gray-400 px-8 py-1 text-white"
-              >
-                Unfollow
-              </button>
-            ) : (
-              <button
-                onClick={() => followUser({ followerId: user.userId })}
-                className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
-              >
-                Follow
-              </button>
-            )}
+            <button
+              onClick={() => followUser({ friendId: user.userId })}
+              className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
+            >
+              Follow
+            </button>
           </div>
         ))
       )}
