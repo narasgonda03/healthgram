@@ -1,6 +1,8 @@
 import { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { AxiosConfig } from '../config/axios';
 
+const mainBaseURL = process.env.NEXT_PUBLIC_MAIN_API_URL;
+// Remove AxiosConfigProps from here. Use the one from axios.ts
 export class EditProfileService {
   private static handleRequest(config: AxiosRequestConfig): AxiosRequestConfig {
     console.log(`Making request to ${config.url} with headers:`);
@@ -20,6 +22,7 @@ export class EditProfileService {
   }
 
   private static readonly client = new AxiosConfig({
+    baseURL: mainBaseURL,
     onRequest: EditProfileService.handleRequest,
     onResponse: EditProfileService.handleResponse,
     onError: EditProfileService.handleError,
