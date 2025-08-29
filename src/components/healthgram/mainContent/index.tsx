@@ -48,7 +48,7 @@ export default function MainContentAndCards() {
             >
               For You
             </button>
-            <button
+            {/* <button
               onClick={() => setActiveTab('Following')}
               className={`pb-2 font-semibold ${
                 activeTab === 'Following'
@@ -57,7 +57,7 @@ export default function MainContentAndCards() {
               }`}
             >
               Following
-            </button>
+            </button> */}
           </div>
           {/* <p className="-mb-4 font-semibold text-gray-700">Trending</p> */}
           <div className="space-y-4 object-cover">
