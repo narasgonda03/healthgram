@@ -15,9 +15,15 @@ export const useFollowers = () => {
 export const useAddFollower = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: FollowerService.addFollower,
+    mutationFn: (payload: { friendId: number }) =>
+      FollowerService.addFollower(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['followers'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      queryClient.invalidateQueries({
+        queryKey: ['user-recommendations'],
+        exact: false,
+      });
     },
   });
 };
@@ -25,10 +31,14 @@ export const useAddFollower = () => {
 export const useDeleteFollower = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (followerId: number) =>
-      FollowerService.deleteFollower(followerId),
+    mutationFn: (friendId: number) => FollowerService.deleteFollower(friendId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['followers'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+      queryClient.invalidateQueries({
+        queryKey: ['user-recommendations'],
+        exact: false,
+      });
     },
   });
 };
