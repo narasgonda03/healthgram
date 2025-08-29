@@ -35,28 +35,18 @@ export class FollowerService {
     }
   }
 
-  static async addFollower(payload: any) {
-    try {
-      const response = await this.client.post(
-        '/api/healthgram/follow/add',
-        payload
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to add follower');
-    }
+  static async addFollower(payload: { friendId: number }) {
+    const response = await this.client.post(
+      '/api/healthgram/follow/add',
+      payload
+    );
+    return response.data;
   }
 
-  static async deleteFollower(followerId: number) {
-    try {
-      const response = await this.client.delete(
-        `/api/healthgram/follow/delete/${followerId}`
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error(`Failed to delete follower with ID: ${followerId}`);
-    }
+  static async deleteFollower(friendId: number) {
+    const response = await this.client.delete(
+      `/api/healthgram/follow/delete/${friendId}`
+    );
+    return response.data;
   }
 }
