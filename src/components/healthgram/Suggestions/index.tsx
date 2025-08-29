@@ -57,7 +57,14 @@ export default function SuggestionsList() {
           >
             <div className="flex items-center gap-2">
               <img
-                src={user.profileImageLink || '/Assets/user.jpg'}
+                src={
+                  user.profileImageLink ||
+                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+                }
+                onError={(e) =>
+                  (e.currentTarget.src =
+                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+                }
                 className="h-[50px] w-[50px] rounded-full object-cover"
                 alt={`${user.firstName} ${user.lastName}`}
               />
