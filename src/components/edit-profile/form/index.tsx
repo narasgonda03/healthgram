@@ -1,8 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import {
+  useEditProfile,
+  useUpdateProfile,
+} from '@/hooks/profile/editProfile.action';
 
 export default function ProfileForm() {
+  const { profile } = useEditProfile();
+  const { mutate: updateProfile, isPending } = useUpdateProfile();
+
   const [formData, setFormData] = useState({
     name: '',
     username: '',
@@ -10,11 +17,43 @@ export default function ProfileForm() {
     specialty: '',
   });
 
-  const handleChange = () => {
-    setFormData({ ...formData });
+  useEffect(() => {
+    if (profile.data) {
+      setFormData({
+        name: profile.data.name || '',
+        username: profile.data.username || '',
+        bio: profile.data.bio || '',
+        specialty: profile.data.specialty || '',
+      });
+    }
+  }, [profile.data]);
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+  const handleSubmit = () => {
+    updateProfile(formData, {
+      onSuccess: () => {
+        alert('Profile updated successfully!');
+      },
+      onError: () => {
+        alert('Failed to update profile');
+      },
+    });
   };
 
-  const handleSubmit = () => {};
+  if (profile.isLoading) {
+    return <p>Loading profile...</p>;
+  }
+
+  if (profile.isError) {
+    return <p>Error loading profile</p>;
+  }
 
   return (
     <div className="flex w-full flex-col rounded-lg bg-white p-6 shadow md:w-2/3">
@@ -27,9 +66,12 @@ export default function ProfileForm() {
             className="mb-2 h-28 w-28 rounded-full border-4 border-white object-cover"
           />
         </div>
-        <p className="text-lg font-semibold">User Name</p>
-        <p className="mb-6 text-sm text-gray-500">@user_name</p>
+        <p className="text-lg font-semibold">{formData.name || 'User Name'}</p>
+        <p className="mb-6 text-sm text-gray-500">
+          @{formData.username || 'user_name'}
+        </p>
       </div>
+
       <div className="mb-4">
         <label className="block text-sm font-medium">Name</label>
         <input
@@ -43,7 +85,7 @@ export default function ProfileForm() {
       </div>
 
       <div className="mb-4">
-        <label className="block text-sm font-medium">User Name:</label>
+        <label className="block text-sm font-medium">User Name</label>
         <input
           type="text"
           name="username"
@@ -65,8 +107,8 @@ export default function ProfileForm() {
         />
       </div>
 
-      <div className="mb-4">
-        <label className="block text-sm font-medium">Specialty:</label>
+      {/* <div className="mb-4">
+        <label className="block text-sm font-medium">Specialty</label>
         <select
           name="specialty"
           value={formData.specialty}
@@ -74,14 +116,18 @@ export default function ProfileForm() {
           className="mt-1 w-full rounded-lg border border-[#ccc] px-3 py-2 outline-none"
         >
           <option value="">Select</option>
+          <option value="fitness">Fitness</option>
+          <option value="nutrition">Nutrition</option>
+          <option value="yoga">Yoga</option>
         </select>
-      </div>
+      </div> */}
 
       <button
         onClick={handleSubmit}
-        className="w-full rounded-full bg-[#312e81] py-2 font-semibold text-white hover:bg-[#3730a3]"
+        disabled={isPending}
+        className="w-full rounded-full bg-[#312e81] py-2 font-semibold text-white hover:bg-[#3730a3] disabled:opacity-50"
       >
-        Save
+        {isPending ? 'Saving...' : 'Save'}
       </button>
     </div>
   );

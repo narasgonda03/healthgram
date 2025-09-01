@@ -17,6 +17,7 @@ const baseHeaders: Headers = {
 };
 
 interface AxiosConfigProps {
+  baseURL?: string;
   headers?: Headers;
   prefix?: `/${string}`;
   allowMultipleInterceptors?: boolean;
@@ -32,11 +33,12 @@ export class AxiosConfig {
   private readonly allowMultipleInterceptors: boolean = false;
 
   private createInstance({
+    baseURL,
     headers = {},
     prefix = '/',
-  }: Pick<AxiosConfigProps, 'headers' | 'prefix'>) {
+  }: Pick<AxiosConfigProps, 'baseURL' | 'headers' | 'prefix'>) {
     return axios.create({
-      baseURL: env.NEXT_PUBLIC_API_URL + (prefix ?? ''),
+      baseURL: (baseURL ?? env.NEXT_PUBLIC_API_URL) + (prefix ?? ''),
       headers: {
         ...baseHeaders,
         ...headers,
@@ -94,6 +96,7 @@ export class AxiosConfig {
   }
 
   constructor({
+    baseURL,
     allowMultipleInterceptors = false,
     headers,
     prefix,
@@ -102,7 +105,7 @@ export class AxiosConfig {
     onError,
   }: AxiosConfigProps = {}) {
     this.allowMultipleInterceptors = allowMultipleInterceptors;
-    this.axiosInstance = this.createInstance({ headers, prefix });
+    this.axiosInstance = this.createInstance({ baseURL, headers, prefix });
     if (onRequest) {
       this.useRequestInterceptor({ onRequest });
     }
