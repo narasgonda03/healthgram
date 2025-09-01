@@ -7,8 +7,6 @@ import { useActivityFeed } from '@/hooks/activity/useActivityFeed';
 export default function MainContentAndCards() {
   const [activeTab, setActiveTab] = useState<'ForYou' | 'Following'>('ForYou');
   const { data, isLoading, isError, error } = useActivityFeed();
-  console.log('Activity Feed Data:', data);
-  console.log('API raw data:', data);
 
   const activities = data?.data || [];
 
@@ -68,9 +66,17 @@ export default function MainContentAndCards() {
               activities.map((activity: any) => (
                 <ActivityCard
                   key={activity.id}
+                  title={activity.title}
+                  avgSpeed={activity.avgSpeed}
+                  distanceInMetres={activity.distanceInMetres}
                   userName={`${activity.userFirstName} ${activity.userLastName}`}
+                  steps={activity.steps}
+                  locality={activity.locality}
+                  state={activity.state}
+                  date={activity.date}
+                  caloriesBurned={activity.caloriesBurned}
+                  distance={activity.distance}
                   userAvatar={activity.imageLink || '/Assets/user.svg'}
-                  time={`Posted on ${activity.createdAt}`}
                   activityMap={activity.imageLink ? [activity.imageLink] : []}
                   message={
                     activity.title +
