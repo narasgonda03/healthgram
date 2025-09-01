@@ -1,10 +1,11 @@
 import React from 'react';
-import HealthGramHomePage from '@/components/healthgram';
+
+import ActivityCard from '@/components/healthgram/mainContent/mainContentDetail';
 
 const HealthgramPage: React.FC = () => {
   return (
     <div>
-      <HealthGramHomePage />
+      <ActivityCard />
     </div>
   );
 };

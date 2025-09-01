@@ -4,6 +4,7 @@ import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
+import Link from 'next/link';
 
 type ActivityProps = {
   userName: string;
@@ -96,48 +97,51 @@ export const ActivityCard = ({
         </div>
       </div>
       <div className="mx-auto w-full max-w-4xl p-4">
-        {/* Top Section */}
-        <h1 className="mb-2 text-xl font-bold hover:text-blue-500">{title}</h1>
-        <div className="flex items-start justify-between border-b pb-3">
-          {/* Left stats */}
-          <div className="flex space-x-8">
-            <div className="">
-              <p className="text-xs text-gray-500">Distance</p>
-              <p className="text-lg font-semibold">{Math.round(distance)}</p>
+        <Link href={'/healthgram'}>
+          <h1 className="mb-2 text-xl font-bold hover:text-blue-500">
+            {title}
+          </h1>
+          <div className="flex items-start justify-between border-b pb-3">
+            {/* Left stats */}
+            <div className="flex space-x-8">
+              <div>
+                <p className="text-xs text-gray-500">Distance</p>
+                <p className="text-lg font-semibold">{Math.round(distance)}</p>
+              </div>
+              <div className="border-l border-gray-600 pl-4">
+                <p className="text-xs text-gray-500">Calories Burned</p>
+                <p className="text-lg font-semibold">
+                  {Math.round(caloriesBurned)}
+                </p>
+              </div>
+              <div className="border-l border-gray-600 pl-4">
+                <p className="text-xs text-gray-500">Steps</p>
+                <p className="text-lg font-semibold">{Math.round(steps)}</p>
+              </div>
             </div>
-            <div className="border-l border-gray-600 pl-4">
-              <p className="text-xs text-gray-500">Calories Burned</p>
-              <p className="text-lg font-semibold">
-                {Math.round(caloriesBurned)}
-              </p>
-            </div>
-            <div className="border-l border-gray-600 pl-4">
-              <p className="text-xs text-gray-500">Steps</p>
-              <p className="text-lg font-semibold">{Math.round(steps)}</p>
-            </div>
+
+            {/* Achievements
+          <div className="flex flex-col items-end">
+          <p className="text-sm text-gray-500">Achievements</p>
+          <div className="flex items-center space-x-2">
+          <Trophy size={20} className="text-gray-700" />
+          <span className="text-lg font-semibold">5</span>
+          </div>
+          </div> */}
           </div>
 
-          {/* Achievements
-          <div className="flex flex-col items-end">
-            <p className="text-sm text-gray-500">Achievements</p>
-            <div className="flex items-center space-x-2">
-              <Trophy size={20} className="text-gray-700" />
-              <span className="text-lg font-semibold">5</span>
-            </div>
-          </div> */}
-        </div>
-
-        {/* Bottom Section */}
-        <div className="mt-2 space-y-1 text-sm">
-          <p>
-            <span className="text-xs">Average Speed</span>{' '}
-            <span className="text-gray-800">{avgSpeed}</span>
-          </p>
-          <p>
-            <span className="text-xs">Distance InMetres</span>{' '}
-            <span className="text-gray-800">{distanceInMetres}</span>
-          </p>
-        </div>
+          {/* Bottom Section */}
+          <div className="mt-2 space-y-1 text-sm">
+            <p>
+              <span className="text-xs">Average Speed</span>{' '}
+              <span className="text-gray-800">{avgSpeed}</span>
+            </p>
+            <p>
+              <span className="text-xs">Distance InMetres</span>{' '}
+              <span className="text-gray-800">{distanceInMetres}</span>
+            </p>
+          </div>
+        </Link>
       </div>
       {activityMap && activityMap.length > 0 && (
         <AutoScrollingimage images={activityMap} />
