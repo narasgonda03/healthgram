@@ -4,7 +4,7 @@ import {
   CreateActivityPayload,
 } from '@/lib/services/createPost.service';
 
-export const useCreateActivity = () => {
+export const useCreateActivity = (options?: { onSuccess?: () => void }) => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -13,6 +13,7 @@ export const useCreateActivity = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['activities'] });
       queryClient.invalidateQueries({ queryKey: ['user-activities'] });
+      options?.onSuccess?.();
     },
   });
 };
