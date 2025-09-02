@@ -9,7 +9,7 @@ import Link from 'next/link';
 type ActivityProps = {
   userName: string;
   userAvatar: string;
-
+  id: number;
   title: string;
   date: number;
   locality: string;
@@ -31,6 +31,7 @@ type ActivityProps = {
 };
 
 export const ActivityCard = ({
+  id,
   userName,
   userAvatar,
   distanceInMetres,
@@ -46,7 +47,7 @@ export const ActivityCard = ({
   Likes,
   activityMap,
 }: ActivityProps) => {
-  const activityId = `${userName}-${title}`;
+  const activityId = `${id}`;
   const {
     likes,
     liked,
@@ -97,7 +98,7 @@ export const ActivityCard = ({
         </div>
       </div>
       <div className="mx-auto w-full max-w-4xl p-4">
-        <Link href={'/healthgram'}>
+        <Link href={`/healthgram/${id}`}>
           <h1 className="mb-2 text-xl font-bold hover:text-blue-500">
             {title}
           </h1>

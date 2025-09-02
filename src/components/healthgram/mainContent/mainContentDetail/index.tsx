@@ -1,8 +1,21 @@
 'use client';
-
-import Image from 'next/image';
+import { useParams } from 'next/navigation';
+import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
 
 export default function ActivityCard() {
+  const { activityDetailId } = useParams();
+  const { isLoading, error } = useActivityDetails(
+    typeof activityDetailId === 'string' || typeof activityDetailId === 'number'
+      ? activityDetailId
+      : ''
+  );
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error loading activity details</div>;
+
+  // const activity = data?.data;
+  // Render activity details here
+
   return (
     <div className="mx-auto w-full max-w-4xl rounded-lg border bg-white p-4 shadow-sm md:p-6">
       {/* Header */}
@@ -22,7 +35,7 @@ export default function ActivityCard() {
 
       <div className="mt-4 flex flex-col gap-6 md:flex-row">
         <div className="flex flex-col items-center md:items-start">
-          <Image
+          <img
             src="/Assets/user.svg"
             alt="User"
             width={80}
