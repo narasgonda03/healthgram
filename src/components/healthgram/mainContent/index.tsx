@@ -61,7 +61,6 @@ export default function MainContentAndCards() {
           <div className="space-y-4 object-cover">
             {isLoading && <div>Loading...</div>}
             {isError && <div>Error loading activities.</div>}
-
             {activities.length > 0 ? (
               activities.map((activity: any) => (
                 <ActivityCard
