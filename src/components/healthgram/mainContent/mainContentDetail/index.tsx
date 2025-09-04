@@ -4,7 +4,7 @@ import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
 
 export default function ActivityCard() {
   const { activityDetailId } = useParams();
-  const { isLoading, error } = useActivityDetails(
+  const { data, isLoading, error } = useActivityDetails(
     typeof activityDetailId === 'string' || typeof activityDetailId === 'number'
       ? activityDetailId
       : ''
@@ -13,7 +13,8 @@ export default function ActivityCard() {
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error loading activity details</div>;
 
-  // const activity = data?.data;
+  const activity = data?.data;
+  console.log('Activity Details:', activity);
   // Render activity details here
 
   return (

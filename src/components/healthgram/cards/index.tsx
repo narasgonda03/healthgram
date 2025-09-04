@@ -66,9 +66,9 @@ export const ActivityCard = ({
     showComments,
     toggleCommentsVisibility,
   } = useActivityInteractions(activityId, Likes);
-  console.log('date:', date);
+
   const { data: comment } = useComments();
-  console.log('Comments:', comment);
+
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
