@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
+import { UseMutationResult } from '@tanstack/react-query';
 
 type CommentType = {
   createdAt: ReactNode;
@@ -17,7 +18,9 @@ type CommentType = {
 
 export function useActivityInteractions(
   activityId: string,
-  initialLikes: number
+  initialLikes: number,
+  addLikeMutation: UseMutationResult<any, unknown, any, unknown>,
+  deleteLikeMutation: UseMutationResult<any, unknown, string | number, unknown>
 ) {
   const [likes, setLikes] = useState(initialLikes);
   const [liked, setLiked] = useState(false);
@@ -42,29 +45,43 @@ export function useActivityInteractions(
   };
 
   useEffect(() => {
+    // Only load comments from localStorage, not likes
     const storedComments = JSON.parse(
       localStorage.getItem(`comments-${activityId}`) || '[]'
     );
-    const likedStatus = localStorage.getItem(`liked-${activityId}`) === 'true';
     const storedLikedComments = JSON.parse(
       localStorage.getItem(`liked-comments-${activityId}`) || '{}'
     );
 
     setComments(storedComments);
-    setLiked(likedStatus);
     setLikedComments(storedLikedComments);
-    setLikes(initialLikes + (likedStatus ? 1 : 0));
   }, [activityId]);
 
   const toggleLike = () => {
     if (liked) {
-      setLikes((prev) => prev - 1);
-      localStorage.setItem(`liked-${activityId}`, 'false');
+      deleteLikeMutation.mutate(activityId, {
+        onSuccess: () => {
+          setLikes((prev) => prev - 1);
+          setLiked(false);
+        },
+        onError: (error) => {
+          console.error('Error unliking activity:', error);
+        },
+      });
     } else {
-      setLikes((prev) => prev + 1);
-      localStorage.setItem(`liked-${activityId}`, 'true');
+      addLikeMutation.mutate(
+        { activityId: parseInt(activityId) },
+        {
+          onSuccess: () => {
+            setLikes((prev) => prev + 1);
+            setLiked(true);
+          },
+          onError: (error) => {
+            console.error('Error liking activity:', error);
+          },
+        }
+      );
     }
-    setLiked(!liked);
   };
 
   const addComment = () => {
