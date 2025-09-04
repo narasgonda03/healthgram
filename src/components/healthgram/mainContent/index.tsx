@@ -64,6 +64,7 @@ export default function MainContentAndCards() {
             {activities.length > 0 ? (
               activities.map((activity: any) => (
                 <ActivityCard
+                  id={activity.id}
                   key={activity.id}
                   title={activity.title}
                   avgSpeed={activity.avgSpeed}
