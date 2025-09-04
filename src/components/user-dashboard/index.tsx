@@ -4,9 +4,11 @@ import React from 'react';
 import Image from 'next/image';
 import ProfileStats from './profile-Status';
 import ProfileFeaturesTab from '../features-tab';
-
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useState } from 'react';
+
 const UserProfileDashboard: React.FC = () => {
+  const { profile } = useUserProfile();
   const activityIcons = [
     { src: '/Assets/healthgram/lunch-run.png', alt: 'Running', hasDot: true },
     { src: '/Assets/healthgram/lunch-run1.png', alt: 'Cycling', hasDot: true },
@@ -27,38 +29,52 @@ const UserProfileDashboard: React.FC = () => {
     return date;
   });
 
-  // Get all dates for the current month
+  if (profile.isLoading) {
+    return <div className="mt-10 text-center">Loading profile...</div>;
+  }
+
+  if (profile.isError) {
+    return (
+      <div className="mt-10 text-center text-red-500">
+        Failed to load profile
+      </div>
+    );
+  }
+
+  const user = profile.data;
 
   return (
     <div className="min-h-screen bg-white">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-12 lg:flex-row">
-          {/* LEFT: Profile Info */}
           <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
-            {/* Profile Picture */}
             <div className="relative h-32 w-32 overflow-hidden rounded-full border-4 border-gray-200">
               <Image
-                src="/Assets/healthgram/firstimage.png"
-                alt="Rupesh Arjun Profile"
+                src={user?.profileImageUrl}
+                alt={user?.name || 'User Avatar'}
                 fill
                 className="object-cover"
+                unoptimized
               />
             </div>
 
-            {/* Profile Details */}
             <div className="mt-6 text-center lg:text-left">
-              <h2 className="text-3xl font-bold text-gray-900">Rupesh Arjun</h2>
-              <p className="mt-2 flex items-center justify-center text-sm text-gray-600 lg:justify-start">
+              <h2 className="text-3xl font-bold text-gray-900">
+                {user?.firstName} {user?.lastName}
+              </h2>
+              {/* <p className="mt-2 flex items-center justify-center text-sm text-gray-600 lg:justify-start">
                 <span className="mr-1">📍</span>
                 Mumbai, MAHARASHTRA
-              </p>
+              </p> */}
 
-              {/* Action Buttons */}
-              <div className="mt-4 flex items-center justify-center space-x-3 lg:justify-start">
-                <button className="rounded-lg border border-gray-300 px-6 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
-                  Following
-                </button>
-                <button className="rounded-lg border border-gray-300 p-2 transition-colors hover:bg-gray-50">
+              <div className="mt-3 flex items-center justify-center space-x-3 lg:justify-start">
+                <div className="border-gray-300 px-6 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+                  {user?.following} Following
+                </div>
+                <div className="border-gray-300 px-2 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+                  {user?.followers} Followers
+                </div>
+                {/* <button className="rounded-lg border border-gray-300 p-2 transition-colors hover:bg-gray-50">
                   <svg
                     className="h-5 w-5 text-gray-600"
                     fill="none"
@@ -78,21 +94,16 @@ const UserProfileDashboard: React.FC = () => {
                       d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                     />
                   </svg>
-                </button>
+                </button> */}
               </div>
 
-              {/* Bio */}
-              <p className="mt-4 text-sm italic text-gray-700">
-                "Mess with d best or die like a rest."
-              </p>
+              <p className="mt-4 text-sm italic text-gray-700">{user?.bio}</p>
             </div>
           </div>
 
-          {/* RIGHT: Activity Summary */}
           <div className="flex flex-col lg:w-2/3">
             <div className="flex flex-col items-start gap-8 lg:flex-row">
-              {/* Activity Stats */}
-              <div className="flex flex-col items-center lg:items-start">
+              {/* <div className="flex flex-col items-center lg:items-start">
                 <h3 className="mb-2 text-sm font-medium text-gray-900">
                   Last 4 Weeks
                 </h3>
@@ -100,18 +111,13 @@ const UserProfileDashboard: React.FC = () => {
                   <p className="text-7xl font-bold text-gray-900">0</p>
                   <p className="mt-1 text-sm text-gray-500">Total Activities</p>
                 </div>
-              </div>
-
-              {/* Activity Grid */}
+              </div> */}
               <div className="mx-auto w-fit text-center font-sans">
-                {/* Weekday Labels */}
                 <div className="grid grid-cols-7 gap-4 text-xs font-medium text-black">
                   {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
                     <div key={index}>{day}</div>
                   ))}
                 </div>
-
-                {/* Dot Grid */}
                 <div className="mt-2 grid grid-cols-7 grid-rows-6 gap-6">
                   {last28Days.map((date, i) => {
                     const isToday = i === 27; // highlight last dot as today
@@ -133,8 +139,6 @@ const UserProfileDashboard: React.FC = () => {
                   })}
                 </div>
               </div>
-
-              {/* Activity Icons */}
               <div className="flex gap-4">
                 {activityIcons.map((icon, index) => (
                   <div
