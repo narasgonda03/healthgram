@@ -1,10 +1,14 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
+import { ThumbsUp, MessageSquare, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
 import Link from 'next/link';
+import {
+  useAddActivityLike,
+  useDeleteActivityLike,
+} from '@/hooks/activityLikes/useActivityLikes';
 
 type ActivityProps = {
   userName: string;
@@ -15,7 +19,8 @@ type ActivityProps = {
   locality: string;
   distanceInMetres: number;
   state: string;
-  message: string;
+  description: string;
+  time: number;
   distance: number;
   caloriesBurned: number;
   avgSpeed: number;
@@ -41,13 +46,17 @@ export const ActivityCard = ({
   date,
   locality,
   state,
+  time,
   steps,
   caloriesBurned,
-  message,
+  description,
   Likes,
   activityMap,
 }: ActivityProps) => {
   const activityId = `${id}`;
+  const addLikeMutation = useAddActivityLike();
+  const deleteLikeMutation = useDeleteActivityLike();
+
   const {
     likes,
     liked,
@@ -65,7 +74,12 @@ export const ActivityCard = ({
     toggleCommentLike,
     showComments,
     toggleCommentsVisibility,
-  } = useActivityInteractions(activityId, Likes);
+  } = useActivityInteractions(
+    activityId,
+    Likes,
+    addLikeMutation,
+    deleteLikeMutation
+  );
 
   const { data: comment } = useComments();
 
@@ -99,25 +113,42 @@ export const ActivityCard = ({
       </div>
       <div className="mx-auto w-full max-w-4xl p-4">
         <Link href={`/healthgram/${id}`}>
-          <h1 className="mb-2 text-xl font-bold hover:text-blue-500">
+          <h1 className="mb-1 text-xl font-bold hover:text-blue-500">
             {title}
           </h1>
+          <p className="mb-4 text-base text-gray-900">
+            {/* <span className="mr-2 font-semibold hover:text-blue-500">
+          {userName}
+        </span> */}
+            {description}
+          </p>
+          {/* Bottom Section */}
           <div className="flex items-start justify-between border-b pb-3">
             {/* Left stats */}
             <div className="flex space-x-8">
               <div>
-                <p className="text-xs text-gray-500">Distance</p>
-                <p className="text-lg font-semibold">{Math.round(distance)}</p>
-              </div>
-              <div className="border-l border-gray-600 pl-4">
-                <p className="text-xs text-gray-500">Calories Burned</p>
-                <p className="text-lg font-semibold">
-                  {Math.round(caloriesBurned)}
+                <p className="text-xs text-blue-700">Distance</p>
+                <p className="text-lg font-semibold text-blue-700">
+                  {Math.round(distance)}
                 </p>
               </div>
-              <div className="border-l border-gray-600 pl-4">
-                <p className="text-xs text-gray-500">Steps</p>
-                <p className="text-lg font-semibold">{Math.round(steps)}</p>
+              <div className="border-l border-blue-700 pl-4">
+                <p className="text-xs text-blue-700">Speed</p>
+                <p className="text-lg font-semibold text-blue-700">
+                  {Math.round(avgSpeed)}
+                </p>
+              </div>
+              <div className="border-l border-blue-700 pl-4">
+                <p className="text-xs text-blue-700">Time(min.)</p>
+                <p className="text-lg font-semibold text-blue-700">
+                  {Math.round(time)}
+                </p>
+              </div>
+              <div className="border-l border-blue-700 pl-4">
+                <p className="text-xs text-blue-700">Steps</p>
+                <p className="text-lg font-semibold text-blue-700">
+                  {Math.round(steps)}
+                </p>
               </div>
             </div>
 
@@ -130,15 +161,16 @@ export const ActivityCard = ({
           </div>
           </div> */}
           </div>
-
-          {/* Bottom Section */}
           <div className="mt-2 space-y-1 text-sm">
             <p>
-              <span className="text-xs">Average Speed</span>{' '}
-              <span className="text-gray-800">{avgSpeed}</span>
+              <span className="text-xs">Calories Burned :</span>{' '}
+              <span className="text-gray-800">
+                {' '}
+                {Math.round(caloriesBurned)}
+              </span>
             </p>
             <p>
-              <span className="text-xs">Distance InMetres</span>{' '}
+              <span className="text-xs">Distance InMetres :</span>{' '}
               <span className="text-gray-800">{distanceInMetres}</span>
             </p>
           </div>
@@ -148,39 +180,35 @@ export const ActivityCard = ({
         <AutoScrollingimage images={activityMap} />
       )}
 
-      <p className="text-base text-gray-900">
+      {/* <p className="text-base text-gray-900">
         <span className="mr-2 font-semibold hover:text-blue-500">
           {userName}
         </span>
         {message}
-      </p>
+      </p> */}
 
       <div className="flex justify-around gap-6 text-sm text-gray-600">
         <div
           className={cn(
-            'flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100',
+            'flex cursor-pointer items-center gap-2 rounded-md p-2 transition',
             liked && 'text-blue-600'
           )}
           onClick={toggleLike}
         >
-          <ThumbsUp className="h-7 w-7" />
+          <ThumbsUp className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
           <p className="items-center text-xl">{likes}</p>
         </div>
 
         <div
-          className="flex cursor-pointer items-center gap-2 rounded-md p-2 transition hover:bg-gray-100"
+          className="flex cursor-pointer items-center gap-2 rounded-md p-2 transition"
           onClick={toggleCommentsVisibility}
         >
-          <MessageSquare className="h-7 w-7" />
+          <MessageSquare className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
           <p className="items-center text-xl">{comments.length}</p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-md p-2 transition hover:bg-gray-100">
-          <Repeat className="h-7 w-7" />
-        </div>
-
-        <div className="flex items-center gap-2 rounded-md p-2 transition hover:bg-gray-100">
-          <Send className="h-7 w-7" />
+        <div className="flex items-center gap-2 rounded-md p-2 transition">
+          <Send className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
         </div>
       </div>
 

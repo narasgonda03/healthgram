@@ -89,41 +89,6 @@ export class ActivityService {
       throw new Error('Failed to get countries list');
     }
   }
-  static async getActivityLikes(params?: any) {
-    try {
-      const response = await this.client.get(
-        'api/healthgram/activity-likes/list',
-        { params }
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to get activity likes');
-    }
-  }
-  static async deleteActivityLike(id: string | number) {
-    try {
-      const response = await this.client.delete(
-        `api/healthgram/activity-likes/delete/${id}`
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to delete activity like');
-    }
-  }
-  static async addActivityLike(data: any) {
-    try {
-      const response = await this.client.post(
-        'api/healthgram/activity-likes/add',
-        data
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to add activity like');
-    }
-  }
   static async getfetchActivityFeed() {
     try {
       const response = await this.client.get('api/healthgram/activity/feed');
