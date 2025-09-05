@@ -36,7 +36,7 @@ export default function SuggestionsList() {
   );
 
   return (
-    <div className="rounded-xl bg-violet-100 p-4 shadow">
+    <div className="mt-6 rounded-xl bg-violet-100 p-4 shadow">
       <h3 className="mb-4 text-lg font-semibold text-black">Quick Search</h3>
       <Input
         className="text-xm mb-4 w-full rounded-3xl border p-2"
