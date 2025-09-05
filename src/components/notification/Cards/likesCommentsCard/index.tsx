@@ -43,11 +43,18 @@ export default function LikesCommentsCard({
 
       {postImage && !postImage.includes('Default_pfp.svg') && (
         <Image
-          src={postImage}
+          src={
+            postImage ||
+            'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+          }
+          onError={(e) =>
+            (e.currentTarget.src =
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+          }
           alt="Post"
           width={50}
           height={50}
-          className="rounded-md object-cover"
+          className="rounded-full object-cover"
         />
       )}
     </div>
