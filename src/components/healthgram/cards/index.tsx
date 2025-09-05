@@ -83,6 +83,32 @@ export const ActivityCard = ({
 
   const { data: comment } = useComments();
 
+  // Share activity function
+  const shareActivity = async () => {
+    const activityUrl = `${window.location.origin}/healthgram/${id}`;
+    const shareText = `Check out ${userName}'s activity: ${title}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${userName}'s Activity`,
+          text: shareText,
+          url: activityUrl,
+        });
+      } else {
+        await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+        alert('Link copied to clipboard!');
+      }
+    } catch (error: any) {
+      console.error('Error sharing:', error);
+      if (error.toString().includes('AbortError')) {
+        return;
+      }
+      await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+      alert('Link copied to clipboard!');
+    }
+  };
+
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
@@ -207,7 +233,10 @@ export const ActivityCard = ({
           <p className="items-center text-xl">{comments.length}</p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-md p-2 transition">
+        <div
+          className="flex cursor-pointer items-center gap-2 rounded-md p-2 transition"
+          onClick={shareActivity}
+        >
           <Send className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
         </div>
       </div>
