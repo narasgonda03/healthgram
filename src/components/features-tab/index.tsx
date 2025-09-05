@@ -9,11 +9,11 @@ import LocalLegends from './tabs/localLegends';
 
 const FeaturesTab = [
   'Overview',
-  'Trophy case',
+  // 'Trophy case',
   'Following',
-  'KOMs / CRs / Top 10s',
-  'Local Legends',
-  'Posts',
+  // 'KOMs / CRs / Top 10s',
+  // 'Local Legends',
+  // 'Posts',
 ];
 
 export default function ProfileFeaturesTab() {

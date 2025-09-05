@@ -4,13 +4,23 @@ import { ThumbsUp, MessageSquare, Repeat, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
+import Link from 'next/link';
 
 type ActivityProps = {
   userName: string;
   userAvatar: string;
-  time: string;
+  id: number;
+  title: string;
+  date: number;
+  locality: string;
+  distanceInMetres: number;
+  state: string;
   message: string;
+  distance: number;
+  caloriesBurned: number;
+  avgSpeed: number;
   Likes: number;
+  steps: number;
   activityMap?: string[];
   comment: {
     name: string;
@@ -21,14 +31,23 @@ type ActivityProps = {
 };
 
 export const ActivityCard = ({
+  id,
   userName,
   userAvatar,
-  time,
+  distanceInMetres,
+  avgSpeed,
+  title,
+  distance,
+  date,
+  locality,
+  state,
+  steps,
+  caloriesBurned,
   message,
   Likes,
   activityMap,
 }: ActivityProps) => {
-  const activityId = `${userName}-${time}`;
+  const activityId = `${id}`;
   const {
     likes,
     liked,
@@ -49,7 +68,7 @@ export const ActivityCard = ({
   } = useActivityInteractions(activityId, Likes);
 
   const { data: comment } = useComments();
-  console.log('Comments:', comment);
+
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
@@ -67,10 +86,64 @@ export const ActivityCard = ({
         />
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
-          <p className="text-sm text-gray-500">{time}</p>
+
+          <p className="text-sm text-gray-500">
+            {new Date(date).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })}{' '}
+            at {locality}, {state}
+          </p>
         </div>
       </div>
+      <div className="mx-auto w-full max-w-4xl p-4">
+        <Link href={`/healthgram/${id}`}>
+          <h1 className="mb-2 text-xl font-bold hover:text-blue-500">
+            {title}
+          </h1>
+          <div className="flex items-start justify-between border-b pb-3">
+            {/* Left stats */}
+            <div className="flex space-x-8">
+              <div>
+                <p className="text-xs text-gray-500">Distance</p>
+                <p className="text-lg font-semibold">{Math.round(distance)}</p>
+              </div>
+              <div className="border-l border-gray-600 pl-4">
+                <p className="text-xs text-gray-500">Calories Burned</p>
+                <p className="text-lg font-semibold">
+                  {Math.round(caloriesBurned)}
+                </p>
+              </div>
+              <div className="border-l border-gray-600 pl-4">
+                <p className="text-xs text-gray-500">Steps</p>
+                <p className="text-lg font-semibold">{Math.round(steps)}</p>
+              </div>
+            </div>
 
+            {/* Achievements
+          <div className="flex flex-col items-end">
+          <p className="text-sm text-gray-500">Achievements</p>
+          <div className="flex items-center space-x-2">
+          <Trophy size={20} className="text-gray-700" />
+          <span className="text-lg font-semibold">5</span>
+          </div>
+          </div> */}
+          </div>
+
+          {/* Bottom Section */}
+          <div className="mt-2 space-y-1 text-sm">
+            <p>
+              <span className="text-xs">Average Speed</span>{' '}
+              <span className="text-gray-800">{avgSpeed}</span>
+            </p>
+            <p>
+              <span className="text-xs">Distance InMetres</span>{' '}
+              <span className="text-gray-800">{distanceInMetres}</span>
+            </p>
+          </div>
+        </Link>
+      </div>
       {activityMap && activityMap.length > 0 && (
         <AutoScrollingimage images={activityMap} />
       )}
