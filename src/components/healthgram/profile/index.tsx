@@ -26,7 +26,7 @@ export default function Profile() {
   const data = profile.data;
 
   return (
-    <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
+    <div className="mt-6 rounded-xl bg-violet-100 p-4 text-center shadow">
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
           <Image
