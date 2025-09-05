@@ -5,6 +5,10 @@ import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
 import Link from 'next/link';
+import {
+  useAddActivityLike,
+  useDeleteActivityLike,
+} from '@/hooks/activityLikes/useActivityLikes';
 
 type ActivityProps = {
   userName: string;
@@ -50,6 +54,9 @@ export const ActivityCard = ({
   activityMap,
 }: ActivityProps) => {
   const activityId = `${id}`;
+  const addLikeMutation = useAddActivityLike();
+  const deleteLikeMutation = useDeleteActivityLike();
+
   const {
     likes,
     liked,
@@ -67,7 +74,12 @@ export const ActivityCard = ({
     toggleCommentLike,
     showComments,
     toggleCommentsVisibility,
-  } = useActivityInteractions(activityId, Likes);
+  } = useActivityInteractions(
+    activityId,
+    Likes,
+    addLikeMutation,
+    deleteLikeMutation
+  );
 
   const { data: comment } = useComments();
 
