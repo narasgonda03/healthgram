@@ -37,17 +37,15 @@ export class ActivityService {
   static async getActivityDetails(id: string | number) {
     try {
       const response = await this.client.get(
-        'api/healthgram/activity/details',
-        {
-          params: { id },
-        }
+        `api/healthgram/activity/details/${id}`
       );
       return response.data;
     } catch (error) {
-      console.log(error);
+      console.error('❌ getActivityDetails error:', error);
       throw new Error('Failed to get activity details');
     }
   }
+
   static async deleteActivity(id: string | number) {
     try {
       const response = await this.client.delete(
