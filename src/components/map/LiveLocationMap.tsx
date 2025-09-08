@@ -62,6 +62,7 @@
 
 // export default LiveLocationMap;
 'use client';
+
 import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 
 export default function Map() {
@@ -83,3 +84,7 @@ export default function Map() {
     </LoadScript>
   );
 }
+navigator.geolocation.getCurrentPosition((position) => {
+  console.log('Latitude:', position.coords.latitude);
+  console.log('Longitude:', position.coords.longitude);
+});

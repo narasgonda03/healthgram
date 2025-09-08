@@ -21,7 +21,7 @@ export default function ProfileFeaturesTab() {
   return (
     <>
       <div className="border-b">
-        <div className="flex space-x-6 p-4">
+        <div className="flex space-x-6">
           {FeaturesTab.map((tab) => (
             <button
               key={tab}
@@ -37,7 +37,7 @@ export default function ProfileFeaturesTab() {
           ))}
         </div>
       </div>
-      <div className="mt-4 p-4">
+      <div className="mt-4">
         {activeTab === 'Overview' && <Overview />}
         {activeTab === 'Trophy case' && <TrophyCase />}
         {activeTab === 'Following' && <Following />}

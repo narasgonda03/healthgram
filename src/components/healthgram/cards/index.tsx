@@ -5,6 +5,10 @@ import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
 import { useComments } from '@/hooks/comments/useComments';
 import Link from 'next/link';
+import {
+  useAddActivityLike,
+  useDeleteActivityLike,
+} from '@/hooks/activityLikes/useActivityLikes';
 
 type ActivityProps = {
   userName: string;
@@ -50,6 +54,9 @@ export const ActivityCard = ({
   activityMap,
 }: ActivityProps) => {
   const activityId = `${id}`;
+  const addLikeMutation = useAddActivityLike();
+  const deleteLikeMutation = useDeleteActivityLike();
+
   const {
     likes,
     liked,
@@ -67,9 +74,40 @@ export const ActivityCard = ({
     toggleCommentLike,
     showComments,
     toggleCommentsVisibility,
-  } = useActivityInteractions(activityId, Likes);
+  } = useActivityInteractions(
+    activityId,
+    Likes,
+    addLikeMutation,
+    deleteLikeMutation
+  );
 
   const { data: comment } = useComments();
+
+  // Share activity function
+  const shareActivity = async () => {
+    const activityUrl = `${window.location.origin}/healthgram/${id}`;
+    const shareText = `Check out ${userName}'s activity: ${title}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${userName}'s Activity`,
+          text: shareText,
+          url: activityUrl,
+        });
+      } else {
+        await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+        alert('Link copied to clipboard!');
+      }
+    } catch (error: any) {
+      console.error('Error sharing:', error);
+      if (error.toString().includes('AbortError')) {
+        return;
+      }
+      await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+      alert('Link copied to clipboard!');
+    }
+  };
 
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
@@ -195,7 +233,10 @@ export const ActivityCard = ({
           <p className="items-center text-xl">{comments.length}</p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-md p-2 transition">
+        <div
+          className="flex cursor-pointer items-center gap-2 rounded-md p-2 transition"
+          onClick={shareActivity}
+        >
           <Send className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
         </div>
       </div>

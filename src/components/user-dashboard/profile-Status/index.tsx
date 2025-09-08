@@ -21,7 +21,7 @@ const ProfileStats = () => {
   // ];
 
   return (
-    <div className="mt-6 max-w-md gap-3 space-y-3 p-4 py-8 md:mt-0">
+    <div className="mt-3 max-w-md gap-3 space-y-3">
       {/* <div>
         <h2 className="mb-2 text-lg font-semibold">Clubs</h2>
         <div className="flex space-x-8">
@@ -29,22 +29,9 @@ const ProfileStats = () => {
           <Image src="/club2.png" alt="Club 2" width={50} height={50} />
         </div>
       </div> */}
-      <hr className="m-px" />
-      <div>
-        <h2 className="mb-2 text-lg font-semibold">Social Stats</h2>
-        <div className="flex space-x-8">
-          <div>
-            <p className="text-sm text-gray-600">Following</p>
-            <p className="text-lg font-semibold text-blue-600">17</p>
-          </div>
-          <div>
-            <p className="text-sm text-gray-600">Followers</p>
-            <p className="text-lg font-semibold text-blue-600">24</p>
-          </div>
-        </div>
-      </div>
-      <hr className="m-px" />
-      <h2 className="mb-2 text-lg font-semibold">Side by Side Comparison</h2>
+
+      <h2 className="mb-2 text-lg">Side by Side Comparison</h2>
+
       <div className="flex items-center justify-between border-b py-3">
         {/* <div className="mb-4 flex">
           {icons.map(({ id, icon }) => (
@@ -67,14 +54,14 @@ const ProfileStats = () => {
                 <table className="rounded-xl border-2 border-gray-300 bg-white text-base shadow">
                   <tbody>
                     <tr className="bg-violet-100 text-xl font-bold">
-                      <td className="border px-1 py-2 text-sm">Last 4 Weeks</td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-sm">Last 4 Weeks</td>
+                      <td className="border px-1 py-3 text-center text-sm">
                         Activities / Week
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Avg Distance / Week
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Avg Time / Week
                       </td>
                     </tr>
@@ -91,14 +78,14 @@ const ProfileStats = () => {
                       </td>
                     </tr>
                     <tr className="bg-violet-100 text-xl font-bold">
-                      <td className="border px-1 py-2 text-sm">Year</td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-sm">Year</td>
+                      <td className="border px-1 py-3 text-center text-sm">
                         Activities
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Distance
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Time
                       </td>
                     </tr>
@@ -115,14 +102,14 @@ const ProfileStats = () => {
                       </td>
                     </tr>
                     <tr className="bg-violet-100 text-xl font-bold">
-                      <td className="border px-1 py-2 text-sm">All-Time</td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-sm">All-Time</td>
+                      <td className="border px-1 py-3 text-center text-sm">
                         Activities
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Distance
                       </td>
-                      <td className="border px-1 py-2 text-center text-sm">
+                      <td className="border px-1 py-3 text-center text-sm">
                         Time
                       </td>
                     </tr>
