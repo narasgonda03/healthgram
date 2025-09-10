@@ -49,7 +49,7 @@ export default function ActivityCardDetail() {
   return (
     <div className="w-full max-w-4xl rounded-lg border bg-white p-4 shadow-sm md:p-6">
       {/* Header */}
-      <div className="flex items-start">
+      <div className="relative flex items-start">
         <img
           src={
             imageLink ||
@@ -64,16 +64,21 @@ export default function ActivityCardDetail() {
           height={120}
           className="rounded-full object-cover"
         />
+
         <div className="ml-6 mt-4 flex flex-col">
           <p className="font-semibold">{userName}</p>
           <p className="text-xs text-gray-600">
-            {startTime} - {endTime} on {date} · {locality}, {state}, {country},{' '}
-            {visibilityType}
+            {startTime} - {endTime} on {date} · {locality}, {state}, {country}
           </p>
           <h2 className="text-lg font-semibold">
             {activityCategory?.title} – {title}
           </h2>
         </div>
+
+        {/* Visibility Badge */}
+        <span className="absolute right-0 top-0 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 shadow-sm">
+          {visibilityType.charAt(0).toUpperCase() + visibilityType.slice(1)}
+        </span>
       </div>
 
       {/* Body */}
