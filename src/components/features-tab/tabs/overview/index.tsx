@@ -2,12 +2,15 @@
 
 import { ActivityCard } from '@/components/healthgram/cards';
 import { useActivities } from '@/hooks/activity/activity.action';
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 
 export default function Overview() {
   const { data, isLoading, isError, error } = useActivities();
+  const { profile } = useUserProfile();
   const activities = data?.data || [];
 
   if (error) console.error('Activity Feed Error:', error);
+  const user = profile.data;
 
   return (
     <div className="space-y-4 object-cover">
@@ -22,7 +25,7 @@ export default function Overview() {
             title={activity.title}
             avgSpeed={activity.avgSpeed}
             distanceInMetres={activity.distanceInMetres}
-            userName={`${activity.userFirstName} ${activity.userLastName}`}
+            userName={`${user.firstName} ${user.lastName}`}
             steps={activity.steps}
             locality={activity.locality}
             state={activity.state}
