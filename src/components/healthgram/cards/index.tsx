@@ -3,12 +3,13 @@ import { cn } from '@/lib/utils';
 import { ThumbsUp, MessageSquare, Send, Reply } from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
-import { useComments } from '@/hooks/comments/useComments';
+import { useComments, useAddComment } from '@/hooks/comments/useComments';
 import Link from 'next/link';
 import {
   useAddActivityLike,
   useDeleteActivityLike,
 } from '@/hooks/activityLikes/useActivityLikes';
+import { useState } from 'react';
 
 type ActivityProps = {
   userName: string;
@@ -56,20 +57,20 @@ export const ActivityCard = ({
   const activityId = `${id}`;
   const addLikeMutation = useAddActivityLike();
   const deleteLikeMutation = useDeleteActivityLike();
+  const addCommentMutation = useAddComment();
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     likes,
     liked,
     toggleLike,
-    comments,
+    // comments,
     commentInput,
     setCommentInput,
-    addComment,
     replyInput,
     setReplyInput,
     replyToId,
     setReplyToId,
-    addReply,
     likedComments,
     toggleCommentLike,
     showComments,
@@ -81,7 +82,12 @@ export const ActivityCard = ({
     deleteLikeMutation
   );
 
-  const { data: comment } = useComments();
+  const { data: commentsData, refetch: refetchComments } = useComments({
+    activityId: id,
+  });
+
+  const activityComments = commentsData?.data || [];
+  const commentCount = commentsData?.count || 0;
 
   // Share activity function
   const shareActivity = async () => {
@@ -106,6 +112,44 @@ export const ActivityCard = ({
       }
       await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
       alert('Link copied to clipboard!');
+    }
+  };
+
+  const addComment = async () => {
+    if (commentInput.trim() === '') return;
+
+    setIsLoading(true);
+    try {
+      await addCommentMutation.mutateAsync({
+        activityId: id,
+        description: commentInput,
+      });
+      setCommentInput('');
+      refetchComments();
+    } catch (error) {
+      console.error('Error adding comment:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const addReply = async () => {
+    if (!replyToId || replyInput.trim() === '') return;
+
+    setIsLoading(true);
+    try {
+      await addCommentMutation.mutateAsync({
+        activityId: id,
+        description: replyInput,
+        parentId: replyToId,
+      });
+      setReplyInput('');
+      setReplyToId(null);
+      refetchComments();
+    } catch (error) {
+      console.error('Error adding reply:', error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -237,7 +281,7 @@ export const ActivityCard = ({
           onClick={toggleCommentsVisibility}
         >
           <MessageSquare className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
-          <p className="items-center text-xl">{comments.length}</p>
+          <p className="items-center text-xl">{commentCount}</p>
         </div>
 
         <div
@@ -250,22 +294,33 @@ export const ActivityCard = ({
 
       {showComments && (
         <>
-          {comments.length > 0 && (
+          {activityComments.length > 0 && (
             <div className="text-sm text-gray-700">
               <div className="flex items-center gap-2">
                 <img
-                  src={comments[comments.length - 1].friendImageLink}
-                  alt={`${comments[comments.length - 1].friendFirstName} ${comments[comments.length - 1].friendLastName}`}
+                  src={
+                    activityComments[activityComments.length - 1]
+                      .friendImageLink
+                  }
+                  alt={`${activityComments[activityComments.length - 1].friendFirstName} ${activityComments[activityComments.length - 1].friendLastName}`}
                   className="h-[28px] w-[28px] rounded-full"
                 />
                 <div>
                   <strong>
-                    {comments[comments.length - 1].friendFirstName}{' '}
-                    {comments[comments.length - 1].friendLastName}
+                    {
+                      activityComments[activityComments.length - 1]
+                        .friendFirstName
+                    }{' '}
+                    {
+                      activityComments[activityComments.length - 1]
+                        .friendLastName
+                    }
                   </strong>
-                  <p>{comments[comments.length - 1].description}</p>
+                  <p>
+                    {activityComments[activityComments.length - 1].description}
+                  </p>
                   <span className="text-xs text-gray-500">
-                    {comments[comments.length - 1].createdAt}
+                    {activityComments[activityComments.length - 1].createdAt}
                   </span>
                 </div>
               </div>
@@ -284,12 +339,14 @@ export const ActivityCard = ({
               placeholder="Write a comment..."
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
+              disabled={isLoading}
             />
             <button
               onClick={addComment}
-              className="text-xm rounded-3xl bg-[#3E2ED1] px-4 py-1 text-white"
+              disabled={isLoading}
+              className="text-xm rounded-3xl bg-[#3E2ED1] px-4 py-1 text-white disabled:opacity-50"
             >
-              Post
+              {isLoading ? 'Posting...' : 'Post'}
             </button>
           </div>
         </>
@@ -297,33 +354,40 @@ export const ActivityCard = ({
 
       <div className="border-t pt-2">
         {!showComments ? (
-          comment &&
-          comment.length > 0 && (
+          activityComments.length > 0 && (
             <div className="mb-2 flex space-x-3">
               <img
-                src={comment[comment.length - 1].friendImageLink}
+                src={
+                  activityComments[activityComments.length - 1].friendImageLink
+                }
                 alt="latest-comment"
                 className="h-8 w-8 rounded-full"
               />
               <div className="w-full">
                 <div className="flex justify-between text-sm">
                   <p className="font-medium hover:text-blue-500">
-                    {comment[comment.length - 1].friendFirstName}{' '}
-                    {comment[comment.length - 1].friendLastName}
+                    {
+                      activityComments[activityComments.length - 1]
+                        .friendFirstName
+                    }{' '}
+                    {
+                      activityComments[activityComments.length - 1]
+                        .friendLastName
+                    }
                   </p>
                   <span className="text-xs text-gray-500">
-                    {comment[comment.length - 1].createdAt}
+                    {activityComments[activityComments.length - 1].createdAt}
                   </span>
                 </div>
                 <p className="text-sm text-gray-700">
-                  {comment[comment.length - 1].description}
+                  {activityComments[activityComments.length - 1].description}
                 </p>
               </div>
             </div>
           )
         ) : (
           <div className="max-h-60 space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300">
-            {comment?.map((c: any) => (
+            {activityComments.map((c: any) => (
               <div key={c.id} className="flex space-x-3">
                 <img
                   src={c.friendImageLink}
@@ -372,12 +436,14 @@ export const ActivityCard = ({
                       onChange={(e) => setReplyInput(e.target.value)}
                       className="w-full rounded-xl border p-1 px-3 text-sm"
                       placeholder="Write a reply..."
+                      disabled={isLoading}
                     />
                     <button
                       onClick={addReply}
-                      className="rounded-xl bg-[#3E2ED1] px-4 py-1 text-xs text-white"
+                      disabled={isLoading}
+                      className="rounded-xl bg-[#3E2ED1] px-4 py-1 text-xs text-white disabled:opacity-50"
                     >
-                      Reply
+                      {isLoading ? 'Replying...' : 'Reply'}
                     </button>
                   </div>
                 )}

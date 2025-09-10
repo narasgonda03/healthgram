@@ -35,11 +35,6 @@ export function useActivityInteractions(
     {}
   );
 
-  const currentUser = {
-    name: 'You',
-    avatar: '/Assets/user.svg',
-  };
-
   const toggleCommentsVisibility = () => {
     setShowComments((prev) => !prev);
   };
@@ -84,77 +79,6 @@ export function useActivityInteractions(
     }
   };
 
-  const addComment = () => {
-    if (commentInput.trim() === '') return;
-
-    const now = new Date();
-    const formattedTime = now.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    const newComment: CommentType = {
-      id: crypto.randomUUID(),
-      message: commentInput,
-      time: formattedTime,
-      author: currentUser.name,
-      avatar: currentUser.avatar,
-      replies: [],
-      likes: 0,
-      createdAt: undefined,
-      description: undefined,
-      friendLastName: undefined,
-      friendFirstName: undefined,
-      friendImageLink: undefined,
-    };
-
-    const newComments = [...comments, newComment];
-    setComments(newComments);
-    localStorage.setItem(`comments-${activityId}`, JSON.stringify(newComments));
-    setCommentInput('');
-  };
-
-  const addReply = () => {
-    if (!replyToId || replyInput.trim() === '') return;
-
-    const now = new Date();
-    const formattedTime = now.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    const newReply: CommentType = {
-      id: crypto.randomUUID(),
-      message: replyInput,
-      time: formattedTime,
-      author: currentUser.name,
-      avatar: currentUser.avatar,
-      createdAt: undefined,
-      description: undefined,
-      friendLastName: undefined,
-      friendFirstName: undefined,
-      friendImageLink: undefined,
-    };
-
-    const updatedComments = comments.map((comment) => {
-      if (comment.id === replyToId) {
-        return {
-          ...comment,
-          replies: [...(comment.replies || []), newReply],
-        };
-      }
-      return comment;
-    });
-
-    setComments(updatedComments);
-    localStorage.setItem(
-      `comments-${activityId}`,
-      JSON.stringify(updatedComments)
-    );
-    setReplyInput('');
-    setReplyToId(null);
-  };
-
   const toggleCommentLike = (commentId: string) => {
     const updatedLikes = {
       ...likedComments,
@@ -191,12 +115,10 @@ export function useActivityInteractions(
     comments,
     commentInput,
     setCommentInput,
-    addComment,
     replyInput,
     setReplyInput,
     replyToId,
     setReplyToId,
-    addReply,
     likedComments,
     toggleCommentLike,
     toggleCommentsVisibility,

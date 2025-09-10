@@ -27,14 +27,31 @@ export class CommentService {
 
   static async getComments(params?: any) {
     try {
+      if (params?.activityId) {
+        const response = await this.client.get(
+          `api/healthgram/comments/${params.activityId}`
+        );
+        return response.data;
+      }
+
       const response = await this.client.get('api/healthgram/comments/list', {
         params,
       });
 
-      return response.data?.data ?? response.data; // flexible return
+      return response.data;
     } catch (error) {
       console.error('GetComments error:', error);
       throw new Error('Failed to get comments');
+    }
+  }
+
+  static async getComment(id: number) {
+    try {
+      const response = await this.client.get(`api/healthgram/comments/${id}`);
+      return response.data;
+    } catch (error) {
+      console.error('GetComment error:', error);
+      throw new Error('Failed to get comment');
     }
   }
 
@@ -50,16 +67,29 @@ export class CommentService {
       throw new Error('Failed to add comment');
     }
   }
-  static async patchComment(data: any) {
+
+  static async updateComment(id: number, data: any) {
     try {
       const response = await this.client.patch(
-        'api/healthgram/comments/add',
+        `api/healthgram/comments/update/${id}`,
         data
       );
       return response.data;
     } catch (error) {
       console.log(error);
-      throw new Error('Failed to patch comment');
+      throw new Error('Failed to update comment');
+    }
+  }
+
+  static async deleteComment(id: number) {
+    try {
+      const response = await this.client.delete(
+        `api/healthgram/comments/delete/${id}`
+      );
+      return response.data;
+    } catch (error) {
+      console.log(error);
+      throw new Error('Failed to delete comment');
     }
   }
 }
