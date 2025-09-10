@@ -138,8 +138,7 @@ export const ActivityCard = ({
           </p>
         </div>
       </div>
-
-      <div className="mx-auto w-full max-w-4xl p-1">
+      <div className="mx-auto w-full max-w-4xl p-4">
         <Link
           href={{
             pathname: `/healthgram/${id}`,
