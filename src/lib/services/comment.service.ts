@@ -68,18 +68,18 @@ export class CommentService {
     }
   }
 
-  static async updateComment(id: number, data: any) {
-    try {
-      const response = await this.client.patch(
-        `api/healthgram/comments/update/${id}`,
-        data
-      );
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to update comment');
-    }
-  }
+  // static async updateComment(id: number, data: any) {
+  //   try {
+  //     const response = await this.client.patch(
+  //       `api/healthgram/comments/update/${id}`,
+  //       data
+  //     );
+  //     return response.data;
+  //   } catch (error) {
+  //     console.log(error);
+  //     throw new Error('Failed to update comment');
+  //   }
+  // }
 
   static async deleteComment(id: number) {
     try {
