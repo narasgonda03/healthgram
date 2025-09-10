@@ -134,27 +134,35 @@ export const ActivityCard = ({
               hour: '2-digit',
               minute: '2-digit',
             })}{' '}
-            {locality}, {state}
+            • {locality}, {state}
           </p>
         </div>
       </div>
+
       <div className="mx-auto w-full max-w-4xl p-1">
-        <Link href={`/healthgram/${id}`}>
+        <Link
+          href={{
+            pathname: `/healthgram/${id}`,
+            query: {
+              userName: `${userName}`,
+            },
+          }}
+        >
           <h1 className="mb-1 text-xl font-bold hover:text-blue-500">
             {title}
           </h1>
-          <p className="mb-2 text-justify text-[16px] text-gray-900">
+          <p className="mb-1 text-justify text-[16px] text-gray-900">
             {description}
           </p>
 
           {/* Bottom Section */}
-          <div className="flex items-start justify-between border-b pb-1">
+          <div className="flex flex-wrap items-start justify-between border-b pb-3">
             {/* Left stats */}
             <div className="flex space-x-8">
               <div>
                 <p className="text-xs text-blue-700">Distance</p>
                 <p className="text-lg font-semibold text-blue-700">
-                  {Math.round(distance)} km
+                  {Math.round(distance)} Km
                 </p>
               </div>
               <div className="border-l border-blue-700 pl-4">
@@ -164,7 +172,7 @@ export const ActivityCard = ({
                 </p>
               </div>
               <div className="border-l border-blue-700 pl-4">
-                <p className="text-xs text-blue-700">Time(min.)</p>
+                <p className="text-xs text-blue-700">Time (min.)</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(time)} min
                 </p>
@@ -176,8 +184,9 @@ export const ActivityCard = ({
                 </p>
               </div>
             </div>
+          </div>
 
-            {/* Achievements
+          {/* Achievements
           <div className="flex flex-col items-end">
           <p className="text-sm text-gray-500">Achievements</p>
           <div className="flex items-center space-x-2">
@@ -185,7 +194,6 @@ export const ActivityCard = ({
           <span className="text-lg font-semibold">5</span>
           </div>
           </div> */}
-          </div>
         </Link>
       </div>
       {activityMap && activityMap.length > 0 && (
@@ -199,7 +207,7 @@ export const ActivityCard = ({
         {message}
       </p> */}
 
-      <div className="flex items-start justify-around gap-16 border-b pb-1 text-sm text-gray-600">
+      <div className="flex items-start justify-around gap-16 border-b text-sm text-gray-600">
         <div
           className={cn(
             'flex cursor-pointer items-center gap-2 rounded-md p-2 transition',
@@ -226,7 +234,7 @@ export const ActivityCard = ({
           <Send className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
         </div>
       </div>
-
+      <hr className="my-3 border-gray-300" />
       {showComments && (
         <>
           {comments.length > 0 && (
