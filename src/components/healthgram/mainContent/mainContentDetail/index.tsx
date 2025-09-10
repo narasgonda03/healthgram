@@ -1,18 +1,22 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
 
-export default function ActivityCard() {
+export default function ActivityCardDetail() {
   const params = useParams();
+  const searchParams = useSearchParams();
 
-  // Extract param safely
+  // Extract ID safely
   let activityDetailId: string | undefined;
   if (params?.activityDetailId) {
     activityDetailId = Array.isArray(params.activityDetailId)
       ? params.activityDetailId[0]
       : params.activityDetailId;
   }
+
+  // Read from query params
+  const userName = searchParams.get('userName') || 'Unknown User';
 
   const { data, isLoading, error } = useActivityDetails(activityDetailId);
   console.log('👉 Activity Details:', data);
@@ -31,6 +35,7 @@ export default function ActivityCard() {
     durationInMinutes,
     avgSpeed,
     caloriesBurned,
+    visibilityType,
     steps,
     state,
     locality,
@@ -42,7 +47,7 @@ export default function ActivityCard() {
   } = data.data;
 
   return (
-    <div className="mx-auto w-full max-w-4xl rounded-lg border bg-white p-4 shadow-sm md:p-6">
+    <div className="w-full max-w-4xl rounded-lg border bg-white p-4 shadow-sm md:p-6">
       {/* Header */}
       <div className="flex items-start">
         <img
@@ -60,8 +65,10 @@ export default function ActivityCard() {
           className="rounded-full object-cover"
         />
         <div className="ml-6 mt-4 flex flex-col">
+          <p className="font-semibold">{userName}</p>
           <p className="text-xs text-gray-600">
-            {startTime} - {endTime} on {date} · {locality}, {state}, {country}
+            {startTime} - {endTime} on {date} · {locality}, {state}, {country},{' '}
+            {visibilityType}
           </p>
           <h2 className="text-lg font-semibold">
             {activityCategory?.title} – {title}
@@ -69,39 +76,39 @@ export default function ActivityCard() {
         </div>
       </div>
 
+      {/* Body */}
       <div className="flex flex-col items-center md:items-start">
         <p className="mt-3 text-lg font-medium">{description}</p>
       </div>
+
+      {/* Stats */}
       <div className="mt-4 flex flex-col gap-6 md:flex-row">
-        {/* Right Section */}
         <div className="grid flex-1 grid-cols-2 gap-4 text-center sm:grid-cols-3 md:text-left">
           <div>
-            <p className="text-xl font-semibold">
-              {Math.round(distance)}{' '}
-              <span className="text-sm font-normal">km</span>
-            </p>
             <p className="text-sm text-gray-500">Distance</p>
+            <p className="text-xl font-semibold">
+              {distance.toFixed(2)} <span className="text-sm">km</span>
+            </p>
           </div>
           <div>
-            <p className="text-xl font-semibold">{durationInMinutes} min</p>
             <p className="text-sm text-gray-500">Duration</p>
+            <p className="text-xl font-semibold">{durationInMinutes} min</p>
           </div>
           <div>
-            <p className="text-xl font-semibold">{Math.round(steps)}</p>
             <p className="text-sm text-gray-500">Steps</p>
+            <p className="text-xl font-semibold">{Math.round(steps)}</p>
           </div>
           <div>
-            <p className="text-xl font-semibold">
-              {avgSpeed} <span className="text-sm font-normal">km/h</span>
-            </p>
             <p className="text-sm text-gray-500">Avg Speed</p>
+            <p className="text-xl font-semibold">
+              {avgSpeed} <span className="text-sm">km/h</span>
+            </p>
           </div>
           <div>
-            <p className="text-xl font-semibold">
-              {Math.round(caloriesBurned)}{' '}
-              <span className="text-sm font-normal">cal</span>
-            </p>
             <p className="text-sm text-gray-500">Calories Burned</p>
+            <p className="text-xl font-semibold">
+              {Math.round(caloriesBurned)} <span className="text-sm">cal</span>
+            </p>
           </div>
         </div>
       </div>

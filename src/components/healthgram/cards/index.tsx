@@ -140,6 +140,16 @@ export const ActivityCard = ({
       </div>
       <div className="mx-auto w-full max-w-4xl p-1">
         <Link href={`/healthgram/${id}`}>
+
+      <div className="mx-auto w-full max-w-4xl p-4">
+        <Link
+          href={{
+            pathname: `/healthgram/${id}`,
+            query: {
+              userName: `${userName}`,
+            },
+          }}
+        >
           <h1 className="mb-1 text-xl font-bold hover:text-blue-500">
             {title}
           </h1>
