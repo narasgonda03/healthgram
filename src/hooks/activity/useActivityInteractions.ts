@@ -40,7 +40,6 @@ export function useActivityInteractions(
   };
 
   useEffect(() => {
-    // Only load comments from localStorage, not likes
     const storedComments = JSON.parse(
       localStorage.getItem(`comments-${activityId}`) || '[]'
     );
