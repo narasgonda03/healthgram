@@ -47,46 +47,48 @@ export default function SuggestionsList() {
       />
       <h3 className="mb-2 text-lg font-semibold text-black">Suggestions</h3>
 
-      {filteredUsers.length === 0 ? (
-        <p className="text-center text-sm text-gray-500">No users found</p>
-      ) : (
-        filteredUsers.map((user) => (
-          <div
-            key={user.userId}
-            className="mb-[10px] flex items-center justify-between"
-          >
-            <div className="flex items-center gap-2">
-              <img
-                src={
-                  user.profileImageLink ||
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                }
-                onError={(e) =>
-                  (e.currentTarget.src =
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                }
-                className="h-[50px] w-[50px] rounded-full object-cover"
-                alt={`${user.firstName} ${user.lastName}`}
-              />
-              <div>
-                <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
-                  {user.firstName} {user.lastName}
-                </p>
-                <p className="text-xs text-gray-500">
-                  {user.mutualFriendsCount} mutual friends
-                </p>
-              </div>
-            </div>
-
-            <button
-              onClick={() => followUser({ friendId: user.userId })}
-              className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
+      <div className="max-h-72 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-400">
+        {filteredUsers.length === 0 ? (
+          <p className="text-center text-sm text-gray-500">No users found</p>
+        ) : (
+          filteredUsers.map((user) => (
+            <div
+              key={user.userId}
+              className="mb-[10px] flex items-center justify-between"
             >
-              Follow
-            </button>
-          </div>
-        ))
-      )}
+              <div className="flex items-center gap-2">
+                <img
+                  src={
+                    user.profileImageLink ||
+                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+                  }
+                  onError={(e) =>
+                    (e.currentTarget.src =
+                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+                  }
+                  className="h-[50px] w-[50px] rounded-full object-cover"
+                  alt={`${user.firstName} ${user.lastName}`}
+                />
+                <div>
+                  <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
+                    {user.firstName} {user.lastName}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {user.mutualFriendsCount} mutual friends
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => followUser({ friendId: user.userId })}
+                className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
+              >
+                Follow
+              </button>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   );
 }
