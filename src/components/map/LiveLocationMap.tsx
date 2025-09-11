@@ -1,46 +1,41 @@
 'use client';
 
-import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 import { useState, useEffect } from 'react';
 
-const containerStyle = {
-  width: '100%',
-  height: '400px',
-};
-
-const defaultCenter = {
-  lat: 19.076,
-  lng: 72.8777,
-};
-
-export default function Map() {
-  const [mapCenter, setMapCenter] = useState(defaultCenter);
+export default function LocationTest() {
+  const [position, setPosition] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((position) => {
-        setMapCenter({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        });
-      });
+    if (!navigator.geolocation) {
+      setError('Geolocation is not supported by this browser.');
+      return;
     }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setPosition(pos.coords);
+      },
+      (err) => {
+        setError(err.message);
+      },
+      { enableHighAccuracy: true }
+    );
   }, []);
 
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
-  if (!apiKey) {
-    throw new Error('Google Maps API key is missing.');
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  if (!position) {
+    return <div>Loading location…</div>;
   }
 
   return (
-    <LoadScript googleMapsApiKey={apiKey}>
-      <GoogleMap
-        mapContainerStyle={containerStyle}
-        center={mapCenter}
-        zoom={12}
-      >
-        <Marker position={mapCenter} />
-      </GoogleMap>
-    </LoadScript>
+    <div>
+      <h2>Your Location:</h2>
+      <p>Latitude: {position.latitude}</p>
+      <p>Longitude: {position.longitude}</p>
+    </div>
   );
 }
