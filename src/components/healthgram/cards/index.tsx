@@ -1,15 +1,28 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { ThumbsUp, MessageSquare, Send, Reply } from 'lucide-react';
+import {
+  ThumbsUp,
+  MessageSquare,
+  Send,
+  Reply,
+  Edit,
+  Trash2,
+} from 'lucide-react';
 import { AutoScrollingimage } from '../AutoScrollingimage';
 import { useActivityInteractions } from '@/hooks/activity/useActivityInteractions';
-import { useComments, useAddComment } from '@/hooks/comments/useComments';
+import {
+  useComments,
+  useAddComment,
+  useUpdateComment,
+} from '@/hooks/comments/useComments';
 import Link from 'next/link';
 import {
   useAddActivityLike,
   useDeleteActivityLike,
 } from '@/hooks/activityLikes/useActivityLikes';
 import { useState } from 'react';
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
+import { useDeleteComment } from '@/hooks/comments/useComments';
 
 type ActivityProps = {
   userName: string;
@@ -36,6 +49,30 @@ type ActivityProps = {
   };
 };
 
+const parseApiDate = (dateString: string): Date => {
+  const [datePart, timePart] = dateString.split(' ');
+  const [day, month, year] = datePart.split('-').map(Number);
+  const [hours, minutes] = timePart.split(':').map(Number);
+  return new Date(Date.UTC(year, month - 1, day, hours, minutes));
+};
+
+const formatDateTime = (dateString: string): string => {
+  try {
+    const date = parseApiDate(dateString);
+    return date.toLocaleString('en-US', {
+      month: '2-digit',
+      day: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  } catch (error) {
+    console.error('Error formatting date:', error);
+    return dateString;
+  }
+};
+
 export const ActivityCard = ({
   id,
   userName,
@@ -56,13 +93,16 @@ export const ActivityCard = ({
   const addLikeMutation = useAddActivityLike();
   const deleteLikeMutation = useDeleteActivityLike();
   const addCommentMutation = useAddComment();
+  const updateCommentMutation = useUpdateComment();
   const [isLoading, setIsLoading] = useState(false);
+  const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
+  const [editInput, setEditInput] = useState('');
+  const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
 
   const {
     likes,
     liked,
     toggleLike,
-    // comments,
     commentInput,
     setCommentInput,
     replyInput,
@@ -80,12 +120,66 @@ export const ActivityCard = ({
     deleteLikeMutation
   );
 
+  const { profile } = useUserProfile();
   const { data: commentsData, refetch: refetchComments } = useComments({
     activityId: id,
   });
+  const deleteCommentMutation = useDeleteComment();
+
+  const handleDeleteComment = async (commentId: number) => {
+    try {
+      await deleteCommentMutation.mutateAsync(commentId);
+      refetchComments(); // refresh after delete
+      setMenuOpenId(null); // Close menu after deletion
+    } catch (error) {
+      console.error('Error deleting comment:', error);
+    }
+  };
+
+  const handleEditComment = (commentId: number, currentText: string) => {
+    setEditingCommentId(commentId);
+    setEditInput(currentText);
+    setMenuOpenId(null); // Close menu when starting to edit
+  };
+
+  const handleUpdateComment = async (commentId: number) => {
+    if (editInput.trim() === '') return;
+
+    setIsLoading(true);
+    try {
+      await updateCommentMutation.mutateAsync({
+        id: commentId,
+        description: editInput,
+      });
+      setEditingCommentId(null);
+      setEditInput('');
+      refetchComments();
+    } catch (error) {
+      console.error('Error updating comment:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const cancelEdit = () => {
+    setEditingCommentId(null);
+    setEditInput('');
+  };
+
+  const toggleMenu = (commentId: string) => {
+    setMenuOpenId(menuOpenId === commentId ? null : commentId);
+  };
 
   const activityComments = commentsData?.data || [];
   const commentCount = commentsData?.count || 0;
+
+  // Sort comments by date (newest first)
+  const sortedComments = [...activityComments].sort((a, b) => {
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+
+  // Get the latest comment (first in sorted array)
+  const latestComment = sortedComments.length > 0 ? sortedComments[0] : null;
 
   // Share activity function
   const shareActivity = async () => {
@@ -151,6 +245,8 @@ export const ActivityCard = ({
     }
   };
 
+  const data = profile.data;
+
   return (
     <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
       <div className="flex items-center space-x-3">
@@ -168,7 +264,7 @@ export const ActivityCard = ({
         />
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 md:space-x-6">
             {new Date(date).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
@@ -182,7 +278,7 @@ export const ActivityCard = ({
           </p>
         </div>
       </div>
-      <div className="mx-auto w-full max-w-4xl p-4">
+      <div className="mx-auto w-full max-w-4xl p-1">
         <Link
           href={{
             pathname: `/healthgram/${id}`,
@@ -201,26 +297,26 @@ export const ActivityCard = ({
           {/* Bottom Section */}
           <div className="flex flex-wrap items-start justify-between border-b pb-3">
             {/* Left stats */}
-            <div className="flex space-x-8">
+            <div className="flex flex-wrap gap-2 md:space-x-8">
               <div>
                 <p className="text-xs text-blue-700">Distance</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(distance)} Km
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Speed</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(avgSpeed)} km/h
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Time (min.)</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(time)} min
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Steps</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(steps)} steps
@@ -228,15 +324,6 @@ export const ActivityCard = ({
               </div>
             </div>
           </div>
-
-          {/* Achievements
-          <div className="flex flex-col items-end">
-          <p className="text-sm text-gray-500">Achievements</p>
-          <div className="flex items-center space-x-2">
-          <Trophy size={20} className="text-gray-700" />
-          <span className="text-lg font-semibold">5</span>
-          </div>
-          </div> */}
         </Link>
       </div>
       {activityMap && activityMap.length > 0 && (
@@ -250,7 +337,7 @@ export const ActivityCard = ({
         {message}
       </p> */}
 
-      <div className="flex items-start justify-around gap-16 border-b text-sm text-gray-600">
+      <div className="flex justify-around gap-16 border-b text-sm text-gray-600">
         <div
           className={cn(
             'flex cursor-pointer items-center gap-2 rounded-md p-2 transition',
@@ -280,44 +367,18 @@ export const ActivityCard = ({
       <hr className="my-3 border-gray-300" />
       {showComments && (
         <>
-          {activityComments.length > 0 && (
-            <div className="text-sm text-gray-700">
-              <div className="flex items-center gap-2">
-                <img
-                  src={
-                    activityComments[activityComments.length - 1]
-                      .friendImageLink
-                  }
-                  alt={`${activityComments[activityComments.length - 1].friendFirstName} ${activityComments[activityComments.length - 1].friendLastName}`}
-                  className="h-[28px] w-[28px] rounded-full"
-                />
-                <div>
-                  <strong>
-                    {
-                      activityComments[activityComments.length - 1]
-                        .friendFirstName
-                    }{' '}
-                    {
-                      activityComments[activityComments.length - 1]
-                        .friendLastName
-                    }
-                  </strong>
-                  <p>
-                    {activityComments[activityComments.length - 1].description}
-                  </p>
-                  <span className="text-xs text-gray-500">
-                    {activityComments[activityComments.length - 1].createdAt}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
           <div className="mt-2 flex items-center gap-2">
             <img
-              src={userAvatar}
+              src={
+                data?.profileImageUrl ||
+                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+              }
+              onError={(e) =>
+                (e.currentTarget.src =
+                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+              }
               alt={userName}
-              className="h-[34px] w-[34px] rounded-full"
+              className="h-8 w-8 rounded-full"
             />
             <input
               type="text"
@@ -340,41 +401,33 @@ export const ActivityCard = ({
 
       <div className="border-t pt-2">
         {!showComments ? (
-          activityComments.length > 0 && (
+          latestComment && (
             <div className="mb-2 flex space-x-3">
               <img
-                src={
-                  activityComments[activityComments.length - 1].friendImageLink
-                }
+                src={latestComment.friendImageLink}
                 alt="latest-comment"
                 className="h-8 w-8 rounded-full"
               />
               <div className="w-full">
                 <div className="flex justify-between text-sm">
                   <p className="font-medium hover:text-blue-500">
-                    {
-                      activityComments[activityComments.length - 1]
-                        .friendFirstName
-                    }{' '}
-                    {
-                      activityComments[activityComments.length - 1]
-                        .friendLastName
-                    }
+                    {latestComment.friendFirstName}{' '}
+                    {latestComment.friendLastName}
                   </p>
                   <span className="text-xs text-gray-500">
-                    {activityComments[activityComments.length - 1].createdAt}
+                    {formatDateTime(latestComment.createdAt)}
                   </span>
                 </div>
                 <p className="text-sm text-gray-700">
-                  {activityComments[activityComments.length - 1].description}
+                  {latestComment.description}
                 </p>
               </div>
             </div>
           )
         ) : (
           <div className="max-h-60 space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300">
-            {activityComments.map((c: any) => (
-              <div key={c.id} className="flex space-x-3">
+            {sortedComments.map((c: any) => (
+              <div key={c.id} className="relative flex space-x-3">
                 <img
                   src={c.friendImageLink}
                   alt={c.friendFirstName}
@@ -385,9 +438,79 @@ export const ActivityCard = ({
                     <p className="font-medium hover:text-blue-500">
                       {c.friendFirstName} {c.friendLastName}
                     </p>
-                    <span className="text-xs text-gray-700">{c.createdAt}</span>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-gray-700">
+                        {formatDateTime(c.createdAt)}
+                      </span>
+
+                      {/* Three dots menu only for comment owner */}
+                      {data?.username ===
+                        c.friendFirstName.toLowerCase() +
+                          c.friendLastName.toLowerCase() ||
+                      (data?.firstName === c.friendFirstName &&
+                        data?.lastName === c.friendLastName) ? (
+                        <div className="relative">
+                          <button
+                            onClick={() => toggleMenu(`menu-${c.id}`)}
+                            className="p-1 text-gray-600 hover:text-gray-900"
+                          >
+                            ⋮
+                          </button>
+
+                          {/* Dropdown menu */}
+                          {menuOpenId === `menu-${c.id}` && (
+                            <div className="absolute right-0 z-10 w-28 rounded-md border bg-white shadow-md">
+                              <button
+                                onClick={() =>
+                                  handleEditComment(c.id, c.description)
+                                }
+                                className="flex w-full items-center px-3 py-1 text-left text-sm text-gray-600 hover:bg-gray-100"
+                              >
+                                <Edit className="mr-1 h-3 w-3" /> Edit
+                              </button>
+                              <button
+                                onClick={() => handleDeleteComment(c.id)}
+                                className="flex w-full items-center px-3 py-1 text-left text-sm text-gray-600 hover:bg-gray-100"
+                              >
+                                <Trash2 className="mr-1 h-3 w-3" /> Delete
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                  <p className="text-sm text-gray-700">{c.description}</p>
+
+                  {editingCommentId === c.id ? (
+                    <div className="mt-2">
+                      <input
+                        type="text"
+                        value={editInput}
+                        onChange={(e) => setEditInput(e.target.value)}
+                        className="w-full rounded-xl border p-2 text-sm"
+                        disabled={isLoading}
+                      />
+                      <div className="mt-2 flex gap-2">
+                        <button
+                          onClick={() => handleUpdateComment(c.id)}
+                          disabled={isLoading}
+                          className="rounded-xl bg-[#3E2ED1] px-3 py-1 text-xs text-white disabled:opacity-50"
+                        >
+                          {isLoading ? 'Updating...' : 'Update'}
+                        </button>
+                        <button
+                          onClick={cancelEdit}
+                          disabled={isLoading}
+                          className="rounded-xl bg-gray-300 px-3 py-1 text-xs text-gray-700 disabled:opacity-50"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-gray-700">{c.description}</p>
+                  )}
 
                   <div className="flex w-0 items-center gap-4 p-2 text-xs text-gray-600">
                     <button
@@ -446,7 +569,7 @@ export const ActivityCard = ({
                           {reply.friendFirstName} {reply.friendLastName}
                         </p>
                         <span className="ml-1 text-xs text-gray-500">
-                          {reply.createdAt}
+                          {formatDateTime(reply.createdAt)}
                         </span>
                       </div>
                       <p className="text-sm text-gray-700">

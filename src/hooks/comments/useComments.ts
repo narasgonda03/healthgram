@@ -22,11 +22,16 @@ export const useAddComment = () => {
   });
 };
 
-// export const usePatchComment = () => {
-//   return useMutation({
-//     mutationFn: (data: any) => CommentService.patchComment(data),
-//   });
-// };
+export const useUpdateComment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: any) => CommentService.updateComment(data.id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['comments-list'] });
+    },
+  });
+};
 
 export const useDeleteComment = () => {
   const queryClient = useQueryClient();

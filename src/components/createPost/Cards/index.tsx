@@ -102,7 +102,7 @@ export default function CreatePostForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="mx-auto w-4/5 p-6">
+      <div className="mx-auto p-6">
         <h1 className="mb-6 text-3xl font-bold">Upload Activity</h1>
 
         <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
