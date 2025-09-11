@@ -19,11 +19,12 @@ export default function ProfileForm() {
 
   useEffect(() => {
     if (profile.data) {
+      const { firstName, lastName, username, bio } = profile.data;
       setFormData({
-        name: profile.data.name || '',
-        username: profile.data.username || '',
-        bio: profile.data.bio || '',
-        specialty: profile.data.specialty || '',
+        name: `${firstName || ''} ${lastName || ''}`.trim(),
+        username: username || '',
+        bio: bio || '',
+        specialty: '',
       });
     }
   }, [profile.data]);
