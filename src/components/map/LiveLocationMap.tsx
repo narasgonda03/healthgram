@@ -1,26 +1,41 @@
 'use client';
-import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
 
-export default function Map() {
-  const containerStyle = {
-    width: '100%',
-    height: '400px',
-  };
+import { useState, useEffect } from 'react';
 
-  const center = {
-    lat: 18.5204, // Pune
-    lng: 73.8567,
-  };
+export default function LocationTest() {
+  const [position, setPosition] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!navigator.geolocation) {
+      setError('Geolocation is not supported by this browser.');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setPosition(pos.coords);
+      },
+      (err) => {
+        setError(err.message);
+      },
+      { enableHighAccuracy: true }
+    );
+  }, []);
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  if (!position) {
+    return <div>Loading location…</div>;
+  }
 
   return (
-    <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!}>
-      <GoogleMap mapContainerStyle={containerStyle} center={center} zoom={12}>
-        <Marker position={center} />
-      </GoogleMap>
-    </LoadScript>
+    <div>
+      <h2>Your Location:</h2>
+      <p>Latitude: {position.latitude}</p>
+      <p>Longitude: {position.longitude}</p>
+    </div>
   );
 }
-navigator.geolocation.getCurrentPosition((position) => {
-  console.log('Latitude:', position.coords.latitude);
-  console.log('Longitude:', position.coords.longitude);
-});
