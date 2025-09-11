@@ -168,7 +168,7 @@ export const ActivityCard = ({
         />
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 md:space-x-6">
             {new Date(date).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
@@ -182,7 +182,7 @@ export const ActivityCard = ({
           </p>
         </div>
       </div>
-      <div className="mx-auto w-full max-w-4xl p-4">
+      <div className="mx-auto w-full max-w-4xl p-1">
         <Link
           href={{
             pathname: `/healthgram/${id}`,
@@ -201,26 +201,26 @@ export const ActivityCard = ({
           {/* Bottom Section */}
           <div className="flex flex-wrap items-start justify-between border-b pb-3">
             {/* Left stats */}
-            <div className="flex space-x-8">
+            <div className="flex flex-wrap gap-2 md:space-x-8">
               <div>
                 <p className="text-xs text-blue-700">Distance</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(distance)} Km
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Speed</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(avgSpeed)} km/h
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Time (min.)</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(time)} min
                 </p>
               </div>
-              <div className="border-l border-blue-700 pl-4">
+              <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Steps</p>
                 <p className="text-lg font-semibold text-blue-700">
                   {Math.round(steps)} steps
@@ -250,7 +250,7 @@ export const ActivityCard = ({
         {message}
       </p> */}
 
-      <div className="flex items-start justify-around gap-16 border-b text-sm text-gray-600">
+      <div className="flex justify-around gap-16 border-b text-sm text-gray-600">
         <div
           className={cn(
             'flex cursor-pointer items-center gap-2 rounded-md p-2 transition',
