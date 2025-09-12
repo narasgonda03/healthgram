@@ -17,15 +17,6 @@ export default function Header() {
       >
         Login
       </Link>
-      <span className="text-[#A9A9D4]">/</span>
-      <Link
-        href="/signup"
-        className={cn(
-          pathname === '/signup' ? 'text-primary-600' : 'text-[#A9A9D4]'
-        )}
-      >
-        Signup
-      </Link>
     </div>
   );
 }

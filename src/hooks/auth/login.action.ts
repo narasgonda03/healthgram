@@ -8,11 +8,13 @@ import { useToast } from '../use-toast';
 import { AxiosError } from 'axios';
 // import { env } from '@/lib/config/env';
 import { AccountService } from '@/lib/services/account.service';
+import { useRouter } from 'next/navigation';
 
 export const useLogin = () => {
   const queryClient = useQueryClient();
   const { setUser } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
 
   const { mutate: loginUser, isPending } = useMutation({
     mutationFn: async (data: LoginInput) => AuthService.login(data),
@@ -37,12 +39,13 @@ export const useLogin = () => {
 
       await queryClient.invalidateQueries();
 
-      // Redirect
-      window.location.href = '/';
       toast({
         title: 'Success',
         description: 'You have logged in successfully',
       });
+
+      // Navigate without reload
+      router.push('/');
     },
     onError: (error: AxiosError<ApiErrorResponse>) => {
       toast({
