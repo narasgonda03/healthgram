@@ -2,6 +2,8 @@ import { AxiosError, AxiosResponse } from 'axios';
 import { AxiosConfig } from '../config/axios';
 import { LoginInput, RegisterInput } from '@/lib/validators/auth';
 
+const mainBaseURL = process.env.NEXT_PUBLIC_MAIN_API_URL;
+
 export class AuthService {
   private static handleResponse(response: AxiosResponse): void {
     console.log(`Received response from ${response.config.url}`);
@@ -14,28 +16,25 @@ export class AuthService {
       console.log('Unauthorized! Token may need to be refreshed.');
     }
   }
-
   private static readonly client = new AxiosConfig({
+    baseURL: mainBaseURL,
     onResponse: AuthService.handleResponse,
     onError: AuthService.handleError,
   }).get();
 
   static async login(data: LoginInput) {
-    const response = await this.client.post('api/login', data);
-
+    const response = await this.client.post('/api/login', data);
     return response.data;
   }
 
   static async register(data: RegisterInput) {
-    const response = await this.client.post('api/register', data);
-    return response.data.data;
+    const response = await this.client.post('/api/register', data);
+    return response.data?.data ?? response.data;
   }
 
   static async forgotPassword(email: string) {
-    const response = await this.client.post('api/forgot-password', {
-      email,
-    });
-    return response.data.data;
+    const response = await this.client.post('/api/forgot-password', { email });
+    return response.data?.data ?? response.data;
   }
 
   static async verifyOtp(data: any) {
@@ -46,16 +45,5 @@ export class AuthService {
   static async resetPassword(data: any) {
     const response = await this.client.post('api/reset-password', data);
     return response.data.data;
-  }
-
-  static async activateAccount(data: { token: string; id: string }) {
-    const response = await this.client.get(`api/activate`, {
-      params: {
-        uid: data.id,
-        token: data.token,
-      },
-    });
-
-    return response.status;
   }
 }

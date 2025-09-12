@@ -4,9 +4,17 @@ import React from 'react';
 import Image from 'next/image';
 import { User } from 'lucide-react';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
+// import { useAuth } from '@/hooks/auth/auth.action';
+import { useLogout } from '@/hooks/auth/logout.action';
 
 const ProfileSidebar: React.FC = () => {
   const { profile } = useUserProfile();
+  // const { user } = useAuth();
+  const { logout } = useLogout();
+
+  const handleLogout = () => {
+    logout();
+  };
 
   if (profile.isLoading) {
     return (
@@ -74,8 +82,12 @@ const ProfileSidebar: React.FC = () => {
         >
           Notifications
         </a>
-        <a href="" className="pb-2 transition hover:text-gray-300">
-          Log in/Sign in
+        <a
+          href=""
+          className="pb-2 transition hover:text-gray-300"
+          onClick={handleLogout}
+        >
+          Logout
         </a>
       </nav>
     </div>
