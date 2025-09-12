@@ -17,13 +17,13 @@ export class AuthService {
     }
   }
   private static readonly client = new AxiosConfig({
-    baseURL: mainBaseURL,
+    baseURL: mainBaseURL, // ✅ same as EditProfileService
     onResponse: AuthService.handleResponse,
     onError: AuthService.handleError,
   }).get();
 
   static async login(data: LoginInput) {
-    const response = await this.client.post('/api/login', data);
+    const response = await this.client.post('/api/login', data); // ✅ update endpoint if needed
     return response.data;
   }
 
@@ -45,5 +45,16 @@ export class AuthService {
   static async resetPassword(data: any) {
     const response = await this.client.post('api/reset-password', data);
     return response.data.data;
+  }
+
+  static async activateAccount(data: { token: string; id: string }) {
+    const response = await this.client.get(`api/activate`, {
+      params: {
+        uid: data.id,
+        token: data.token,
+      },
+    });
+
+    return response.status;
   }
 }
