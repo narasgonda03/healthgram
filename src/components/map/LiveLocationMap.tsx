@@ -1,10 +1,20 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api';
 
-export default function LocationTest() {
-  const [position, setPosition] = useState<any>(null);
+export default function LiveLocationMap() {
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
+    null
+  );
   const [error, setError] = useState<string | null>(null);
+
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
+
+  const { isLoaded } = useJsApiLoader({
+    id: 'google-map-script',
+    googleMapsApiKey: apiKey,
+  });
 
   useEffect(() => {
     if (!navigator.geolocation) {
@@ -14,7 +24,10 @@ export default function LocationTest() {
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setPosition(pos.coords);
+        setPosition({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        });
       },
       (err) => {
         setError(err.message);
@@ -27,15 +40,23 @@ export default function LocationTest() {
     return <div>Error: {error}</div>;
   }
 
+  if (!isLoaded) {
+    return <div>Loading Maps...</div>;
+  }
+
   if (!position) {
-    return <div>Loading location…</div>;
+    return <div>Loading Location...</div>;
   }
 
   return (
-    <div>
-      <h2>Your Location:</h2>
-      <p>Latitude: {position.latitude}</p>
-      <p>Longitude: {position.longitude}</p>
+    <div style={{ height: '400px', width: '100%' }}>
+      <GoogleMap
+        mapContainerStyle={{ width: '100%', height: '100%' }}
+        center={position}
+        zoom={15}
+      >
+        <Marker position={position} />
+      </GoogleMap>
     </div>
   );
 }
