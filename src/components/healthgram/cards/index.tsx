@@ -4,7 +4,7 @@ import {
   ThumbsUp,
   MessageSquare,
   Send,
-  Reply,
+  // Reply,
   Edit,
   Trash2,
 } from 'lucide-react';
@@ -109,8 +109,8 @@ export const ActivityCard = ({
     setReplyInput,
     replyToId,
     setReplyToId,
-    likedComments,
-    toggleCommentLike,
+    // likedComments,
+    // toggleCommentLike,
     showComments,
     toggleCommentsVisibility,
   } = useActivityInteractions(
@@ -297,28 +297,28 @@ export const ActivityCard = ({
           {/* Bottom Section */}
           <div className="flex flex-wrap items-start justify-between border-b pb-3">
             {/* Left stats */}
-            <div className="flex flex-wrap gap-2 md:space-x-8">
+            <div className="flex flex-wrap gap-1 md:space-x-6">
               <div>
                 <p className="text-xs text-blue-700">Distance</p>
-                <p className="text-lg font-semibold text-blue-700">
+                <p className="text-wrap font-semibold text-blue-700">
                   {Math.round(distance)} Km
                 </p>
               </div>
               <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Speed</p>
-                <p className="text-lg font-semibold text-blue-700">
+                <p className="text-wrap font-semibold text-blue-700">
                   {Math.round(avgSpeed)} km/h
                 </p>
               </div>
               <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Time (min.)</p>
-                <p className="text-lg font-semibold text-blue-700">
+                <p className="text-wrap font-semibold text-blue-700">
                   {Math.round(time)} min
                 </p>
               </div>
               <div className="border-l border-blue-700 pl-3">
                 <p className="text-xs text-blue-700">Steps</p>
-                <p className="text-lg font-semibold text-blue-700">
+                <p className="text-wrap font-semibold text-blue-700">
                   {Math.round(steps)} steps
                 </p>
               </div>
@@ -513,7 +513,7 @@ export const ActivityCard = ({
                   )}
 
                   <div className="flex w-0 items-center gap-4 p-2 text-xs text-gray-600">
-                    <button
+                    {/* <button
                       onClick={() => toggleCommentLike(c.id)}
                       className={`flex items-center gap-1 hover:text-blue-600 ${
                         likedComments[c.id] ? 'text-blue-600' : ''
@@ -521,15 +521,15 @@ export const ActivityCard = ({
                     >
                       <ThumbsUp className="h-4 w-4" />
                       <span>Like</span>
-                    </button>
+                    </button> */}
 
-                    <button
+                    {/* <button
                       onClick={() => setReplyToId(c.id)}
                       className="flex items-center gap-2 hover:text-blue-500"
                     >
                       <Reply className="h-4 w-4" />
                       <span>Reply</span>
-                    </button>
+                    </button> */}
                   </div>
                 </div>
                 {replyToId === c.id && (
