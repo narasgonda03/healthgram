@@ -1,28 +1,32 @@
+// src/components/map/LiveLocationMap.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
-import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api';
+import { useEffect, useState } from 'react';
+import { GoogleMap, Marker, useLoadScript } from '@react-google-maps/api';
+
+const containerStyle = {
+  width: '100%',
+  height: '100%',
+};
 
 export default function LiveLocationMap() {
-  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
-    null
-  );
-  const [error, setError] = useState<string | null>(null);
-
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
 
-  const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
+  const { isLoaded, loadError } = useLoadScript({
     googleMapsApiKey: apiKey,
   });
 
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
+    null
+  );
+
   useEffect(() => {
     if (!navigator.geolocation) {
-      setError('Geolocation is not supported by this browser.');
+      alert('Geolocation is not supported by your browser.');
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
+    const watchId = navigator.geolocation.watchPosition(
       (pos) => {
         setPosition({
           lat: pos.coords.latitude,
@@ -30,33 +34,37 @@ export default function LiveLocationMap() {
         });
       },
       (err) => {
-        setError(err.message);
+        console.error('Error getting location', err);
+        alert('Error getting location');
       },
-      { enableHighAccuracy: true }
+      {
+        enableHighAccuracy: true,
+        maximumAge: 0,
+        timeout: 5000,
+      }
     );
+
+    return () => navigator.geolocation.clearWatch(watchId);
   }, []);
 
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
-
-  if (!isLoaded) {
-    return <div>Loading Maps...</div>;
-  }
-
-  if (!position) {
-    return <div>Loading Location...</div>;
-  }
+  if (loadError) return <div>Error loading maps</div>;
+  if (!isLoaded) return <div>Loading Maps...</div>;
 
   return (
-    <div style={{ height: '400px', width: '100%' }}>
-      <GoogleMap
-        mapContainerStyle={{ width: '100%', height: '100%' }}
-        center={position}
-        zoom={15}
-      >
-        <Marker position={position} />
-      </GoogleMap>
+    <div className="h-full w-full">
+      {position ? (
+        <GoogleMap
+          mapContainerStyle={containerStyle}
+          center={position}
+          zoom={15}
+        >
+          <Marker position={position} />
+        </GoogleMap>
+      ) : (
+        <div className="flex h-full items-center justify-center text-gray-500">
+          Locating...
+        </div>
+      )}
     </div>
   );
 }

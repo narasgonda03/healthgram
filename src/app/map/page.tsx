@@ -1,17 +1,12 @@
+// src/app/map/page.tsx
 'use client';
 
-import dynamic from 'next/dynamic';
+import LiveLocationMap from '@/components/map/LiveLocationMap';
 
-// Load Map dynamically to prevent SSR issues
-const Map = dynamic(() => import('@/components/map/LiveLocationMap'), {
-  ssr: false,
-});
-
-export default function Home() {
+export default function MapPage() {
   return (
-    <div className="p-4">
-      <h1 className="mb-4 text-xl font-bold">My Map</h1>
-      <Map />
+    <div className="h-screen w-full">
+      <LiveLocationMap />
     </div>
   );
 }
