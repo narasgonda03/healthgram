@@ -265,16 +265,21 @@ export const ActivityCard = ({
         <div>
           <p className="font-semibold hover:text-blue-500">{userName}</p>
           <p className="text-sm text-gray-500 md:space-x-6">
-            {new Date(date).toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric',
-            })}{' '}
-            {new Date(date).toLocaleTimeString('en-US', {
-              hour: '2-digit',
-              minute: '2-digit',
-            })}{' '}
-            • {locality}, {state}
+            {date && !isNaN(new Date(date).getTime()) && (
+              <>
+                {new Date(date).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}{' '}
+                {new Date(date).toLocaleTimeString('en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}{' '}
+                •{' '}
+              </>
+            )}
+            {locality}, {state}
           </p>
         </div>
       </div>
@@ -404,7 +409,14 @@ export const ActivityCard = ({
           latestComment && (
             <div className="mb-2 flex space-x-3">
               <img
-                src={latestComment.friendImageLink}
+                src={
+                  latestComment.friendImageLink ||
+                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+                }
+                onError={(e) =>
+                  (e.currentTarget.src =
+                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+                }
                 alt="latest-comment"
                 className="h-8 w-8 rounded-full"
               />
@@ -429,7 +441,14 @@ export const ActivityCard = ({
             {sortedComments.map((c: any) => (
               <div key={c.id} className="relative flex space-x-3">
                 <img
-                  src={c.friendImageLink}
+                  src={
+                    c.friendImageLink ||
+                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+                  }
+                  onError={(e) =>
+                    (e.currentTarget.src =
+                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+                  }
                   alt={c.friendFirstName}
                   className="h-8 w-8 rounded-full"
                 />
