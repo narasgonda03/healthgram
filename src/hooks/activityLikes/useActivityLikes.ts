@@ -29,3 +29,11 @@ export const useDeleteActivityLike = () => {
     },
   });
 };
+
+export const useActivityLikesById = (activityId: string) => {
+  return useQuery({
+    queryKey: ['activity-likes-by-id', activityId],
+    queryFn: () => ActivityService.getActivityLikesById(activityId),
+    enabled: !!activityId,
+  });
+};

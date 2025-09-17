@@ -47,4 +47,10 @@ export class ActivityService {
     );
     return response.data;
   }
+  static async getActivityLikesById(activityId: string) {
+    const response = await this.client.get(
+      `api/healthgram/activity-likes/list/${activityId}`
+    );
+    return response.data;
+  }
 }
