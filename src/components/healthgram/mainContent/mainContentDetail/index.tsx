@@ -2,9 +2,23 @@
 
 import { useParams, useSearchParams } from 'next/navigation';
 import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
-import { useComments } from '@/hooks/comments/useComments';
+import {
+  useComments,
+  useAddComment,
+  useUpdateComment,
+  useDeleteComment,
+} from '@/hooks/comments/useComments';
 import { useState } from 'react';
 import { useActivityLikesById } from '@/hooks/activityLikes/useActivityLikes';
+import {
+  ThumbsUp,
+  MessageSquare,
+  Send,
+  Edit,
+  Trash2,
+  MoreVertical,
+} from 'lucide-react';
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 
 export default function ActivityCardDetail() {
   const params = useParams();
@@ -26,15 +40,26 @@ export default function ActivityCardDetail() {
     isLoading,
     error,
   } = useActivityDetails(activityDetailId);
-  const { data: commentsData } = useComments({
+  const { data: commentsData, refetch: refetchComments } = useComments({
     activityId: parseInt(activityDetailId || '0'),
   });
+  const addCommentMutation = useAddComment();
+  const updateCommentMutation = useUpdateComment();
+  const deleteCommentMutation = useDeleteComment();
 
   // Custom query for activity likes using the specific endpoint
   const { data: likesData } = useActivityLikesById(activityDetailId || '');
 
   const [showComments, setShowComments] = useState(false);
   const [showLikes, setShowLikes] = useState(false);
+  const [commentInput, setCommentInput] = useState('');
+  const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
+  const [editInput, setEditInput] = useState('');
+  const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
+  const [isCommentLoading, setIsCommentLoading] = useState(false);
+
+  const { profile } = useUserProfile();
+  const userProfile = profile?.data;
 
   const parseApiDate = (dateString: string): Date => {
     const [datePart, timePart] = dateString.split(' ');
@@ -58,6 +83,115 @@ export default function ActivityCardDetail() {
       console.error('Error formatting date:', error);
       return dateString;
     }
+  };
+
+  // Share activity function
+  const shareActivity = async () => {
+    if (!activityDetailId) return;
+
+    const activityUrl = `${window.location.origin}/healthgram/${activityDetailId}?userName=${encodeURIComponent(userName)}`;
+    const shareText = `Check out ${userName}'s activity: ${title}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${userName}'s Activity`,
+          text: shareText,
+          url: activityUrl,
+        });
+      } else {
+        await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+        alert('Link copied to clipboard!');
+      }
+    } catch (error: any) {
+      console.error('Error sharing:', error);
+
+      if (!error.toString().includes('AbortError')) {
+        await navigator.clipboard.writeText(`${shareText} ${activityUrl}`);
+        alert('Link copied to clipboard!');
+      }
+    }
+  };
+
+  // Add a new comment
+  const addComment = async () => {
+    if (commentInput.trim() === '' || !activityDetailId) return;
+
+    setIsCommentLoading(true);
+    try {
+      await addCommentMutation.mutateAsync({
+        activityId: parseInt(activityDetailId),
+        description: commentInput,
+      });
+      setCommentInput('');
+      refetchComments();
+    } catch (error) {
+      console.error('Error adding comment:', error);
+    } finally {
+      setIsCommentLoading(false);
+    }
+  };
+
+  // Handle deleting a comment
+  const handleDeleteComment = async (commentId: number) => {
+    try {
+      await deleteCommentMutation.mutateAsync(commentId);
+      refetchComments();
+      setMenuOpenId(null); // Close menu after deletion
+    } catch (error) {
+      console.error('Error deleting comment:', error);
+    }
+  };
+
+  // Start editing a comment
+  const handleEditComment = (commentId: number, currentText: string) => {
+    setEditingCommentId(commentId);
+    setEditInput(currentText);
+    setMenuOpenId(null); // Close menu when starting to edit
+  };
+
+  // Update a comment
+  const handleUpdateComment = async (commentId: number) => {
+    if (editInput.trim() === '') return;
+
+    setIsCommentLoading(true);
+    try {
+      await updateCommentMutation.mutateAsync({
+        id: commentId,
+        description: editInput,
+      });
+      setEditingCommentId(null);
+      setEditInput('');
+      refetchComments();
+    } catch (error) {
+      console.error('Error updating comment:', error);
+    } finally {
+      setIsCommentLoading(false);
+    }
+  };
+
+  // Cancel editing
+  const cancelEdit = () => {
+    setEditingCommentId(null);
+    setEditInput('');
+  };
+
+  // Toggle menu for comment options
+  const toggleMenu = (commentId: string) => {
+    setMenuOpenId(menuOpenId === commentId ? null : commentId);
+  };
+
+  // Check if current user is the owner of a comment
+  const isCommentOwner = (comment: any) => {
+    if (!userProfile) return false;
+
+    return (
+      userProfile.username ===
+        comment.friendFirstName?.toLowerCase() +
+          comment.friendLastName?.toLowerCase() ||
+      (userProfile.firstName === comment.friendFirstName &&
+        userProfile.lastName === comment.friendLastName)
+    );
   };
 
   if (isLoading) return <div>Loading...</div>;
@@ -176,10 +310,10 @@ export default function ActivityCardDetail() {
               if (!showLikes && showComments) setShowComments(false);
             }}
           >
-            <span className="text-xl">👍</span>
+            <ThumbsUp className="h-5 w-5" />
             <span className="text-sm">{likes.length}</span>
             {showLikes && (
-              <span className="absolute -bottom-1 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full bg-blue-500"></span>
+              <span className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-blue-500"></span>
             )}
           </button>
 
@@ -193,11 +327,18 @@ export default function ActivityCardDetail() {
               if (!showComments && showLikes) setShowLikes(false);
             }}
           >
-            <span className="text-xl">💬</span>
+            <MessageSquare className="h-5 w-5" />
             <span className="text-sm">{comments.length}</span>
             {showComments && (
-              <span className="absolute -bottom-1 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full bg-blue-500"></span>
+              <span className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-blue-500"></span>
             )}
+          </button>
+          <button
+            className="flex items-center gap-1 hover:text-blue-500"
+            onClick={shareActivity}
+          >
+            {' '}
+            <Send className="h-5 w-5" />{' '}
           </button>
         </div>
       </div>
@@ -244,6 +385,41 @@ export default function ActivityCardDetail() {
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-semibold">Comments ({comments.length})</h3>
           </div>
+
+          {/* Add Comment Input */}
+          <div className="mb-4 flex items-center gap-2">
+            <img
+              src={
+                userProfile?.profileImageUrl ||
+                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+              }
+              onError={(e) =>
+                (e.currentTarget.src =
+                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+              }
+              alt="Your profile"
+              className="h-8 w-8 rounded-full"
+            />
+            <input
+              type="text"
+              className="flex-1 rounded-2xl border border-gray-300 p-2 text-sm"
+              placeholder="Write a comment..."
+              value={commentInput}
+              onChange={(e) => setCommentInput(e.target.value)}
+              disabled={isCommentLoading}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') addComment();
+              }}
+            />
+            <button
+              onClick={addComment}
+              disabled={isCommentLoading || commentInput.trim() === ''}
+              className="rounded-3xl bg-[#3E2ED1] px-4 py-1 text-sm text-white disabled:opacity-50"
+            >
+              {isCommentLoading ? 'Posting...' : 'Post'}
+            </button>
+          </div>
+
           <div className="space-y-4">
             {comments.length > 0 ? (
               comments.map((comment: any) => (
@@ -258,18 +434,94 @@ export default function ActivityCardDetail() {
                         'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
                     }
                     alt={`${comment.friendFirstName} ${comment.friendLastName}`}
-                    className="h-10 w-10 rounded-full object-cover"
+                    className="h-8 w-8 rounded-full object-cover"
                   />
                   <div className="flex-1">
-                    <div className="flex justify-between">
-                      <p className="font-medium">
-                        {comment.friendFirstName} {comment.friendLastName}
-                      </p>
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-2">
+                        <p className="font-medium">
+                          {comment.friendFirstName} {comment.friendLastName}
+                        </p>
+
+                        {/* Comment options menu for comment owner */}
+                        {isCommentOwner(comment) && (
+                          <div className="relative">
+                            <button
+                              onClick={() => toggleMenu(`menu-${comment.id}`)}
+                              className="p-1 text-gray-500 hover:text-gray-700"
+                            >
+                              <MoreVertical className="h-4 w-4" />
+                            </button>
+
+                            {/* Dropdown menu */}
+                            {menuOpenId === `menu-${comment.id}` && (
+                              <div className="absolute right-0 z-10 w-28 rounded-md border bg-white shadow-md">
+                                <button
+                                  onClick={() =>
+                                    handleEditComment(
+                                      comment.id,
+                                      comment.description
+                                    )
+                                  }
+                                  className="flex w-full items-center px-3 py-2 text-left text-sm text-gray-600 hover:bg-gray-100"
+                                >
+                                  <Edit className="mr-1 h-3 w-3" /> Edit
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    handleDeleteComment(comment.id)
+                                  }
+                                  className="flex w-full items-center px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                                >
+                                  <Trash2 className="mr-1 h-3 w-3" /> Delete
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
                       <span className="text-xs text-gray-500">
                         {formatDateTime(comment.createdAt)}
                       </span>
                     </div>
-                    <p className="mt-1 text-gray-700">{comment.description}</p>
+
+                    {editingCommentId === comment.id ? (
+                      <div className="mt-2">
+                        <input
+                          type="text"
+                          value={editInput}
+                          onChange={(e) => setEditInput(e.target.value)}
+                          className="w-full rounded-xl border p-2 text-sm"
+                          disabled={isCommentLoading}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter')
+                              handleUpdateComment(comment.id);
+                            if (e.key === 'Escape') cancelEdit();
+                          }}
+                        />
+                        <div className="mt-2 flex gap-2">
+                          <button
+                            onClick={() => handleUpdateComment(comment.id)}
+                            disabled={isCommentLoading}
+                            className="rounded-xl bg-[#3E2ED1] px-3 py-1 text-xs text-white disabled:opacity-50"
+                          >
+                            {isCommentLoading ? 'Updating...' : 'Update'}
+                          </button>
+                          <button
+                            onClick={cancelEdit}
+                            disabled={isCommentLoading}
+                            className="rounded-xl bg-gray-300 px-3 py-1 text-xs text-gray-700 disabled:opacity-50"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-1 text-gray-700">
+                        {comment.description}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))
