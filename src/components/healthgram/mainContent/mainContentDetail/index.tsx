@@ -87,7 +87,7 @@ export default function ActivityCardDetail() {
   const likes = likesData?.data || [];
 
   return (
-    <div className="w-full max-w-4xl rounded-lg border bg-white p-4 shadow-sm md:p-6">
+    <div className="w-full max-w-4xl rounded-lg border bg-white p-2 shadow-sm md:p-4">
       {/* Header */}
       <div className="flex items-start">
         <img
