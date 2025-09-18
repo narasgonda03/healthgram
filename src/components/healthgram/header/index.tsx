@@ -8,7 +8,7 @@ const Header: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <header className="relative flex w-full items-center justify-between bg-white px-6 py-3 shadow-sm">
+    <header className="relative flex w-full items-center justify-between bg-white px-6 py-3 shadow-md">
       <button
         className="rounded-full bg-indigo-900 p-3 text-white shadow-md transition hover:bg-indigo-800"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}

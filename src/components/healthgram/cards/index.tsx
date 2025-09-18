@@ -248,7 +248,7 @@ export const ActivityCard = ({
   const data = profile.data;
 
   return (
-    <div className="mt-2 w-full space-y-4 rounded-xl bg-violet-100 p-4 shadow-md">
+    <div className="box-shadow mt-2 w-full space-y-4 rounded-xl bg-white p-4">
       <div className="flex items-center space-x-3">
         <img
           src={
@@ -300,7 +300,7 @@ export const ActivityCard = ({
           </p>
 
           {/* Bottom Section */}
-          <div className="flex flex-wrap items-start justify-between border-b pb-3">
+          <div className="flex flex-wrap items-start justify-between pb-3">
             {/* Left stats */}
             <div className="flex flex-wrap gap-1 md:space-x-6">
               <div>
@@ -342,7 +342,7 @@ export const ActivityCard = ({
         {message}
       </p> */}
 
-      <div className="flex justify-around gap-16 border-b text-sm text-gray-600">
+      <div className="flex justify-around gap-16 text-sm text-gray-600">
         <div
           className={cn(
             'flex cursor-pointer items-center gap-2 rounded-md p-2 transition',
@@ -369,7 +369,7 @@ export const ActivityCard = ({
           <Send className="h-6 w-6 hover:h-7 hover:w-7 hover:transition-transform" />
         </div>
       </div>
-      <hr className="my-3 border-gray-300" />
+
       {showComments && (
         <>
           <div className="mt-2 flex items-center gap-2">
