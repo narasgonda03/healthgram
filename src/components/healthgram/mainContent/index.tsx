@@ -38,6 +38,7 @@ export default function MainContentAndCards() {
                 activityMap={activity.imageLink ? [activity.imageLink] : []}
                 description={activity.description}
                 Likes={activity.likeCount}
+                isLike={activity.isLike}
                 comment={{
                   name: activity.userFirstName,
                   avatar: activity.imageLink || '/Assets/user.svg',

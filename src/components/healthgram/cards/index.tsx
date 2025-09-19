@@ -39,6 +39,7 @@ type ActivityProps = {
   caloriesBurned: number;
   avgSpeed: number;
   Likes: number;
+  isLike: boolean;
   steps: number;
   activityMap?: string[];
   comment: {
@@ -87,6 +88,7 @@ export const ActivityCard = ({
   steps,
   description,
   Likes,
+  isLike,
   activityMap,
 }: ActivityProps) => {
   const activityId = `${id}`;
@@ -116,6 +118,7 @@ export const ActivityCard = ({
   } = useActivityInteractions(
     activityId,
     Likes,
+    isLike,
     addLikeMutation,
     deleteLikeMutation
   );
