@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useViewProfile } from '@/hooks/profile/useViewProfile';
 import Image from 'next/image';
-import ProfileStats from '../user-dashboard/profile-Status';
-import ProfileFeaturesTab from '../features-tab';
+import ProfileStats from './profileStats';
+import ProfileFeaturesTab from './featuresTab';
 
 const UserProfilePage: React.FC = () => {
   const params = useParams();
@@ -111,10 +111,13 @@ const UserProfilePage: React.FC = () => {
       <div className="mt-8">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="lg:w-2/3">
-            <ProfileFeaturesTab />
+            <ProfileFeaturesTab
+              user={user}
+              activities={user.activities || []}
+            />
           </div>
           <div className="lg:w-1/3">
-            <ProfileStats />
+            <ProfileStats user={user} />
           </div>
         </div>
       </div>
