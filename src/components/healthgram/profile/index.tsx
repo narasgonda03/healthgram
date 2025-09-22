@@ -3,14 +3,38 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Profile() {
   const { profile } = useUserProfile();
 
   if (profile.isLoading) {
     return (
-      <div className="rounded-xl bg-violet-100 p-4 text-center shadow">
-        <p>Loading profile...</p>
+      <div className="box-shadow mt-6 rounded-xl bg-white p-4 text-center">
+        <div className="mb-4 flex justify-center">
+          <Skeleton className="h-24 w-24 rounded-full" />
+        </div>
+
+        <Skeleton className="mx-auto mb-2 h-6 w-32" />
+        <Skeleton className="mx-auto mb-4 h-4 w-24" />
+
+        <div className="my-4 flex justify-around text-sm">
+          <div className="flex flex-col items-center gap-1">
+            <Skeleton className="h-4 w-10" />
+            <Skeleton className="h-3 w-12" />
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <Skeleton className="h-4 w-10" />
+            <Skeleton className="h-3 w-12" />
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <Skeleton className="h-4 w-10" />
+            <Skeleton className="h-3 w-12" />
+          </div>
+        </div>
+
+        <Skeleton className="mb-3 h-10 w-full rounded-2xl" />
+        <Skeleton className="h-10 w-full rounded-2xl" />
       </div>
     );
   }

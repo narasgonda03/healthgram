@@ -4,6 +4,7 @@ import { Input } from '../../ui/input';
 import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommendation.action';
 import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function SuggestionsList() {
   const [search, setSearch] = useState<string>('');
@@ -13,8 +14,25 @@ export default function SuggestionsList() {
 
   if (recommendations.isLoading) {
     return (
-      <div className="rounded-xl bg-violet-100 p-4 shadow">
-        <p>Loading suggestions...</p>
+      <div className="box-shadow mt-6 rounded-xl bg-white p-4">
+        <h3 className="mb-4 text-lg font-semibold text-black">Quick Search</h3>
+        <Skeleton className="mb-4 h-10 w-full rounded-3xl" />
+
+        <h3 className="mb-2 text-lg font-semibold text-black">Suggestions</h3>
+        <div className="space-y-4">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-[50px] w-[50px] rounded-full" />
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-3 w-24" />
+                </div>
+              </div>
+              <Skeleton className="h-8 w-20 rounded-3xl" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
