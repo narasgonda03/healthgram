@@ -175,8 +175,9 @@ export const ActivityCard = ({
     setMenuOpenId(menuOpenId === commentId ? null : commentId);
   };
 
-  const activityComments = commentsData?.data || [];
-  const commentCount = commentsData?.count || 0;
+  const activityComments =
+    commentsData?.pages?.flatMap((page) => page.data) || [];
+  const commentCount = commentsData?.pages?.[0]?.count || 0;
 
   // Sort comments by date (newest first)
   const sortedComments = [...activityComments].sort((a, b) => {
