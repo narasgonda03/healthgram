@@ -22,6 +22,7 @@ export default function MainContentAndCards() {
             activities.map((activity: any) => (
               <ActivityCard
                 id={activity.id}
+                userId={activity.userId}
                 key={activity.id}
                 time={activity.durationInMinutes}
                 title={activity.title}

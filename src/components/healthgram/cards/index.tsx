@@ -26,6 +26,7 @@ import { useDeleteComment } from '@/hooks/comments/useComments';
 
 type ActivityProps = {
   userName: string;
+  userId: number;
   userAvatar: string;
   id: number;
   title: string;
@@ -76,6 +77,7 @@ const formatDateTime = (dateString: string): string => {
 
 export const ActivityCard = ({
   id,
+  userId,
   userName,
   userAvatar,
   avgSpeed,
@@ -266,7 +268,12 @@ export const ActivityCard = ({
           className="h-[38px] w-[38px] rounded-full bg-cover"
         />
         <div>
-          <p className="font-semibold hover:text-blue-500">{userName}</p>
+          <Link href={`/healthgram/profile/${userId}`}>
+            <p className="cursor-pointer font-semibold hover:text-blue-500">
+              {userName}
+            </p>
+          </Link>
+
           <p className="text-sm text-gray-500 md:space-x-6">
             {date && !isNaN(new Date(date).getTime()) && (
               <>

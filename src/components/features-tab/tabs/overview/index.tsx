@@ -20,6 +20,7 @@ export default function Overview() {
         activities.map((activity: any) => (
           <ActivityCard
             id={activity.id}
+            userId={activity.userId}
             key={activity.id}
             time={activity.time}
             title={activity.title}
