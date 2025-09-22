@@ -1,7 +1,7 @@
 import React from 'react';
 // import Sidebar from './sidebar';
 import Link from 'next/link';
-// import User from './user';
+import User from './user';
 
 const Navbar: React.FC = () => {
   return (
@@ -28,7 +28,9 @@ const Navbar: React.FC = () => {
           <Link href={'/health-events'}>Health Events</Link>
           <Link href={'/'}>Services</Link>
         </div>
-        <div className="hidden desktop:block">{/* <User /> */}</div>
+        <div className="hidden desktop:block">
+          <User />
+        </div>
       </div>
     </div>
   );
