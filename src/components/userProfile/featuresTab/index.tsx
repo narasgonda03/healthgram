@@ -5,6 +5,7 @@ import Overview from '../overview';
 // import Postes from './tabs/postes';
 // import TrophyCase from './tabs/trophy-case';
 // import LocalLegends from './tabs/localLegends';
+import { UseInfiniteQueryResult } from '@tanstack/react-query';
 
 const FeaturesTab = [
   'Overview',
@@ -17,12 +18,12 @@ const FeaturesTab = [
 
 interface ProfileFeaturesTabProps {
   user: any;
-  activities: any[];
+  activitiesQuery: UseInfiniteQueryResult<any, Error>;
 }
 
 export default function ProfileFeaturesTab({
   user,
-  activities,
+  activitiesQuery,
 }: ProfileFeaturesTabProps) {
   const [activeTab, setActiveTab] = useState('Overview');
 
@@ -47,7 +48,7 @@ export default function ProfileFeaturesTab({
       </div>
       <div className="mt-4">
         {activeTab === 'Overview' && (
-          <Overview activities={activities} user={user} />
+          <Overview user={user} activitiesQuery={activitiesQuery} />
         )}
         {/* {activeTab === 'Trophy case' && <TrophyCase user={user} />} */}
         {/* {activeTab === 'Following' && <Following user={user} />} */}

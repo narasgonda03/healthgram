@@ -14,7 +14,7 @@ const UserProfilePage: React.FC = () => {
   const params = useParams();
   const userId = Number(params.id); // from [id] route
   const { profile } = useViewProfile(userId);
-  const { activities } = useUserActivities(userId);
+  const { activitiesQuery } = useUserActivities(userId);
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -25,11 +25,11 @@ const UserProfilePage: React.FC = () => {
     return date;
   });
 
-  if (profile.isLoading || activities.isLoading) {
+  if (profile.isLoading) {
     return <div className="mt-10 text-center">Loading profile...</div>;
   }
 
-  if (profile.isError || activities.isError) {
+  if (profile.isError) {
     return (
       <div className="mt-10 text-center text-red-500">
         Failed to load profile or activities
@@ -130,10 +130,7 @@ const UserProfilePage: React.FC = () => {
       <div className="mt-8">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="lg:w-2/3">
-            <ProfileFeaturesTab
-              user={user}
-              activities={activities.data || []}
-            />
+            <ProfileFeaturesTab user={user} activitiesQuery={activitiesQuery} />
           </div>
           <div className="lg:w-1/3">
             <ProfileStats user={user} />
