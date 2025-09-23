@@ -17,6 +17,8 @@ import {
   Edit,
   Trash2,
   MoreVertical,
+  ChevronUp,
+  ChevronDown,
 } from 'lucide-react';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 
@@ -40,7 +42,13 @@ export default function ActivityCardDetail() {
     isLoading,
     error,
   } = useActivityDetails(activityDetailId);
-  const { data: commentsData, refetch: refetchComments } = useComments({
+  const {
+    data: commentsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch: refetchComments,
+  } = useComments({
     activityId: parseInt(activityDetailId || '0'),
   });
   const addCommentMutation = useAddComment();
@@ -50,13 +58,16 @@ export default function ActivityCardDetail() {
   // Custom query for activity likes using the specific endpoint
   const { data: likesData } = useActivityLikesById(activityDetailId || '');
 
-  const [showComments, setShowComments] = useState(false);
+  // Show comments by default
+  const [showComments, setShowComments] = useState(true);
   const [showLikes, setShowLikes] = useState(false);
   const [commentInput, setCommentInput] = useState('');
   const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
   const [editInput, setEditInput] = useState('');
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const [isCommentLoading, setIsCommentLoading] = useState(false);
+  // State for pagination
+  const [commentsToShow, setCommentsToShow] = useState(10);
 
   const { profile } = useUserProfile();
   const userProfile = profile?.data;
@@ -217,8 +228,14 @@ export default function ActivityCardDetail() {
     activityCategory,
   } = activityData.data;
 
-  const comments = commentsData?.data || [];
   const likes = likesData?.data || [];
+  const totalCommentCount = commentsData?.pages[0]?.count || 0;
+
+  const allComments = commentsData?.pages.flatMap((page) => page.data) || [];
+
+  // Update your displayed comments logic
+  const displayedComments = allComments.slice(0, commentsToShow);
+  const canShowLess = commentsToShow > 10;
 
   return (
     <div className="w-full max-w-4xl rounded-lg border bg-white p-2 shadow-sm md:p-4">
@@ -328,7 +345,7 @@ export default function ActivityCardDetail() {
             }}
           >
             <MessageSquare className="h-5 w-5" />
-            <span className="text-sm">{comments.length}</span>
+            <span className="text-sm">{totalCommentCount}</span>
             {showComments && (
               <span className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-blue-500"></span>
             )}
@@ -383,7 +400,7 @@ export default function ActivityCardDetail() {
       {showComments && (
         <div className="mt-4 border-t pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-semibold">Comments ({comments.length})</h3>
+            <h3 className="font-semibold">Comments ({totalCommentCount})</h3>
           </div>
 
           {/* Add Comment Input */}
@@ -420,9 +437,10 @@ export default function ActivityCardDetail() {
             </button>
           </div>
 
+          {/* Render Comments */}
           <div className="space-y-4">
-            {comments.length > 0 ? (
-              comments.map((comment: any) => (
+            {displayedComments.length > 0 ? (
+              displayedComments.map((comment: any) => (
                 <div key={comment.id} className="flex space-x-3">
                   <img
                     src={
@@ -443,7 +461,7 @@ export default function ActivityCardDetail() {
                           {comment.friendFirstName} {comment.friendLastName}
                         </p>
 
-                        {/* Comment options menu for comment owner */}
+                        {/* Comment options menu for owner */}
                         {isCommentOwner(comment) && (
                           <div className="relative">
                             <button
@@ -453,7 +471,6 @@ export default function ActivityCardDetail() {
                               <MoreVertical className="h-4 w-4" />
                             </button>
 
-                            {/* Dropdown menu */}
                             {menuOpenId === `menu-${comment.id}` && (
                               <div className="absolute right-0 z-10 w-28 rounded-md border bg-white shadow-md">
                                 <button
@@ -527,6 +544,45 @@ export default function ActivityCardDetail() {
               ))
             ) : (
               <p className="py-4 text-center text-gray-500">No comments yet</p>
+            )}
+
+            {/* Load More / Show Less */}
+            {(hasNextPage ||
+              commentsToShow < allComments.length ||
+              canShowLess) && (
+              <div className="flex justify-center gap-2 pt-4">
+                {(hasNextPage || commentsToShow < allComments.length) && (
+                  <button
+                    onClick={() => {
+                      const nextCount = commentsToShow + 10;
+                      setCommentsToShow(nextCount);
+
+                      if (
+                        nextCount > allComments.length &&
+                        hasNextPage &&
+                        !isFetchingNextPage
+                      ) {
+                        fetchNextPage();
+                      }
+                    }}
+                    disabled={isFetchingNextPage}
+                    className="flex items-center gap-1 rounded-xl bg-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                    {isFetchingNextPage ? 'Loading...' : 'Load More'}
+                  </button>
+                )}
+
+                {canShowLess && (
+                  <button
+                    onClick={() => setCommentsToShow(10)}
+                    className="flex items-center gap-1 rounded-xl bg-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300"
+                  >
+                    <ChevronUp className="h-4 w-4" />
+                    Show Less
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </div>

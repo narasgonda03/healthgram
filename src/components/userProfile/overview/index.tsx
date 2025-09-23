@@ -31,6 +31,7 @@ export default function Overview({ user, activities }: OverviewProps) {
             activityMap={activity.imageLink ? [activity.imageLink] : []}
             description={activity.description}
             Likes={activity.likeCount}
+            isLike={activity.isLike}
             comment={{
               name: user.firstName,
               avatar: user.profileImageUrl || '/Assets/user.svg',

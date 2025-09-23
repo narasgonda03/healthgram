@@ -1,11 +1,20 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { CommentService } from '@/lib/services/comment.service';
 
 export const useComments = (params?: any) => {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: ['comments-list', params],
-    queryFn: () => CommentService.getComments(params),
+    queryFn: ({ pageParam = 1 }) =>
+      CommentService.getComments({ ...params, page: pageParam }),
+    getNextPageParam: (lastPage) => {
+      return lastPage.next ? lastPage.page + 1 : undefined;
+    },
     enabled: !!params?.activityId,
+    initialPageParam: 1,
   });
 };
 
