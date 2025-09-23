@@ -37,6 +37,7 @@ export default function Overview({ user, activities }: OverviewProps) {
               message: activity.description || '',
               timeAgo: '',
             }}
+            isLike={false}
           />
         ))
       ) : (
