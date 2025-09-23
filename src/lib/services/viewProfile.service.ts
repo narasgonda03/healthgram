@@ -36,4 +36,16 @@ export class ViewProfileService {
       throw new Error('Failed to fetch user profile');
     }
   }
+  static async getUserActivities(userId: number) {
+    try {
+      const response = await this.client.get(
+        `/api/healthgram/activities/user/${userId}`
+      );
+      // API shape: { count, next, previous, data: [...] }
+      return response.data?.data ?? [];
+    } catch (error) {
+      console.error('getUserActivities error:', error);
+      throw new Error('Failed to fetch activities');
+    }
+  }
 }

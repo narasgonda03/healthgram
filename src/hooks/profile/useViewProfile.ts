@@ -13,3 +13,13 @@ export const useViewProfile = (userId: number) => {
 
   return { profile: query };
 };
+
+export const useUserActivities = (userId: number) => {
+  const query = useQuery({
+    queryKey: ['user-activities', userId],
+    queryFn: () => ViewProfileService.getUserActivities(userId),
+    enabled: !!userId,
+  });
+
+  return { activities: query };
+};

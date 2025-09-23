@@ -2,7 +2,10 @@
 
 import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { useViewProfile } from '@/hooks/profile/useViewProfile';
+import {
+  useViewProfile,
+  useUserActivities,
+} from '@/hooks/profile/useViewProfile';
 import Image from 'next/image';
 import ProfileStats from './profileStats';
 import ProfileFeaturesTab from './featuresTab';
@@ -11,6 +14,7 @@ const UserProfilePage: React.FC = () => {
   const params = useParams();
   const userId = Number(params.id); // from [id] route
   const { profile } = useViewProfile(userId);
+  const { activities } = useUserActivities(userId);
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -21,19 +25,19 @@ const UserProfilePage: React.FC = () => {
     return date;
   });
 
-  if (profile.isLoading) {
+  if (profile.isLoading || activities.isLoading) {
     return <div className="mt-10 text-center">Loading profile...</div>;
   }
 
-  if (profile.isError) {
+  if (profile.isError || activities.isError) {
     return (
       <div className="mt-10 text-center text-red-500">
-        Failed to load profile
+        Failed to load profile or activities
       </div>
     );
   }
 
-  const user = profile.data?.data ?? profile.data; // adjust based on API response shape
+  const user = profile.data?.data ?? profile.data;
 
   if (!user) {
     return <div className="mt-10 text-center text-gray-500">No user found</div>;
@@ -128,7 +132,7 @@ const UserProfilePage: React.FC = () => {
           <div className="lg:w-2/3">
             <ProfileFeaturesTab
               user={user}
-              activities={user.activities || []}
+              activities={activities.data || []}
             />
           </div>
           <div className="lg:w-1/3">
