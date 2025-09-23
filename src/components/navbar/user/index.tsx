@@ -6,9 +6,20 @@ import { env } from '@/lib/config/env';
 import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
 const User: React.FC = () => {
   const { user } = useAuth();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // While not mounted, render nothing (or skeleton) to avoid mismatch
+  if (!mounted) {
+    return null;
+  }
 
   if (!user) {
     const domain =
@@ -16,14 +27,16 @@ const User: React.FC = () => {
 
     Cookies.remove('access_token', { path: '/', domain });
     Cookies.remove('refresh_token', { path: '/', domain });
+
     return (
-      <Link href={'/'}>
+      <Link href="/">
         <Button>Login</Button>
       </Link>
     );
   }
+
   return (
-    <Link href={'/account'}>
+    <Link href="/account">
       <div className="flex flex-col items-center">
         <div className="relative flex items-center justify-center">
           <div
@@ -38,7 +51,7 @@ const User: React.FC = () => {
                 user.displayImageLink ||
                 'https://ik.imagekit.io/g8p2yoxuc/user.svg?updatedAt=1743447473379'
               }
-              onError={(e) => (e.currentTarget.src = '/Assets/user.svg')}
+              onError={(e) => (e.currentTarget.src = '/user.svg')}
               alt=""
             />
             {user.isDoctorVerified && (

@@ -84,21 +84,36 @@ const UserProfilePage: React.FC = () => {
               ))}
             </div>
             <div className="mt-2 grid grid-cols-7 grid-rows-6 gap-6">
+              {Array.from({ length: (last28Days[0].getDay() + 6) % 7 }).map(
+                (_, i) => (
+                  <div key={`empty-${i}`} />
+                )
+              )}
+
               {last28Days.map((date, i) => {
-                const isToday = i === 27;
                 const isHovered = hoveredIndex === i;
+                const showDate = isHovered || (!hoveredIndex && i === 27);
+
                 return (
                   <div
                     key={i}
-                    onMouseEnter={() => setHoveredIndex(i)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className={`mx-auto flex h-1 w-1 items-center justify-center ${
-                      isToday || isHovered
-                        ? 'text-[15px] font-semibold text-black underline underline-offset-2'
-                        : 'rounded-full bg-gray-400'
-                    }`}
+                    className="relative flex items-center justify-center"
                   >
-                    {isToday || isHovered ? date.getDate() : ''}
+                    <div
+                      className="absolute inset-0 z-10 cursor-pointer"
+                      onMouseEnter={() => setHoveredIndex(i)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                    />
+
+                    <div
+                      className={`relative mx-auto flex h-1 w-1 items-center justify-center transition-all duration-150 ${
+                        showDate
+                          ? 'text-[15px] font-semibold text-black underline underline-offset-2'
+                          : 'rounded-full bg-gray-400'
+                      }`}
+                    >
+                      {showDate ? date.getDate() : ''}
+                    </div>
                   </div>
                 );
               })}
