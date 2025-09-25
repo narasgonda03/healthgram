@@ -4,17 +4,9 @@ import React from 'react';
 import Image from 'next/image';
 import { User } from 'lucide-react';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
-import { useLogout } from '@/hooks/auth/logout.action';
 
 const ProfileSidebar: React.FC = () => {
   const { profile } = useUserProfile();
-  const { logout } = useLogout();
-
-  const handleLogout = (e: React.MouseEvent) => {
-    e.preventDefault();
-    logout();
-  };
-
   if (profile.isLoading) {
     return (
       <div className="w-full max-w-[300px] rounded-lg bg-indigo-900 p-6 text-white shadow-lg">
@@ -81,13 +73,6 @@ const ProfileSidebar: React.FC = () => {
         >
           Notifications
         </a>
-        {/* Changed to button to avoid href issues */}
-        <button
-          onClick={handleLogout}
-          className="w-full border-b border-white/30 pb-2 text-left transition hover:text-gray-300"
-        >
-          Logout
-        </button>
       </nav>
     </div>
   );
