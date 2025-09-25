@@ -15,7 +15,7 @@ const Header: React.FC = () => {
       >
         {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
-      <Link href="/healthgram">
+      <Link href="/">
         <div className="flex items-center space-x-2">
           <HeartPulse className="text-red-500" size={22} />
           <span className="text-sm font-medium text-gray-800">Healthgram</span>
