@@ -5,6 +5,7 @@ import {
   useEditProfile,
   useUpdateProfile,
 } from '@/hooks/profile/editProfile.action';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProfileForm() {
   const { profile } = useEditProfile();
@@ -49,13 +50,31 @@ export default function ProfileForm() {
   };
 
   if (profile.isLoading) {
-    return <p>Loading profile...</p>;
+    return (
+      <div className="flex w-full flex-col rounded-lg bg-white p-6 shadow md:w-2/3">
+        <div className="mb-4">
+          <Skeleton className="mb-2 h-4 w-20" />
+          <Skeleton className="h-10 w-full rounded-lg" />
+        </div>
+
+        <div className="mb-4">
+          <Skeleton className="mb-2 h-4 w-28" />
+          <Skeleton className="h-10 w-full rounded-lg" />
+        </div>
+
+        <div className="mb-4">
+          <Skeleton className="mb-2 h-4 w-16" />
+          <Skeleton className="h-24 w-full rounded-lg" />
+        </div>
+
+        <Skeleton className="h-10 w-full rounded-full" />
+      </div>
+    );
   }
 
   if (profile.isError) {
     return <p>Error loading profile</p>;
   }
-
   return (
     <div className="flex w-full flex-col rounded-lg bg-white p-6 shadow md:w-2/3">
       <div className="block text-center text-lg font-semibold md:hidden">
