@@ -19,11 +19,12 @@ type CommentType = {
 export function useActivityInteractions(
   activityId: string,
   initialLikes: number,
+  initialIsLiked: boolean,
   addLikeMutation: UseMutationResult<any, unknown, any, unknown>,
   deleteLikeMutation: UseMutationResult<any, unknown, string | number, unknown>
 ) {
   const [likes, setLikes] = useState(initialLikes);
-  const [liked, setLiked] = useState(false);
+  const [liked, setLiked] = useState(initialIsLiked);
   const [comments, setComments] = useState<CommentType[]>([]);
   const [showComments, setShowComments] = useState(false);
 

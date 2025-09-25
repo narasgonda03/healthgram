@@ -20,6 +20,7 @@ export default function Overview() {
         activities.map((activity: any) => (
           <ActivityCard
             id={activity.id}
+            userId={activity.userId}
             key={activity.id}
             time={activity.time}
             title={activity.title}
@@ -36,6 +37,7 @@ export default function Overview() {
             activityMap={activity.imageLink ? [activity.imageLink] : []}
             description={activity.description}
             Likes={activity.likeCount}
+            isLike={activity.isLike}
             comment={{
               name: activity.userFirstName,
               avatar: activity.imageLink || '/Assets/user.svg',

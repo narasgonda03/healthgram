@@ -26,6 +26,7 @@ import { useDeleteComment } from '@/hooks/comments/useComments';
 
 type ActivityProps = {
   userName: string;
+  userId: number;
   userAvatar: string;
   id: number;
   title: string;
@@ -39,6 +40,7 @@ type ActivityProps = {
   caloriesBurned: number;
   avgSpeed: number;
   Likes: number;
+  isLike: boolean;
   steps: number;
   activityMap?: string[];
   comment: {
@@ -75,6 +77,7 @@ const formatDateTime = (dateString: string): string => {
 
 export const ActivityCard = ({
   id,
+  userId,
   userName,
   userAvatar,
   avgSpeed,
@@ -87,6 +90,7 @@ export const ActivityCard = ({
   steps,
   description,
   Likes,
+  isLike,
   activityMap,
 }: ActivityProps) => {
   const activityId = `${id}`;
@@ -116,6 +120,7 @@ export const ActivityCard = ({
   } = useActivityInteractions(
     activityId,
     Likes,
+    isLike,
     addLikeMutation,
     deleteLikeMutation
   );
@@ -170,8 +175,9 @@ export const ActivityCard = ({
     setMenuOpenId(menuOpenId === commentId ? null : commentId);
   };
 
-  const activityComments = commentsData?.data || [];
-  const commentCount = commentsData?.count || 0;
+  const activityComments =
+    commentsData?.pages?.flatMap((page) => page.data) || [];
+  const commentCount = commentsData?.pages?.[0]?.count || 0;
 
   // Sort comments by date (newest first)
   const sortedComments = [...activityComments].sort((a, b) => {
@@ -263,7 +269,12 @@ export const ActivityCard = ({
           className="h-[38px] w-[38px] rounded-full bg-cover"
         />
         <div>
-          <p className="font-semibold hover:text-blue-500">{userName}</p>
+          <Link href={`/healthgram/profile/${userId}`}>
+            <p className="cursor-pointer font-semibold hover:text-blue-500">
+              {userName}
+            </p>
+          </Link>
+
           <p className="text-sm text-gray-500 md:space-x-6">
             {date && !isNaN(new Date(date).getTime()) && (
               <>

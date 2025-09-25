@@ -29,16 +29,23 @@ export class CommentService {
     try {
       if (params?.activityId) {
         const response = await this.client.get(
-          `api/healthgram/comments/${params.activityId}`
+          `api/healthgram/comments/${params.activityId}`,
+          { params: { page: params.page } }
         );
-        return response.data;
+        return {
+          ...response.data,
+          page: params.page || 1,
+        };
       }
 
-      const response = await this.client.get('api/healthgram/comments/list', {
-        params,
+      const response = await this.client.get('api/healthgram/comments/', {
+        params: { ...params, page: params.page },
       });
 
-      return response.data;
+      return {
+        ...response.data,
+        page: params.page || 1,
+      };
     } catch (error) {
       console.error('GetComments error:', error);
       throw new Error('Failed to get comments');
