@@ -2,15 +2,19 @@
 
 import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { useViewProfile } from '@/hooks/profile/useViewProfile';
+import {
+  useViewProfile,
+  useUserActivities,
+} from '@/hooks/profile/useViewProfile';
 import Image from 'next/image';
 import ProfileStats from './profileStats';
 import ProfileFeaturesTab from './featuresTab';
 
 const UserProfilePage: React.FC = () => {
   const params = useParams();
-  const userId = Number(params.id); // from [id] route
+  const userId = Number(params.id);
   const { profile } = useViewProfile(userId);
+  const { activitiesQuery } = useUserActivities(userId);
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -28,23 +32,23 @@ const UserProfilePage: React.FC = () => {
   if (profile.isError) {
     return (
       <div className="mt-10 text-center text-red-500">
-        Failed to load profile
+        Failed to load profile or activities
       </div>
     );
   }
 
-  const user = profile.data?.data ?? profile.data; // adjust based on API response shape
+  const user = profile.data?.data ?? profile.data;
 
   if (!user) {
     return <div className="mt-10 text-center text-gray-500">No user found</div>;
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl bg-white">
-      <div className="flex flex-col lg:flex-row">
+    <div className="mx-auto min-h-screen max-w-6xl bg-white px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
         {/* Left section with profile info */}
         <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
-          <div className="relative h-32 w-32 overflow-hidden rounded-full border-4 border-gray-200">
+          <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-gray-200 sm:h-32 sm:w-32">
             <Image
               src={
                 user.profileImageUrl ||
@@ -57,12 +61,12 @@ const UserProfilePage: React.FC = () => {
             />
           </div>
 
-          <div className="mt-6 text-center lg:text-left">
-            <h2 className="text-3xl font-bold text-gray-900">
+          <div className="mt-4 text-center sm:mt-6 lg:text-left">
+            <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
               {user.firstName} {user.lastName}
             </h2>
 
-            <div className="mt-3 flex items-center justify-center space-x-3 lg:justify-start">
+            <div className="mt-2 flex items-center justify-center space-x-3 sm:mt-3 lg:justify-start">
               <div className="text-sm font-medium text-gray-700">
                 {user.following} Following
               </div>
@@ -76,14 +80,14 @@ const UserProfilePage: React.FC = () => {
         </div>
 
         {/* Right section with 28-day activity dots */}
-        <div className="flex items-end justify-end">
-          <div className="h-auto w-fit text-center font-sans">
-            <div className="grid grid-cols-7 gap-5 text-base font-medium text-black">
+        <div className="flex items-end justify-center lg:justify-end">
+          <div className="h-auto max-w-md text-center font-sans">
+            <div className="grid grid-cols-7 gap-2 text-xs font-medium text-black sm:gap-4 sm:text-sm md:text-base">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
                 <div key={index}>{day}</div>
               ))}
             </div>
-            <div className="mt-2 grid grid-cols-7 grid-rows-6 gap-6">
+            <div className="mt-2 grid grid-cols-7 gap-2 sm:gap-4 md:gap-6">
               {Array.from({ length: (last28Days[0].getDay() + 6) % 7 }).map(
                 (_, i) => (
                   <div key={`empty-${i}`} />
@@ -106,9 +110,9 @@ const UserProfilePage: React.FC = () => {
                     />
 
                     <div
-                      className={`relative mx-auto flex h-1 w-1 items-center justify-center transition-all duration-150 ${
+                      className={`relative flex h-1 w-1 items-center justify-center transition-all duration-150 sm:h-1 sm:w-1 md:h-1 md:w-1 ${
                         showDate
-                          ? 'text-[15px] font-semibold text-black underline underline-offset-2'
+                          ? 'text-[10px] font-semibold text-black underline underline-offset-2 sm:text-xs md:text-sm'
                           : 'rounded-full bg-gray-400'
                       }`}
                     >
@@ -123,13 +127,10 @@ const UserProfilePage: React.FC = () => {
       </div>
 
       {/* Bottom Section with tabs and stats */}
-      <div className="mt-8">
+      <div className="mt-6 lg:mt-8">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="lg:w-2/3">
-            <ProfileFeaturesTab
-              user={user}
-              activities={user.activities || []}
-            />
+            <ProfileFeaturesTab user={user} activitiesQuery={activitiesQuery} />
           </div>
           <div className="lg:w-1/3">
             <ProfileStats user={user} />

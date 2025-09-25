@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useFollowing } from '@/hooks/likesComments/follower.action';
 import FollowerCard from '../Cards/followerCard';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function FollowsList() {
   const { following } = useFollowing();
@@ -25,6 +26,7 @@ export default function FollowsList() {
 
   return (
     <div className="flex flex-col gap-2">
+      <Skeleton className="h-[50px] w-[50px] rounded-full" />
       {following.data.length > 0 ? (
         following.data
           .slice(0, visibleCount)
@@ -42,6 +44,7 @@ export default function FollowsList() {
         <p>No following found.</p>
       )}
 
+      <Skeleton className="h-4 w-32" />
       {/* Controls */}
       <div className="flex justify-center gap-2 pt-4">
         {following.hasNextPage || visibleCount < following.data.length ? (
@@ -65,6 +68,23 @@ export default function FollowsList() {
           </button>
         )}
       </div>
+      <Skeleton className="h-8 w-20 rounded-3xl" />
     </div>
   );
+}
+{
+  /* <div className="flex flex-col gap-3">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-[50px] w-[50px] rounded-full" />
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-32" />
+                </div>
+              </div>
+              <Skeleton className="h-8 w-20 rounded-3xl" />
+            </div>
+          ))}
+        </div>
+      )} */
 }
