@@ -19,8 +19,8 @@ jobs:
           script: |
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-            cd health-first-priority-web
+            cd hfp-healthgram-web
             git pull origin dev
             /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm install
             /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm build
-            pm2 restart health-first-priority-web
+            pm2 restart 4
