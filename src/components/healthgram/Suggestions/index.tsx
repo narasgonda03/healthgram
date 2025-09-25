@@ -5,6 +5,7 @@ import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommend
 import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 import { Skeleton } from '@/components/ui/skeleton';
+import Link from 'next/link';
 
 export default function SuggestionsList() {
   const [search, setSearch] = useState<string>('');
@@ -88,9 +89,12 @@ export default function SuggestionsList() {
                   alt={`${user.firstName} ${user.lastName}`}
                 />
                 <div>
-                  <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
-                    {user.firstName} {user.lastName}
-                  </p>
+                  <Link href={`/healthgram/profile/${user.userId}`}>
+                    <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
+                      {user.firstName} {user.lastName}
+                    </p>
+                  </Link>
+
                   <p className="text-xs text-gray-500">
                     {user.mutualFriendsCount} mutual friends
                   </p>
