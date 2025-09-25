@@ -9,6 +9,7 @@ import {
 import Image from 'next/image';
 import ProfileStats from './profileStats';
 import ProfileFeaturesTab from './featuresTab';
+import { Skeleton } from '../ui/skeleton';
 
 const UserProfilePage: React.FC = () => {
   const params = useParams();
@@ -26,7 +27,88 @@ const UserProfilePage: React.FC = () => {
   });
 
   if (profile.isLoading) {
-    return <div className="mt-10 text-center">Loading profile...</div>;
+    return (
+      <div className="mx-auto min-h-screen max-w-6xl bg-white p-6">
+        <div className="flex flex-col items-center pt-6 lg:flex-row lg:items-start lg:gap-8">
+          <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
+            <Skeleton className="h-28 w-28 rounded-full" />
+            <div className="mt-4 text-center lg:text-left">
+              <Skeleton className="mx-auto mb-2 h-6 w-40 lg:mx-0" />
+              <div className="flex justify-center gap-6 lg:justify-start">
+                <Skeleton className="h-4 w-20" />
+                <Skeleton className="h-4 w-20" />
+              </div>
+              <Skeleton className="mx-auto mt-3 h-4 w-48 lg:mx-0" />
+            </div>
+          </div>
+
+          <div className="mt-6 flex justify-center">
+            <div className="h-auto w-fit text-center">
+              <div className="grid grid-cols-7 gap-4 text-sm font-medium text-black">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
+                  <div key={i}>{d}</div>
+                ))}
+              </div>
+              <div className="mt-2 grid grid-cols-7 gap-4">
+                {Array.from({ length: 28 }).map((_, i) => (
+                  <Skeleton key={i} className="h-3 w-3 rounded-full" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 border-b border-gray-300">
+          <div className="flex space-x-6 text-lg font-semibold">
+            <span className="text-clip">Overview</span>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-6 lg:flex-row">
+          <div className="flex w-full flex-col gap-4 lg:w-2/3">
+            {[...Array(2)].map((_, idx) => (
+              <div key={idx} className="rounded-lg border p-4 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <Skeleton className="h-10 w-10 rounded-full" />
+                  <div>
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="mt-1 h-3 w-20" />
+                  </div>
+                </div>
+
+                <Skeleton className="mt-3 h-4 w-1/2" />
+                <Skeleton className="mt-2 h-4 w-full" />
+                <Skeleton className="mt-1 h-4 w-3/4" />
+
+                <div className="mt-3 flex items-center gap-4">
+                  <Skeleton className="h-4 w-4" />
+                  <Skeleton className="h-4 w-4" />
+                  <Skeleton className="h-4 w-4" />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden w-full lg:block lg:w-1/3">
+            <h3 className="mb-2 text-lg font-semibold">
+              Side by Side Comparison
+            </h3>
+            <div className="overflow-hidden rounded-lg border">
+              {[...Array(3)].map((_, idx) => (
+                <div
+                  key={idx}
+                  className="grid grid-cols-4 gap-2 border-b p-2 text-sm"
+                >
+                  <Skeleton className="h-4 w-16" />
+                  <Skeleton className="h-4 w-12" />
+                  <Skeleton className="h-4 w-12" />
+                  <Skeleton className="h-4 w-16" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (profile.isError) {
