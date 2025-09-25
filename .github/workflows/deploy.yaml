@@ -1,0 +1,26 @@
+name: Deploy Next.js Application
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            cd health-first-priority-web
+            git pull origin dev
+            /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm install
+            /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm build
+            pm2 restart health-first-priority-web
