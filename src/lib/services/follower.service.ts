@@ -1,6 +1,22 @@
 import { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { AxiosConfig } from '../config/axios';
 
+export interface Follower {
+  id: number;
+  userId: number;
+  friendId: number;
+  friendFirstName: string;
+  friendLastName: string;
+  friendImageLink: string | null;
+}
+
+export interface FollowersResponse {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  data: Follower[];
+}
+
 export class FollowerService {
   private static handleRequest(config: AxiosRequestConfig): AxiosRequestConfig {
     console.log(`Making request to ${config.url} with headers:`);
@@ -25,14 +41,16 @@ export class FollowerService {
     onError: FollowerService.handleError,
   }).get();
 
-  static async getFollowers() {
-    try {
-      const response = await this.client.get('api/healthgram/following/list');
-      return response.data;
-    } catch (error) {
-      console.error(error);
-      throw new Error('Failed to get followers');
-    }
+  static async getFollowing(page: number = 1) {
+    const response = await this.client.get<FollowersResponse>(
+      '/api/healthgram/following/list',
+      { params: { page } }
+    );
+
+    return {
+      data: response.data.data || [],
+      next: response.data.next || null,
+    };
   }
 
   static async addFollower(payload: { friendId: number }) {
@@ -48,5 +66,17 @@ export class FollowerService {
       `/api/healthgram/follow/delete/${friendId}`
     );
     return response.data;
+  }
+
+  static async getFollowers(page: number = 1) {
+    const response = await this.client.get<FollowersResponse>(
+      `/api/healthgram/followers/list`,
+      { params: { page } }
+    );
+
+    return {
+      data: response.data.data || [],
+      next: response.data.next || null,
+    };
   }
 }

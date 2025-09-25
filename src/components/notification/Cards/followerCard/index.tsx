@@ -10,7 +10,6 @@ type Props = {
   firstName: string;
   lastName: string;
   image: string;
-  createdAt: string;
   isFollowing: boolean;
 };
 
@@ -19,7 +18,6 @@ export default function FollowerCard({
   firstName,
   lastName,
   image,
-  createdAt,
   isFollowing,
 }: Props) {
   const fullName = `${firstName} ${lastName}`.trim();
@@ -51,16 +49,10 @@ export default function FollowerCard({
           alt={fullName}
           width={40}
           height={40}
-          className="rounded-full object-cover"
+          className="h-10 w-10 rounded-full object-cover"
         />
         <div className="text-sm">
-          <p className="font-semibold">
-            {fullName || 'User'}{' '}
-            <span className="font-medium text-gray-800">
-              started following you.{' '}
-            </span>
-            <span className="font-medium text-gray-500">{createdAt}</span>
-          </p>
+          <p className="font-semibold">{fullName || 'User'} </p>
         </div>
       </div>
       <button

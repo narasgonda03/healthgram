@@ -1,15 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import ProfileStats from './profile-Status';
+import { useSearchParams } from 'next/navigation';
 import ProfileFeaturesTab from '../features-tab';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
-import { useState } from 'react';
 
 const UserProfileDashboard: React.FC = () => {
   const { profile } = useUserProfile();
-
+  const searchParams = useSearchParams();
+  const [activeTab, setActiveTab] = useState('Overview');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const today = new Date();
@@ -18,6 +19,13 @@ const UserProfileDashboard: React.FC = () => {
     date.setDate(today.getDate() - (27 - i));
     return date;
   });
+
+  useEffect(() => {
+    const tab = searchParams.get('tab');
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [searchParams]);
 
   if (profile.isLoading) {
     return <div className="mt-10 text-center">Loading profile...</div>;
@@ -60,12 +68,19 @@ const UserProfileDashboard: React.FC = () => {
             </h2>
 
             <div className="mt-3 flex items-center justify-center space-x-3 lg:justify-start">
-              <div className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+              <button
+                onClick={() => setActiveTab('Following')}
+                className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:text-black"
+              >
                 {user?.following} Following
-              </div>
-              <div className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+              </button>
+
+              <button
+                onClick={() => setActiveTab('Followers')}
+                className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:text-black"
+              >
                 {user?.followers} Followers
-              </div>
+              </button>
             </div>
 
             <p className="mt-2 text-sm italic text-gray-800">{user?.bio}</p>
@@ -122,7 +137,10 @@ const UserProfileDashboard: React.FC = () => {
       <div className="mt-8">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="lg:w-2/3">
-            <ProfileFeaturesTab />
+            <ProfileFeaturesTab
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+            />
           </div>
           <div className="lg:w-1/3">
             <ProfileStats />
