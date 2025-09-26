@@ -7,16 +7,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function FollowsList() {
   const { following } = useFollowing();
-  const [visibleCount, setVisibleCount] = useState(10); // initial items
-
-  if (following.isLoading) return <p>Loading following...</p>;
-  if (following.error) return <p>Error loading following.</p>;
+  const [visibleCount, setVisibleCount] = useState(10);
 
   const handleLoadMore = () => {
     if (visibleCount < following.data.length) {
       setVisibleCount((prev) => prev + 10);
     } else {
-      following.fetchNextPage(); // fetch from API if already showing all loaded items
+      following.fetchNextPage();
     }
   };
 
@@ -24,9 +21,28 @@ export default function FollowsList() {
     setVisibleCount((prev) => Math.max(10, prev - 10));
   };
 
+  if (following.isLoading) {
+    return (
+      <div className="flex flex-col gap-3">
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-[50px] w-[50px] rounded-full" />
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-32" />
+              </div>
+            </div>
+            <Skeleton className="h-8 w-20 rounded-3xl" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (following.error) return <p>Error loading following.</p>;
+
   return (
     <div className="flex flex-col gap-2">
-      <Skeleton className="h-[50px] w-[50px] rounded-full" />
       {following.data.length > 0 ? (
         following.data
           .slice(0, visibleCount)
@@ -44,7 +60,6 @@ export default function FollowsList() {
         <p>No following found.</p>
       )}
 
-      <Skeleton className="h-4 w-32" />
       {/* Controls */}
       <div className="flex justify-center gap-2 pt-4">
         {following.hasNextPage || visibleCount < following.data.length ? (
@@ -68,23 +83,6 @@ export default function FollowsList() {
           </button>
         )}
       </div>
-      <Skeleton className="h-8 w-20 rounded-3xl" />
     </div>
   );
-}
-{
-  /* <div className="flex flex-col gap-3">
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Skeleton className="h-[50px] w-[50px] rounded-full" />
-                <div className="space-y-2">
-                  <Skeleton className="h-4 w-32" />
-                </div>
-              </div>
-              <Skeleton className="h-8 w-20 rounded-3xl" />
-            </div>
-          ))}
-        </div>
-      )} */
 }
