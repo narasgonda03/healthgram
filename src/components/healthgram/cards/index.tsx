@@ -20,9 +20,11 @@ import {
   useAddActivityLike,
   useDeleteActivityLike,
 } from '@/hooks/activityLikes/useActivityLikes';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useDeleteComment } from '@/hooks/comments/useComments';
+import { isActivityEditable } from '@/lib/utils/activityUtils';
+import { useDeleteActivity } from '@/hooks/activity/useDeleteActivity';
 
 type ActivityProps = {
   userName: string;
@@ -49,6 +51,9 @@ type ActivityProps = {
     message: string;
     timeAgo: string;
   };
+  updatedAt?: string;
+  isOwnActivity?: boolean;
+  onActivityDeleted?: (activityId: number) => void;
 };
 
 const parseApiDate = (dateString: string): Date => {
@@ -92,16 +97,23 @@ export const ActivityCard = ({
   Likes,
   isLike,
   activityMap,
+  updatedAt,
+  isOwnActivity = false,
+  onActivityDeleted,
 }: ActivityProps) => {
   const activityId = `${id}`;
   const addLikeMutation = useAddActivityLike();
   const deleteLikeMutation = useDeleteActivityLike();
   const addCommentMutation = useAddComment();
   const updateCommentMutation = useUpdateComment();
+  const deleteActivityMutation = useDeleteActivity();
+
   const [isLoading, setIsLoading] = useState(false);
   const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
   const [editInput, setEditInput] = useState('');
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
+  const [isActivityMenuOpen, setIsActivityMenuOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const {
     likes,
@@ -251,49 +263,155 @@ export const ActivityCard = ({
     }
   };
 
+  // Check if activity can be edited (within 24 hours)
+  const canEditActivity = useMemo(() => {
+    if (!isOwnActivity || !updatedAt) {
+      console.log(
+        `Activity ${id}: Cannot edit - not own activity or no updatedAt`
+      );
+      return false;
+    }
+
+    const editable = isActivityEditable(updatedAt);
+    console.log(`Activity ${id}: Editability result:`, editable);
+    return editable;
+  }, [isOwnActivity, updatedAt, id]);
+
+  // Check if activity can be deleted (always true for own activities)
+  const canDeleteActivity = useMemo(() => {
+    return isOwnActivity;
+  }, [isOwnActivity]);
+
+  // Toggle activity menu
+  const toggleActivityMenu = () => {
+    setIsActivityMenuOpen(!isActivityMenuOpen);
+  };
+
+  // Handle edit activity
+  const handleEditActivity = () => {
+    setIsActivityMenuOpen(false);
+    // Add your edit activity logic here
+    console.log('Edit activity:', id);
+  };
+
+  // Handle delete activity
+  const handleDeleteActivity = async () => {
+    if (
+      !confirm(
+        'Are you sure you want to delete this activity? This action cannot be undone.'
+      )
+    ) {
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      await deleteActivityMutation.mutateAsync(id);
+      setIsActivityMenuOpen(false);
+
+      // Call the callback if provided
+      if (onActivityDeleted) {
+        onActivityDeleted(id);
+      }
+
+      // Optional: Show success message
+      console.log('Activity deleted successfully');
+    } catch (error) {
+      console.error('Error deleting activity:', error);
+      alert('Failed to delete activity. Please try again.');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const data = profile.data;
 
   return (
     <div className="box-shadow mt-2 w-full space-y-4 rounded-xl bg-white p-4">
-      <div className="flex items-center space-x-3">
-        <img
-          src={
-            userAvatar ||
-            'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-          }
-          onError={(e) =>
-            (e.currentTarget.src =
-              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-          }
-          alt={userName}
-          className="h-[38px] w-[38px] rounded-full bg-cover"
-        />
-        <div>
-          <Link href={`/healthgram/profile/${userId}`}>
-            <p className="cursor-pointer font-semibold hover:text-blue-500">
-              {userName}
-            </p>
-          </Link>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-3">
+          <img
+            src={
+              userAvatar ||
+              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
+            }
+            onError={(e) =>
+              (e.currentTarget.src =
+                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
+            }
+            alt={userName}
+            className="h-[38px] w-[38px] rounded-full bg-cover"
+          />
+          <div>
+            <Link href={`/healthgram/profile/${userId}`}>
+              <p className="cursor-pointer font-semibold hover:text-blue-500">
+                {userName}
+              </p>
+            </Link>
 
-          <p className="text-sm text-gray-500 md:space-x-6">
-            {date && !isNaN(new Date(date).getTime()) && (
-              <>
-                {new Date(date).toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}{' '}
-                {new Date(date).toLocaleTimeString('en-US', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}{' '}
-                •{' '}
-              </>
-            )}
-            {locality}, {state}
-          </p>
+            <p className="text-sm text-gray-500 md:space-x-6">
+              {date && !isNaN(new Date(date).getTime()) && (
+                <>
+                  {new Date(date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}{' '}
+                  {new Date(date).toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}{' '}
+                  •{' '}
+                </>
+              )}
+              {locality}, {state}
+            </p>
+          </div>
         </div>
+
+        {/* Three Dots Menu for Activity - Show for all own activities */}
+        {(canEditActivity || canDeleteActivity) && (
+          <div className="relative">
+            <button
+              onClick={toggleActivityMenu}
+              className="rounded-full p-2 hover:bg-gray-100"
+              disabled={isDeleting}
+            >
+              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+              </svg>
+            </button>
+
+            {isActivityMenuOpen && (
+              <div className="absolute right-0 z-20 w-32 rounded-md border bg-white shadow-lg">
+                {/* Show Edit option only for activities under 24 hours */}
+                {canEditActivity && (
+                  <button
+                    onClick={handleEditActivity}
+                    className="flex w-full items-center px-3 py-2 text-left text-sm text-gray-600 hover:bg-gray-100"
+                    disabled={isDeleting}
+                  >
+                    <Edit className="mr-2 h-4 w-4" /> Edit
+                  </button>
+                )}
+
+                {/* Show Delete option for all own activities */}
+                {canDeleteActivity && (
+                  <button
+                    onClick={handleDeleteActivity}
+                    disabled={isDeleting}
+                    className="flex w-full items-center px-3 py-2 text-left text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    {isDeleting ? 'Deleting...' : 'Delete'}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
+
       <div className="mx-auto w-full max-w-4xl p-1">
         <Link
           href={{

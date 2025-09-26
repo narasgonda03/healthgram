@@ -38,6 +38,8 @@ export default function Overview() {
             description={activity.description}
             Likes={activity.likeCount}
             isLike={activity.isLike}
+            updatedAt={activity.updatedAt} // Pass updatedAt
+            isOwnActivity={true}
             comment={{
               name: activity.userFirstName,
               avatar: activity.imageLink || '/Assets/user.svg',
