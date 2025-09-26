@@ -1,17 +1,19 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
 import ProfileStats from './profile-Status';
 import { useSearchParams } from 'next/navigation';
 import ProfileFeaturesTab from '../features-tab';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
-
+import { useActivities } from '@/hooks/activity/activity.action';
 import { Skeleton } from '../ui/skeleton';
 
 const UserProfileDashboard: React.FC = () => {
   const { profile } = useUserProfile();
+  const { data: activitiesData } = useActivities();
   const searchParams = useSearchParams();
+
   const [activeTab, setActiveTab] = useState('Overview');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -21,6 +23,18 @@ const UserProfileDashboard: React.FC = () => {
     date.setDate(today.getDate() - (27 - i));
     return date;
   });
+
+  const activityDates = useMemo(() => {
+    if (!activitiesData?.data) return new Set<string>();
+
+    return new Set(
+      activitiesData.data.map((activity: any) => {
+        const [datePart] = activity.updatedAt.split(' ');
+        const [day, month, year] = datePart.split('-').map(Number);
+        return new Date(year, month - 1, day).toDateString();
+      })
+    );
+  }, [activitiesData]);
 
   useEffect(() => {
     const tab = searchParams.get('tab');
@@ -183,6 +197,8 @@ const UserProfileDashboard: React.FC = () => {
               )}
 
               {last28Days.map((date, i) => {
+                const dateKey = date.toDateString();
+                const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
                 const showDate = isHovered || (!hoveredIndex && i === 27);
 
@@ -198,13 +214,15 @@ const UserProfileDashboard: React.FC = () => {
                     />
 
                     <div
-                      className={`relative flex h-1 w-1 items-center justify-center transition-all duration-150 sm:h-1 sm:w-1 md:h-1 md:w-1 ${
+                      className={`relative flex h-1 w-1 items-center justify-center rounded-full transition-all duration-150 sm:h-1 sm:w-1 md:h-1 md:w-1 ${
                         showDate
                           ? 'text-[10px] font-semibold text-black underline underline-offset-2 sm:text-xs md:text-sm'
-                          : 'rounded-full bg-gray-400'
+                          : hasActivity
+                            ? 'text-[10px] font-semibold text-green-500 sm:text-xs md:text-sm'
+                            : 'bg-gray-400'
                       }`}
                     >
-                      {showDate ? date.getDate() : ''}
+                      {showDate || hasActivity ? date.getDate() : ''}
                     </div>
                   </div>
                 );
