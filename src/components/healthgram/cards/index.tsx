@@ -25,6 +25,7 @@ import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useDeleteComment } from '@/hooks/comments/useComments';
 import { isActivityEditable } from '@/lib/utils/activityUtils';
 import { useDeleteActivity } from '@/hooks/activity/useDeleteActivity';
+import { useRouter } from 'next/navigation';
 
 type ActivityProps = {
   userName: string;
@@ -107,6 +108,7 @@ export const ActivityCard = ({
   const addCommentMutation = useAddComment();
   const updateCommentMutation = useUpdateComment();
   const deleteActivityMutation = useDeleteActivity();
+  const router = useRouter();
 
   const [isLoading, setIsLoading] = useState(false);
   const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
@@ -290,7 +292,7 @@ export const ActivityCard = ({
   // Handle edit activity
   const handleEditActivity = () => {
     setIsActivityMenuOpen(false);
-    // Add your edit activity logic here
+    router.push(`/create-post?edit=${id}`);
     console.log('Edit activity:', id);
   };
 
