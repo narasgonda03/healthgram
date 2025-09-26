@@ -1,5 +1,5 @@
 'use client';
-
+import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
 import { User } from 'lucide-react';
@@ -69,12 +69,13 @@ const ProfileSidebar: React.FC = () => {
         >
           Create Post
         </a>
-        <a
-          href="#"
+
+        <Link
+          href="/user-dashboard"
           className="border-b border-white/30 pb-2 transition hover:text-gray-300"
         >
-          Services
-        </a>
+          Profile
+        </Link>
         <a
           href="/notification"
           className="border-b border-white/30 pb-2 transition hover:text-gray-300"

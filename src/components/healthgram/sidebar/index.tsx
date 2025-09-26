@@ -22,7 +22,7 @@ const Sidebar = () => {
       <div className="relative flex flex-col items-center">
         <div className="absolute left-1/2 top-0 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-3/4 items-center justify-center rounded-full text-xl font-bold text-white">
           <Image
-            src="/Assets/user.svg"
+            src="/user.svg"
             alt="User Profile"
             width={80}
             height={80}
