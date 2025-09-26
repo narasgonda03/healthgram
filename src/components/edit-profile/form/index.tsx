@@ -116,26 +116,27 @@ export default function ProfileForm() {
   if (profile.isLoading) {
     return (
       <div className="flex w-full flex-col rounded-lg bg-white p-6 shadow md:w-2/3">
+        <div className="mb-6 flex flex-col items-center">
+          <Skeleton className="mb-4 h-28 w-28 rounded-full" />
+          <Skeleton className="mb-2 h-6 w-24 rounded-full" />
+          <Skeleton className="h-8 w-32 rounded-full" />
+        </div>
         <div className="mb-4">
           <Skeleton className="mb-2 h-4 w-20" />
           <Skeleton className="h-10 w-full rounded-lg" />
         </div>
-
         <div className="mb-4">
           <Skeleton className="mb-2 h-4 w-28" />
           <Skeleton className="h-10 w-full rounded-lg" />
         </div>
-
         <div className="mb-4">
           <Skeleton className="mb-2 h-4 w-16" />
           <Skeleton className="h-24 w-full rounded-lg" />
         </div>
-
         <Skeleton className="h-10 w-full rounded-full" />
       </div>
     );
   }
-
   if (profile.isError) {
     return <p>Error loading profile</p>;
   }
