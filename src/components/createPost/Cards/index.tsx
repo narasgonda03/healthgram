@@ -12,7 +12,7 @@ import {
   CreateActivityFormValues,
 } from '@/lib/validators/createActivity.schema';
 import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
-import { useSearchParams, useRouter } from 'next/navigation'; // 👈 import router
+import { useSearchParams, useRouter } from 'next/navigation';
 import { useUpdateActivity } from '@/hooks/activity/useUpdateActivityDetails';
 
 const visibilityMap: Record<string, 'public' | 'followers' | 'private'> = {
@@ -44,7 +44,7 @@ const sportCategoryReverseMap = {
 export default function CreatePostForm() {
   const searchParams = useSearchParams();
   const editId = searchParams.get('edit');
-  const router = useRouter(); // 👈 router instance
+  const router = useRouter();
 
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState('Everyone');
@@ -54,13 +54,13 @@ export default function CreatePostForm() {
       reset();
       setSelected('Everyone');
       setIsOpen(false);
-      router.push('/user-dashboard'); // 👈 redirect after create
+      router.push('/user-dashboard');
     },
   });
 
   const { mutate: updateActivity, isPending: isUpdating } = useUpdateActivity({
     onSuccess: () => {
-      router.push('/user-dashboard'); // 👈 redirect after update
+      router.push('/user-dashboard');
     },
   });
 
