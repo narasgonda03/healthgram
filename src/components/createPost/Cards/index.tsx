@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { ChevronDown } from 'lucide-react';
 import { useCreateActivity } from '@/hooks/createPost/createPost.action';
@@ -11,6 +11,9 @@ import {
   createActivitySchema,
   CreateActivityFormValues,
 } from '@/lib/validators/createActivity.schema';
+import { useActivityDetails } from '@/hooks/activity/useActivityDetails';
+import { useSearchParams, useRouter } from 'next/navigation'; // 👈 import router
+import { useUpdateActivity } from '@/hooks/activity/useUpdateActivityDetails';
 
 const visibilityMap: Record<string, 'public' | 'followers' | 'private'> = {
   Everyone: 'public',
@@ -18,29 +21,61 @@ const visibilityMap: Record<string, 'public' | 'followers' | 'private'> = {
   'Only You': 'private',
 } as const;
 
+const visibilityReverseMap = {
+  public: 'Everyone',
+  followers: 'Followers',
+  private: 'Only You',
+} as const;
+
 const sportCategoryMap = {
   Run: 1,
   Ride: 2,
   Walk: 3,
   Swimming: 4,
-};
+} as const;
+
+const sportCategoryReverseMap = {
+  1: 'Run',
+  2: 'Ride',
+  3: 'Walk',
+  4: 'Swimming',
+} as const;
 
 export default function CreatePostForm() {
+  const searchParams = useSearchParams();
+  const editId = searchParams.get('edit');
+  const router = useRouter(); // 👈 router instance
+
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState('Everyone');
-  const { mutate: createActivity, isPending } = useCreateActivity({
+
+  const { mutate: createActivity, isPending: isCreating } = useCreateActivity({
     onSuccess: () => {
       reset();
       setSelected('Everyone');
       setIsOpen(false);
+      router.push('/user-dashboard'); // 👈 redirect after create
     },
   });
+
+  const { mutate: updateActivity, isPending: isUpdating } = useUpdateActivity({
+    onSuccess: () => {
+      router.push('/user-dashboard'); // 👈 redirect after update
+    },
+  });
+
+  const { data: activityData, isLoading: isLoadingActivity } =
+    useActivityDetails(editId || undefined);
+
+  const isPending = isCreating || isUpdating;
+  const isEditing = !!editId;
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<CreateActivityFormValues>({
     resolver: zodResolver(createActivitySchema),
     defaultValues: {
@@ -49,6 +84,86 @@ export default function CreatePostForm() {
       sec: 0,
     },
   });
+
+  // Pre-fill form when editing and activity data is available
+  useEffect(() => {
+    if (isEditing && activityData) {
+      const activity = activityData.data;
+
+      // Calculate duration from start and end time
+      const duration = calculateDuration(activity.startTime, activity.endTime);
+
+      // Set form values
+      setValue('title', activity.title);
+      setValue('description', activity.description || '');
+      setValue('distance', activity.distance);
+      setValue('steps', activity.steps);
+      setValue('caloriesBurned', activity.caloriesBurned);
+      setValue(
+        'sport',
+        sportCategoryReverseMap[
+          activity.activityCategory as keyof typeof sportCategoryReverseMap
+        ] || 'Run'
+      );
+      setValue('pincode', activity.pincode?.toString() || '');
+      setValue('locality', activity.locality);
+      setValue('state', activity.state);
+
+      // Set date and time
+      if (activity.date) {
+        const [day, month, year] = activity.date.split('-').map(Number);
+        const formattedDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+        setValue('date', formattedDate);
+      }
+
+      setValue('time', activity.startTime);
+
+      // Set duration
+      setValue('hr', Math.floor(duration / 3600));
+      setValue('min', Math.floor((duration % 3600) / 60));
+      setValue('sec', duration % 60);
+
+      // Set visibility
+      const visibilityLabel =
+        visibilityReverseMap[
+          activity.visibilityType as keyof typeof visibilityReverseMap
+        ] || 'Everyone';
+      setSelected(visibilityLabel);
+
+      // Set media links if available
+      if (activity.imageLink) setValue('imageLink', activity.imageLink);
+      if (activity.videoLink) setValue('videoLink', activity.videoLink);
+    }
+  }, [isEditing, activityData, setValue]);
+
+  const calculateDuration = (startTime: string, endTime: string): number => {
+    const [startHours, startMinutes] = startTime.split(':').map(Number);
+    const [endHours, endMinutes] = endTime.split(':').map(Number);
+
+    const startTotalMinutes = startHours * 60 + startMinutes;
+    const endTotalMinutes = endHours * 60 + endMinutes;
+
+    let durationMinutes = endTotalMinutes - startTotalMinutes;
+
+    // Handle crossing midnight
+    if (durationMinutes < 0) {
+      durationMinutes += 24 * 60;
+    }
+
+    return durationMinutes * 60;
+  };
+
+  const calculateEndTime = (
+    startTime: string,
+    durationSeconds: number
+  ): string => {
+    const [hours, minutes] = startTime.split(':').map(Number);
+    const totalMinutes =
+      hours * 60 + minutes + Math.floor(durationSeconds / 60);
+    const endHours = Math.floor(totalMinutes / 60) % 24;
+    const endMinutes = totalMinutes % 60;
+    return `${endHours.toString().padStart(2, '0')}:${endMinutes.toString().padStart(2, '0')}`;
+  };
 
   const onSubmit = (values: CreateActivityFormValues) => {
     const hours = values.hr ?? 0;
@@ -61,7 +176,8 @@ export default function CreatePostForm() {
       .split('/')
       .join('-');
 
-    const activityCategory = sportCategoryMap[values.sport];
+    const activityCategory =
+      sportCategoryMap[values.sport as keyof typeof sportCategoryMap];
     const visibilityType = visibilityMap[selected];
 
     const payload: CreateActivityPayload = {
@@ -83,28 +199,31 @@ export default function CreatePostForm() {
       activityRoute: {},
     };
 
-    createActivity(payload);
+    if (isEditing && editId) {
+      updateActivity({ id: editId, data: payload });
+    } else {
+      createActivity(payload);
+    }
   };
 
-  const calculateEndTime = (
-    startTime: string,
-    durationSeconds: number
-  ): string => {
-    const [hours, minutes] = startTime.split(':').map(Number);
-    const totalMinutes =
-      hours * 60 + minutes + Math.floor(durationSeconds / 60);
-    const endHours = Math.floor(totalMinutes / 60) % 24;
-    const endMinutes = totalMinutes % 60;
-    return `${endHours.toString().padStart(2, '0')}:${endMinutes
-      .toString()
-      .padStart(2, '0')}`;
-  };
+  if (isEditing && isLoadingActivity) {
+    return (
+      <div className="mx-auto p-6">
+        <div className="flex items-center justify-center py-8">
+          <p>Loading activity data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="mx-auto p-6">
-        <h1 className="mb-6 text-3xl font-bold">Upload Activity</h1>
+        <h1 className="mb-6 text-3xl font-bold">
+          {isEditing ? 'Edit Activity' : 'Upload Activity'}
+        </h1>
 
+        {/* Rest of your form JSX remains the same */}
         <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label className="block text-xs">Distance (km)</label>
@@ -285,7 +404,13 @@ export default function CreatePostForm() {
             className="rounded bg-blue-700 px-5 py-2 text-white disabled:opacity-50"
             disabled={isPending}
           >
-            {isPending ? 'Creating...' : 'Create'}
+            {isPending
+              ? isEditing
+                ? 'Updating...'
+                : 'Creating...'
+              : isEditing
+                ? 'Update Activity'
+                : 'Create Activity'}
           </button>
           <button type="button" className="font-medium text-blue-600">
             Cancel

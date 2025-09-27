@@ -1,12 +1,11 @@
-import React from 'react';
-import CreatePost from '@/components/createPost';
+'use client';
 
-const CreatePostPage: React.FC = () => {
+import CreatePostForm from '@/components/createPost';
+
+export default function CreatePostPage() {
   return (
-    <div>
-      <CreatePost />
+    <div className="min-h-screen bg-gray-50">
+      <CreatePostForm />
     </div>
   );
-};
-
-export default CreatePostPage;
+}
