@@ -1,5 +1,7 @@
 'use client';
-
+import { useState } from 'react';
+import ProfileSidebar from '../sidebar/profileSidebar';
+import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
@@ -7,7 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Profile() {
   const { profile } = useUserProfile();
-
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   if (profile.isLoading) {
     return (
       <div className="box-shadow mt-6 rounded-xl bg-white p-4 text-center">
@@ -50,7 +52,18 @@ export default function Profile() {
   const data = profile.data;
 
   return (
-    <div className="box-shadow mt-6 rounded-xl bg-white p-4 text-center">
+    <div className="box-shadow relative mt-6 rounded-xl bg-white p-4 text-center">
+      {/* Menu Button */}
+      <button
+        className="absolute left-4 top-4 rounded-full bg-indigo-900 p-3 text-white shadow-md transition hover:bg-indigo-800"
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+      >
+        {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
+
+      <br />
+      <br />
+
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
           <Image
@@ -102,6 +115,12 @@ export default function Profile() {
       <button className="w-full rounded-2xl border border-[#3E2ED1] py-2 text-[#3E2ED1]">
         Share Profile
       </button>
+
+      {isSidebarOpen && (
+        <div className="absolute left-4 top-16 z-50 w-[200px]">
+          <ProfileSidebar />
+        </div>
+      )}
     </div>
   );
 }
