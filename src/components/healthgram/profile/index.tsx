@@ -74,7 +74,7 @@ export default function Profile() {
         <h2 className="text-lg font-semibold">
           {data?.firstName} {data?.lastName}
         </h2>
-        <p className="text-gray-500">{data?.bio ?? 'Add your bio here'}</p>
+        <p className="text-gray-500">{data?.bio ?? ''}</p>
       </Link>
 
       <div className="my-4 flex justify-around text-sm">
