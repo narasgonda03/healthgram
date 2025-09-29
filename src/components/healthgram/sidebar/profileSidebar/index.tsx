@@ -26,7 +26,7 @@ const ProfileSidebar: React.FC = () => {
   const data = profile.data;
 
   return (
-    <div className="rounded-lg bg-indigo-900 p-6 text-white shadow-lg desktop:h-80 desktop:w-[500px]">
+    <div className="h-80 w-[320px] rounded-lg bg-indigo-900 p-4 text-white shadow-lg">
       <div className="z-20 mb-6 flex items-center space-x-3">
         {data?.profileImageUrl ? (
           <Image
@@ -54,10 +54,10 @@ const ProfileSidebar: React.FC = () => {
         </h2>
       </div>
 
-      <nav className="flex flex-col space-y-4 text-sm">
+      <nav className="flex flex-col space-y-4 text-left">
         <a
           href="/create-post"
-          className="border-b border-white/30 pb-2 transition hover:text-gray-300"
+          className="block w-full border-b border-white/30 pb-2 transition hover:text-gray-300"
         >
           Create Post
         </a>
@@ -70,7 +70,7 @@ const ProfileSidebar: React.FC = () => {
         </Link>
         <a
           href="/notification"
-          className="border-b border-white/30 pb-2 transition hover:text-gray-300"
+          className="block w-full border-b border-white/30 pb-2 transition hover:text-gray-300"
         >
           Notifications
         </a>
