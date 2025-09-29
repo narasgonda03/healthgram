@@ -83,12 +83,16 @@ export default function Profile() {
           <p>Posts</p>
         </div>
         <div>
-          <p className="font-bold">{data?.following ?? 0}</p>
-          <p>Following</p>
+          <Link href="/user-dashboard?tab=Following">
+            <p className="cursor-pointer font-bold">{data?.following ?? 0}</p>
+            <p>Following</p>
+          </Link>
         </div>
         <div>
-          <p className="font-bold">{data?.followers ?? 0}</p>
-          <p>Followers</p>
+          <Link href="/user-dashboard?tab=Followers">
+            <p className="cursor-pointer font-bold">{data?.followers ?? 0}</p>
+            <p>Followers</p>
+          </Link>
         </div>
       </div>
 

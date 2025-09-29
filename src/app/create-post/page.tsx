@@ -1,12 +1,13 @@
-import React from 'react';
-import CreatePost from '@/components/createPost';
+'use client';
+import { Suspense } from 'react';
+import CreatePostForm from '@/components/createPost';
 
-const CreatePostPage: React.FC = () => {
+export default function CreatePostPage() {
   return (
-    <div>
-      <CreatePost />
+    <div className="min-h-screen bg-gray-50">
+      <Suspense fallback={<div>Loading...</div>}>
+        <CreatePostForm />
+      </Suspense>
     </div>
   );
-};
-
-export default CreatePostPage;
+}

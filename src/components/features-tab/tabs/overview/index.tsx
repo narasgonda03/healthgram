@@ -22,7 +22,7 @@ export default function Overview() {
             id={activity.id}
             userId={activity.userId}
             key={activity.id}
-            time={activity.time}
+            time={activity.durationInMinutes}
             title={activity.title}
             avgSpeed={activity.avgSpeed}
             distanceInMetres={activity.distanceInMetres}
@@ -38,6 +38,8 @@ export default function Overview() {
             description={activity.description}
             Likes={activity.likeCount}
             isLike={activity.isLike}
+            updatedAt={activity.updatedAt}
+            isOwnActivity={true}
             comment={{
               name: activity.userFirstName,
               avatar: activity.imageLink || '/Assets/user.jpg',

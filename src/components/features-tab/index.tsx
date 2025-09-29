@@ -1,23 +1,31 @@
 'use client';
-import { useState } from 'react';
 import Following from './tabs/following';
 import Koms_Crs_top10 from './tabs/koms-crs-top10s';
 import Overview from './tabs/overview';
 import Postes from './tabs/postes';
 import TrophyCase from './tabs/trophy-case';
 import LocalLegends from './tabs/localLegends';
+import Followers from './tabs/followers';
 
 const FeaturesTab = [
   'Overview',
-  // 'Trophy case',
   'Following',
+  'Followers',
+  // 'Trophy case',
   // 'KOMs / CRs / Top 10s',
   // 'Local Legends',
   // 'Posts',
 ];
 
-export default function ProfileFeaturesTab() {
-  const [activeTab, setActiveTab] = useState('Overview');
+interface ProfileFeaturesTabProps {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
+export default function ProfileFeaturesTab({
+  activeTab,
+  setActiveTab,
+}: ProfileFeaturesTabProps) {
   return (
     <>
       <div className="border-b">
@@ -37,10 +45,12 @@ export default function ProfileFeaturesTab() {
           ))}
         </div>
       </div>
+
       <div className="mt-4">
         {activeTab === 'Overview' && <Overview />}
         {activeTab === 'Trophy case' && <TrophyCase />}
         {activeTab === 'Following' && <Following />}
+        {activeTab === 'Followers' && <Followers />}
         {activeTab === 'KOMs / CRs / Top 10s' && <Koms_Crs_top10 />}
         {activeTab === 'Local Legends' && <LocalLegends />}
         {activeTab === 'Posts' && <Postes />}

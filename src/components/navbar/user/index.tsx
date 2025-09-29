@@ -35,8 +35,11 @@ const User: React.FC = () => {
     );
   }
 
+  const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
+  const accountUrl = `${mainAppUrl}/account`;
+
   return (
-    <Link href="/account">
+    <Link href={accountUrl}>
       <div className="flex flex-col items-center">
         <div className="relative flex items-center justify-center">
           <div

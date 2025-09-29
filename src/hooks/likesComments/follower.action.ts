@@ -1,15 +1,35 @@
 import { FollowerService } from '@/lib/services/follower.service';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 
-export const useFollowers = () => {
-  const followers = useQuery({
-    queryKey: ['followers'],
-    queryFn: async () => {
-      const data = await FollowerService.getFollowers();
-      return data;
+export const useFollowing = () => {
+  const following = useInfiniteQuery({
+    queryKey: ['following'],
+    queryFn: async ({ pageParam = 1 }) => {
+      return await FollowerService.getFollowing(pageParam);
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (!lastPage.next) return null;
+
+      const params = new URLSearchParams(new URL(lastPage.next).search);
+      return Number(params.get('page'));
     },
   });
-  return { followers };
+
+  return {
+    following: {
+      data: following.data?.pages.flatMap((page) => page.data) || [],
+      fetchNextPage: following.fetchNextPage,
+      hasNextPage: following.hasNextPage,
+      isFetchingNextPage: following.isFetchingNextPage,
+      isLoading: following.isLoading,
+      error: following.error,
+    },
+  };
 };
 
 export const useAddFollower = () => {
@@ -41,4 +61,31 @@ export const useDeleteFollower = () => {
       });
     },
   });
+};
+
+export const useUserFollowers = () => {
+  const followers = useInfiniteQuery({
+    queryKey: ['user-followers'],
+    queryFn: async ({ pageParam = 1 }) => {
+      return await FollowerService.getFollowers(pageParam);
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (!lastPage.next) return null;
+
+      const params = new URLSearchParams(new URL(lastPage.next).search);
+      return Number(params.get('page'));
+    },
+  });
+
+  return {
+    followers: {
+      data: followers.data?.pages.flatMap((page) => page.data) || [],
+      fetchNextPage: followers.fetchNextPage,
+      hasNextPage: followers.hasNextPage,
+      isFetchingNextPage: followers.isFetchingNextPage,
+      isLoading: followers.isLoading,
+      error: followers.error,
+    },
+  };
 };
