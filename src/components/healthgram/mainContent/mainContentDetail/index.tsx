@@ -207,7 +207,7 @@ export default function ActivityCardDetail() {
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {String(error)}</div>;
-  if (!activityData?.data) return <div>No data found</div>;
+  if (!activityData) return <div>No data found</div>;
 
   const {
     title,
@@ -226,7 +226,7 @@ export default function ActivityCardDetail() {
     country,
     imageLink,
     activityCategory,
-  } = activityData.data;
+  } = activityData;
 
   const likes = likesData?.data || [];
   const totalCommentCount = commentsData?.pages[0]?.count || 0;
