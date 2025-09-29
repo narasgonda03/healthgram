@@ -4,9 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { Skeleton } from '@/components/ui/skeleton';
+import { usePathname } from 'next/navigation'; // ⬅️ import this
 
 export default function Profile() {
   const { profile } = useUserProfile();
+  const pathname = usePathname(); // ⬅️ get current route
 
   if (profile.isLoading) {
     return (
@@ -72,7 +74,7 @@ export default function Profile() {
         <h2 className="text-lg font-semibold">
           {data?.firstName} {data?.lastName}
         </h2>
-        <p className="text-gray-500">{data?.profession ?? 'Profession'}</p>
+        <p className="text-gray-500">{data?.bio ?? ''}</p>
       </Link>
 
       <div className="my-4 flex justify-around text-sm">
@@ -99,9 +101,13 @@ export default function Profile() {
           Edit Profile
         </button>
       </Link>
-      <button className="w-full rounded-2xl border border-[#3E2ED1] py-2 text-[#3E2ED1]">
-        Share Profile
-      </button>
+
+      {/* ⬇️ Conditionally hide if route is /services */}
+      {pathname !== '/user-dashboard' && (
+        <button className="w-full rounded-2xl border border-[#3E2ED1] py-2 text-[#3E2ED1]">
+          Share Profile
+        </button>
+      )}
     </div>
   );
 }
