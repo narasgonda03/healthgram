@@ -35,7 +35,6 @@ export const isActivityEditable = (updatedAt: string): boolean => {
       'Time difference in hours:',
       (currentTime - updatedTime) / (60 * 60 * 1000)
     );
-    console.log('====================================');
 
     return isEditable;
   } catch (error) {
@@ -61,6 +60,4 @@ export const debugActivityTime = (updatedAt: string) => {
   } catch (error) {
     console.error('Error parsing date:', error);
   }
-
-  console.log('====================================');
 };
