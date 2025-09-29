@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
   useViewProfile,
@@ -15,7 +15,7 @@ const UserProfilePage: React.FC = () => {
   const params = useParams();
   const userId = Number(params.id);
   const { profile } = useViewProfile(userId);
-  const { activitiesQuery } = useUserActivities(userId);
+  const { activitiesQuery, allActivities } = useUserActivities(userId);
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -25,6 +25,20 @@ const UserProfilePage: React.FC = () => {
     date.setDate(today.getDate() - (27 - i));
     return date;
   });
+
+  const activityDates = useMemo(() => {
+    if (!allActivities.length) return new Set<string>();
+
+    const dates = new Set<string>();
+
+    allActivities.forEach((activity: any) => {
+      const [datePart] = activity.updatedAt.split(' ');
+      const [day, month, year] = datePart.split('-').map(Number);
+      dates.add(new Date(year, month - 1, day).toDateString());
+    });
+
+    return dates;
+  }, [allActivities]);
 
   if (profile.isLoading) {
     return (
@@ -177,6 +191,8 @@ const UserProfilePage: React.FC = () => {
               )}
 
               {last28Days.map((date, i) => {
+                const dateKey = date.toDateString();
+                const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
                 const showDate = isHovered || (!hoveredIndex && i === 27);
 
@@ -192,13 +208,15 @@ const UserProfilePage: React.FC = () => {
                     />
 
                     <div
-                      className={`relative flex h-1 w-1 items-center justify-center transition-all duration-150 sm:h-1 sm:w-1 md:h-1 md:w-1 ${
+                      className={`relative flex h-1 w-1 items-center justify-center rounded-full transition-all duration-150 sm:h-1 sm:w-1 md:h-1 md:w-1 ${
                         showDate
                           ? 'text-[10px] font-semibold text-black underline underline-offset-2 sm:text-xs md:text-sm'
-                          : 'rounded-full bg-gray-400'
+                          : hasActivity
+                            ? 'text-[10px] font-semibold text-green-500 sm:text-xs md:text-sm'
+                            : 'bg-gray-400'
                       }`}
                     >
-                      {showDate ? date.getDate() : ''}
+                      {showDate || hasActivity ? date.getDate() : ''}
                     </div>
                   </div>
                 );
