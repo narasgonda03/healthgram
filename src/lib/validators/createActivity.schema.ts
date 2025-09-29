@@ -20,3 +20,9 @@ export const createActivitySchema = z.object({
 });
 
 export type CreateActivityFormValues = z.infer<typeof createActivitySchema>;
+
+export const updateActivitySchema = createActivitySchema.partial().extend({
+  id: z.string().min(1, 'id is required'),
+});
+
+export type UpdateActivityFormValues = z.infer<typeof updateActivitySchema>;

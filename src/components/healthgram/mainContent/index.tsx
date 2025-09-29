@@ -4,11 +4,12 @@ import { ActivityCard } from '../cards';
 
 import { useActivityFeed } from '@/hooks/activity/useActivityFeed';
 import { Skeleton } from '@/components/ui/skeleton';
-
+import { useUserProfile } from '@/hooks/profile/userProfile.action';
 export default function MainContentAndCards() {
   const { data, isLoading, isError, error } = useActivityFeed();
-
+  const { profile } = useUserProfile();
   const activities = data?.data || [];
+  const currentUser = profile.data;
 
   if (error) console.error('Activity Feed Error:', error);
 
@@ -52,35 +53,42 @@ export default function MainContentAndCards() {
           {isLoading && <div>Loading...</div>}
           {isError && <div>Error loading activities.</div>}
           {activities.length > 0 ? (
-            activities.map((activity: any) => (
-              <ActivityCard
-                id={activity.id}
-                userId={activity.userId}
-                key={activity.id}
-                time={activity.durationInMinutes}
-                title={activity.title}
-                avgSpeed={activity.avgSpeed}
-                distanceInMetres={activity.distanceInMetres}
-                userName={`${activity.userFirstName} ${activity.userLastName}`}
-                steps={activity.steps}
-                locality={activity.locality}
-                state={activity.state}
-                date={activity.date}
-                caloriesBurned={activity.caloriesBurned}
-                distance={activity.distance}
-                userAvatar={activity.imageLink || '/Assets/user.svg'}
-                activityMap={activity.imageLink ? [activity.imageLink] : []}
-                description={activity.description}
-                Likes={activity.likeCount}
-                isLike={activity.isLike}
-                comment={{
-                  name: activity.userFirstName,
-                  avatar: activity.imageLink || '/Assets/user.svg',
-                  message: activity.description || '',
-                  timeAgo: '',
-                }}
-              />
-            ))
+            activities.map((activity: any) => {
+              const isOwnActivity =
+                currentUser && activity.userId === currentUser.id;
+
+              return (
+                <ActivityCard
+                  id={activity.id}
+                  userId={activity.userId}
+                  key={activity.id}
+                  time={activity.durationInMinutes}
+                  title={activity.title}
+                  avgSpeed={activity.avgSpeed}
+                  distanceInMetres={activity.distanceInMetres}
+                  userName={`${activity.userFirstName} ${activity.userLastName}`}
+                  steps={activity.steps}
+                  locality={activity.locality}
+                  state={activity.state}
+                  date={activity.date}
+                  caloriesBurned={activity.caloriesBurned}
+                  distance={activity.distance}
+                  userAvatar={activity.imageLink || '/Assets/user.svg'}
+                  activityMap={activity.imageLink ? [activity.imageLink] : []}
+                  description={activity.description}
+                  Likes={activity.likeCount}
+                  isLike={activity.isLike}
+                  updatedAt={activity.updatedAt} // Pass updatedAt
+                  isOwnActivity={isOwnActivity} // Determine if it's own activity
+                  comment={{
+                    name: activity.userFirstName,
+                    avatar: activity.imageLink || '/Assets/user.svg',
+                    message: activity.description || '',
+                    timeAgo: '',
+                  }}
+                />
+              );
+            })
           ) : (
             <div>No activities found.</div>
           )}
