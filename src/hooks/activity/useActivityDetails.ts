@@ -8,7 +8,7 @@ export const useActivityDetails = (id?: string | number) => {
       if (!id) throw new Error('No activity ID provided');
       const res = await ActivityService.getActivityDetails(id);
       console.log('✅ Fetched Activity Details:', res);
-      return res;
+      return res.data;
     },
     enabled: !!id, // only run if ID exists
   });

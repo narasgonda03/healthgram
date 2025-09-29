@@ -2,10 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ActivityService } from '@/lib/services/activity.service';
 import { useToast } from '@/hooks/use-toast';
 
-export const useUpdateActivity = (options?: {
-  onSuccess?: () => void;
-  onError?: (error: Error) => void;
-}) => {
+export const useUpdateActivity = () => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -23,8 +20,6 @@ export const useUpdateActivity = (options?: {
         title: 'Success',
         description: 'Activity updated successfully!',
       });
-
-      options?.onSuccess?.();
     },
 
     onError: (error: Error) => {
@@ -33,8 +28,6 @@ export const useUpdateActivity = (options?: {
         description: error.message || 'Failed to update activity',
         variant: 'destructive',
       });
-
-      options?.onError?.(error);
     },
   });
 };

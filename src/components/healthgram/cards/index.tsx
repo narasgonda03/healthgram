@@ -292,7 +292,7 @@ export const ActivityCard = ({
   // Handle edit activity
   const handleEditActivity = () => {
     setIsActivityMenuOpen(false);
-    router.push(`/create-post?edit=${id}`);
+    router.push(`/edit-post/${id}`);
     console.log('Edit activity:', id);
   };
 
