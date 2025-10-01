@@ -20,11 +20,15 @@ const FeaturesTab = [
 interface ProfileFeaturesTabProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  filteredActivities?: any[];
+  selectedDate?: Date | null;
 }
 
 export default function ProfileFeaturesTab({
   activeTab,
   setActiveTab,
+  filteredActivities = [],
+  selectedDate = null,
 }: ProfileFeaturesTabProps) {
   return (
     <>
@@ -47,7 +51,12 @@ export default function ProfileFeaturesTab({
       </div>
 
       <div className="mt-4">
-        {activeTab === 'Overview' && <Overview />}
+        {activeTab === 'Overview' && (
+          <Overview
+            filteredActivities={filteredActivities}
+            selectedDate={selectedDate}
+          />
+        )}
         {activeTab === 'Trophy case' && <TrophyCase />}
         {activeTab === 'Following' && <Following />}
         {activeTab === 'Followers' && <Followers />}

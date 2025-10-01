@@ -16,6 +16,7 @@ const UserProfileDashboard: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState('Overview');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const today = new Date();
   const last28Days = Array.from({ length: 28 }, (_, i) => {
@@ -35,6 +36,36 @@ const UserProfileDashboard: React.FC = () => {
       })
     );
   }, [activitiesData]);
+
+  const filteredActivities = useMemo(() => {
+    if (!selectedDate || !activitiesData?.data)
+      return activitiesData?.data || [];
+
+    return activitiesData.data.filter((activity: any) => {
+      const [datePart] = activity.updatedAt.split(' ');
+      const [day, month, year] = datePart.split('-').map(Number);
+      const activityDate = new Date(year, month - 1, day);
+
+      return activityDate.toDateString() === selectedDate.toDateString();
+    });
+  }, [activitiesData, selectedDate]);
+
+  const handleDateClick = (date: Date) => {
+    const dateKey = date.toDateString();
+    const hasActivity = activityDates.has(dateKey);
+
+    if (hasActivity) {
+      if (selectedDate && selectedDate.toDateString() === dateKey) {
+        setSelectedDate(null);
+      } else {
+        setSelectedDate(date);
+      }
+    }
+  };
+
+  useEffect(() => {
+    return () => setSelectedDate(null);
+  }, []);
 
   useEffect(() => {
     const tab = searchParams.get('tab');
@@ -200,7 +231,10 @@ const UserProfileDashboard: React.FC = () => {
                 const dateKey = date.toDateString();
                 const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
-                const showDate = isHovered || (!hoveredIndex && i === 27);
+                const isSelected =
+                  selectedDate && selectedDate.toDateString() === dateKey;
+                const showDate =
+                  isHovered || isSelected || (!hoveredIndex && i === 27);
 
                 return (
                   <div
@@ -211,6 +245,7 @@ const UserProfileDashboard: React.FC = () => {
                       className="absolute inset-0 z-10 cursor-pointer"
                       onMouseEnter={() => setHoveredIndex(i)}
                       onMouseLeave={() => setHoveredIndex(null)}
+                      onClick={() => handleDateClick(date)}
                     />
 
                     <div
@@ -239,6 +274,8 @@ const UserProfileDashboard: React.FC = () => {
             <ProfileFeaturesTab
               activeTab={activeTab}
               setActiveTab={setActiveTab}
+              filteredActivities={filteredActivities}
+              selectedDate={selectedDate}
             />
           </div>
           <div className="lg:w-1/3">
