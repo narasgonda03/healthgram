@@ -33,7 +33,7 @@ type ActivityProps = {
   userAvatar: string;
   id: number;
   title: string;
-  date: number;
+  date: string;
   locality: string;
   distanceInMetres: number;
   state: string;
@@ -53,6 +53,7 @@ type ActivityProps = {
     timeAgo: string;
   };
   updatedAt?: string;
+  createdAt?: string;
   isOwnActivity?: boolean;
   onActivityDeleted?: (activityId: number) => void;
 };
@@ -81,6 +82,24 @@ const formatDateTime = (dateString: string): string => {
   }
 };
 
+// Format function specifically for the activity header
+const formatActivityHeaderDate = (dateString: string): string => {
+  try {
+    const date = parseApiDate(dateString);
+    return date.toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  } catch (error) {
+    console.error('Error formatting activity header date:', error);
+    return dateString;
+  }
+};
+
 export const ActivityCard = ({
   id,
   userId,
@@ -89,7 +108,7 @@ export const ActivityCard = ({
   avgSpeed,
   title,
   distance,
-  date,
+  // date,
   locality,
   state,
   time,
@@ -99,6 +118,7 @@ export const ActivityCard = ({
   isLike,
   activityMap,
   updatedAt,
+  createdAt,
   isOwnActivity = false,
   onActivityDeleted,
 }: ActivityProps) => {
@@ -352,20 +372,7 @@ export const ActivityCard = ({
             </Link>
 
             <p className="text-sm text-gray-500 md:space-x-6">
-              {date && !isNaN(new Date(date).getTime()) && (
-                <>
-                  {new Date(date).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}{' '}
-                  {new Date(date).toLocaleTimeString('en-US', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })}{' '}
-                  •{' '}
-                </>
-              )}
+              {createdAt && <>{formatActivityHeaderDate(createdAt)} • </>}
               {locality}, {state}
             </p>
           </div>
