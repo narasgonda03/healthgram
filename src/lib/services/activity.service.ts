@@ -89,13 +89,10 @@ export class ActivityService {
       throw new Error('Failed to get countries list');
     }
   }
-  static async getfetchActivityFeed() {
-    try {
-      const response = await this.client.get('api/healthgram/activity/feed');
-      return response.data;
-    } catch (error) {
-      console.log(error);
-      throw new Error('Failed to get activity feed');
-    }
+  static async getfetchActivityFeed(page: number) {
+    const response = await this.client.get('api/healthgram/activity/feed', {
+      params: { page },
+    });
+    return response.data;
   }
 }
