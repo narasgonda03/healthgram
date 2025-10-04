@@ -6,20 +6,31 @@ import { env } from '@/lib/config/env';
 import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { cn } from '@/lib/utils';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 const User: React.FC = () => {
   const { user } = useAuth();
   const [mounted, setMounted] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // While not mounted, render nothing (or skeleton) to avoid mismatch
-  if (!mounted) {
-    return null;
-  }
+  // Prepare safe fallbacks
+  const fullName = `${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim();
+  const initials =
+    `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase();
+
+  const gradientClass = useMemo(() => {
+    const id = user?.id ?? fullName.length; // fallback key
+    return gradientSchemes[id % gradientSchemes.length];
+  }, [user?.id, fullName]);
+
+  // Avoid hydration mismatch
+  if (!mounted) return null;
 
   if (!user) {
     const domain =
@@ -42,21 +53,33 @@ const User: React.FC = () => {
     <Link href={accountUrl}>
       <div className="flex flex-col items-center">
         <div className="relative flex items-center justify-center">
+          {/* Avatar with doctor verification ring */}
           <div
             className={cn(
               'relative size-[50px] rounded-full border-4',
               user.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
-            <img
-              className="size-full rounded-full object-cover"
-              src={
-                user.displayImageLink ||
-                'https://ik.imagekit.io/g8p2yoxuc/user.svg?updatedAt=1743447473379'
-              }
-              onError={(e) => (e.currentTarget.src = '/user.svg')}
-              alt=""
-            />
+            <Avatar className="size-full rounded-full">
+              <AvatarImage
+                src={
+                  !imgError && user.displayImageLink
+                    ? user.displayImageLink
+                    : undefined
+                }
+                alt={fullName}
+                onError={() => setImgError(true)}
+                className={imgError || !user.displayImageLink ? 'hidden' : ''}
+              />
+              <AvatarFallback
+                className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+              >
+                <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                <span className="relative z-10 text-sm">{initials || 'U'}</span>
+              </AvatarFallback>
+            </Avatar>
+
+            {/* Verified badge */}
             {user.isDoctorVerified && (
               <div className="absolute bottom-1 right-1 z-10 translate-x-1/2 translate-y-1/2">
                 <img
@@ -68,8 +91,10 @@ const User: React.FC = () => {
             )}
           </div>
         </div>
-        <p className="text-center text-heading-2-medium text-primary-600">
-          {user.firstName + ' ' + user.lastName}
+
+        {/* User name */}
+        <p className="mt-1 text-center text-heading-2-medium text-primary-600">
+          {fullName}
         </p>
       </div>
     </Link>

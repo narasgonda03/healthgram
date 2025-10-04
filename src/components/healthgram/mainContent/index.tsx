@@ -73,7 +73,7 @@ export default function MainContentAndCards() {
                   date={activity.date}
                   caloriesBurned={activity.caloriesBurned}
                   distance={activity.distance}
-                  userAvatar={activity.imageLink || '/Assets/user.svg'}
+                  userAvatar={activity.imageLink}
                   activityMap={activity.imageLink ? [activity.imageLink] : []}
                   description={activity.description}
                   Likes={activity.likeCount}
@@ -82,7 +82,7 @@ export default function MainContentAndCards() {
                   isOwnActivity={isOwnActivity} // Determine if it's own activity
                   comment={{
                     name: activity.userFirstName,
-                    avatar: activity.imageLink || '/Assets/user.svg',
+                    avatar: activity.imageLink,
                     message: activity.description || '',
                     timeAgo: '',
                   }}

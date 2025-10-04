@@ -26,6 +26,8 @@ import { useDeleteComment } from '@/hooks/comments/useComments';
 import { isActivityEditable } from '@/lib/utils/activityUtils';
 import { useDeleteActivity } from '@/hooks/activity/useDeleteActivity';
 import { useRouter } from 'next/navigation';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 type ActivityProps = {
   userName: string;
@@ -116,6 +118,7 @@ export const ActivityCard = ({
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const [isActivityMenuOpen, setIsActivityMenuOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   const {
     likes,
@@ -144,6 +147,30 @@ export const ActivityCard = ({
     activityId: id,
   });
   const deleteCommentMutation = useDeleteComment();
+
+  const getGradientForUser = (identifier: string | number): string => {
+    // Simple hash function for consistent results
+    const str = identifier.toString();
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const index = Math.abs(hash) % gradientSchemes.length;
+    return gradientSchemes[index];
+  };
+
+  const gradientClass = useMemo(() => {
+    return getGradientForUser(userId || userName);
+  }, [userId, userName]);
+
+  const getInitials = (name: string) => {
+    const nameParts = name.split(' ');
+    return nameParts
+      .map((part) => part[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   const handleDeleteComment = async (commentId: number) => {
     try {
@@ -332,18 +359,23 @@ export const ActivityCard = ({
     <div className="box-shadow mt-2 w-full space-y-4 rounded-xl bg-white p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <img
-            src={
-              userAvatar ||
-              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-            }
-            onError={(e) =>
-              (e.currentTarget.src =
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-            }
-            alt={userName}
-            className="h-[38px] w-[38px] rounded-full bg-cover"
-          />
+          <Avatar className="h-[38px] w-[38px]">
+            <AvatarImage
+              src={!imgError && userAvatar ? userAvatar : undefined}
+              alt={userName}
+              onError={() => setImgError(true)}
+              className={imgError || !userAvatar ? 'hidden' : ''}
+            />
+            <AvatarFallback
+              className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+            >
+              {/* Subtle shine effect for dynamic look */}
+              <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+              <span className="relative z-10 text-sm">
+                {getInitials(userName) || 'U'}
+              </span>
+            </AvatarFallback>
+          </Avatar>
           <div>
             <Link href={`/healthgram/profile/${userId}`}>
               <p className="cursor-pointer font-semibold hover:text-blue-500">
@@ -504,18 +536,28 @@ export const ActivityCard = ({
       {showComments && (
         <>
           <div className="mt-2 flex items-center gap-2">
-            <img
-              src={
-                data?.profileImageUrl ||
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-              }
-              onError={(e) =>
-                (e.currentTarget.src =
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-              }
-              alt={userName}
-              className="h-8 w-8 rounded-full"
-            />
+            <Avatar className="h-8 w-8">
+              <AvatarImage
+                src={
+                  data?.profileImageUrl && !imgError
+                    ? data.profileImageUrl
+                    : undefined
+                }
+                alt={userName}
+                onError={() => setImgError(true)}
+                className={imgError || !data?.profileImageUrl ? 'hidden' : ''}
+              />
+              <AvatarFallback
+                className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+              >
+                <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                <span className="relative z-10 text-xs">
+                  {data?.firstName && data?.lastName
+                    ? getInitials(`${data.firstName} ${data.lastName}`)
+                    : 'U'}
+                </span>
+              </AvatarFallback>
+            </Avatar>
             <input
               type="text"
               className="w-full rounded-2xl border border-gray-300 p-2 text-sm"
@@ -539,18 +581,33 @@ export const ActivityCard = ({
         {!showComments ? (
           latestComment && (
             <div className="mb-2 flex space-x-3">
-              <img
-                src={
-                  latestComment.friendImageLink ||
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                }
-                onError={(e) =>
-                  (e.currentTarget.src =
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                }
-                alt="latest-comment"
-                className="h-8 w-8 rounded-full"
-              />
+              <Avatar className="h-8 w-8">
+                <AvatarImage
+                  src={
+                    latestComment.friendImageLink && !imgError
+                      ? latestComment.friendImageLink
+                      : undefined
+                  }
+                  alt="latest-comment"
+                  onError={() => setImgError(true)}
+                  className={
+                    imgError || !latestComment.friendImageLink ? 'hidden' : ''
+                  }
+                />
+                <AvatarFallback
+                  className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                >
+                  <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                  <span className="relative z-10 text-xs">
+                    {latestComment.friendFirstName &&
+                    latestComment.friendLastName
+                      ? getInitials(
+                          `${latestComment.friendFirstName} ${latestComment.friendLastName}`
+                        )
+                      : 'U'}
+                  </span>
+                </AvatarFallback>
+              </Avatar>
               <div className="w-full">
                 <div className="flex justify-between text-sm">
                   <p className="font-medium hover:text-blue-500">
@@ -571,18 +628,30 @@ export const ActivityCard = ({
           <div className="max-h-60 space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300">
             {sortedComments.map((c: any) => (
               <div key={c.id} className="relative flex space-x-3">
-                <img
-                  src={
-                    c.friendImageLink ||
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                  }
-                  onError={(e) =>
-                    (e.currentTarget.src =
-                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                  }
-                  alt={c.friendFirstName}
-                  className="h-8 w-8 rounded-full"
-                />
+                <Avatar className="h-8 w-8">
+                  <AvatarImage
+                    src={
+                      c.friendImageLink && !imgError
+                        ? c.friendImageLink
+                        : undefined
+                    }
+                    alt={c.friendFirstName}
+                    onError={() => setImgError(true)}
+                    className={imgError || !c.friendImageLink ? 'hidden' : ''}
+                  />
+                  <AvatarFallback
+                    className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                  >
+                    <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                    <span className="relative z-10 text-xs">
+                      {c.friendFirstName && c.friendLastName
+                        ? getInitials(
+                            `${c.friendFirstName} ${c.friendLastName}`
+                          )
+                        : 'U'}
+                    </span>
+                  </AvatarFallback>
+                </Avatar>
                 <div className="w-full">
                   <div className="flex items-center justify-between text-sm">
                     <p className="font-medium hover:text-blue-500">
@@ -684,11 +753,22 @@ export const ActivityCard = ({
                 </div>
                 {replyToId === c.id && (
                   <div className="mt-2 flex items-center gap-2">
-                    <img
-                      src={userAvatar}
-                      alt="you"
-                      className="h-6 w-6 rounded-full"
-                    />
+                    <Avatar className="h-6 w-6">
+                      <AvatarImage
+                        src={!imgError && userAvatar ? userAvatar : undefined}
+                        alt="you"
+                        onError={() => setImgError(true)}
+                        className={imgError || !userAvatar ? 'hidden' : ''}
+                      />
+                      <AvatarFallback
+                        className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                      >
+                        <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                        <span className="relative z-10 text-xs">
+                          {getInitials(userName) || 'U'}
+                        </span>
+                      </AvatarFallback>
+                    </Avatar>
                     <input
                       type="text"
                       value={replyInput}
@@ -708,11 +788,22 @@ export const ActivityCard = ({
                 )}
                 {c.replies?.map((reply: any) => (
                   <div key={reply.id} className="ml-6 mt-2 flex space-x-2">
-                    <img
-                      src={userAvatar}
-                      alt="reply"
-                      className="h-7 w-7 rounded-full"
-                    />
+                    <Avatar className="h-7 w-7">
+                      <AvatarImage
+                        src={!imgError && userAvatar ? userAvatar : undefined}
+                        alt="reply"
+                        onError={() => setImgError(true)}
+                        className={imgError || !userAvatar ? 'hidden' : ''}
+                      />
+                      <AvatarFallback
+                        className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                      >
+                        <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                        <span className="relative z-10 text-xs">
+                          {getInitials(userName) || 'U'}
+                        </span>
+                      </AvatarFallback>
+                    </Avatar>
                     <div>
                       <div className="flex justify-between text-sm">
                         <p className="font-medium hover:text-blue-500">

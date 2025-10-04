@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useState } from 'react';
 import { Input } from '../../ui/input';
 import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommendation.action';
@@ -6,10 +7,11 @@ import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 export default function SuggestionsList() {
   const [search, setSearch] = useState<string>('');
-
   const { recommendations } = useUserRecommendations({ page: 1 });
   const { mutate: followUser } = useAddFollower();
 
@@ -70,45 +72,56 @@ export default function SuggestionsList() {
         {filteredUsers.length === 0 ? (
           <p className="text-center text-sm text-gray-500">No users found</p>
         ) : (
-          filteredUsers.map((user) => (
-            <div
-              key={user.userId}
-              className="mb-[10px] flex items-center justify-between"
-            >
-              <div className="flex items-center gap-2">
-                <img
-                  src={
-                    user.profileImageLink ||
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                  }
-                  onError={(e) =>
-                    (e.currentTarget.src =
-                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                  }
-                  className="h-[50px] w-[50px] rounded-full object-cover"
-                  alt={`${user.firstName} ${user.lastName}`}
-                />
-                <div>
-                  <Link href={`/healthgram/profile/${user.userId}`}>
-                    <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
-                      {user.firstName} {user.lastName}
-                    </p>
-                  </Link>
+          filteredUsers.map((user, index) => {
+            const fullName = `${user.firstName} ${user.lastName}`.trim();
+            const initials =
+              `${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase();
+            const gradientClass =
+              gradientSchemes[index % gradientSchemes.length];
 
-                  <p className="text-xs text-gray-500">
-                    {user.mutualFriendsCount} mutual friends
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => followUser({ friendId: user.userId })}
-                className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
+            return (
+              <div
+                key={user.userId}
+                className="mb-[10px] flex items-center justify-between"
               >
-                Follow
-              </button>
-            </div>
-          ))
+                <div className="flex items-center gap-2">
+                  <Avatar className="h-[50px] w-[50px]">
+                    <AvatarImage
+                      src={user.profileImageLink || undefined}
+                      alt={fullName}
+                      onError={(e) => (e.currentTarget.style.display = 'none')}
+                    />
+                    <AvatarFallback
+                      className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                    >
+                      <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                      <span className="relative z-10 text-base">
+                        {initials || 'U'}
+                      </span>
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div>
+                    <Link href={`/healthgram/profile/${user.userId}`}>
+                      <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
+                        {fullName}
+                      </p>
+                    </Link>
+                    <p className="text-xs text-gray-500">
+                      {user.mutualFriendsCount} mutual friends
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => followUser({ friendId: user.userId })}
+                  className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white transition hover:bg-[#2d1fb4]"
+                >
+                  Follow
+                </button>
+              </div>
+            );
+          })
         )}
       </div>
     </div>

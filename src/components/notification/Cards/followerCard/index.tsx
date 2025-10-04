@@ -6,6 +6,7 @@ import {
 } from '@/hooks/likesComments/follower.action';
 import { useState, useMemo } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 type Props = {
   id: number;
@@ -14,18 +15,6 @@ type Props = {
   image?: string | null;
   isFollowing: boolean;
 };
-
-// Expanded color palette with beautiful gradients
-const gradientSchemes = [
-  'bg-gradient-to-br from-purple-500 to-pink-500',
-  'bg-gradient-to-br from-blue-500 to-teal-400',
-  'bg-gradient-to-br from-orange-400 to-red-500',
-  'bg-gradient-to-br from-green-400 to-cyan-500',
-  'bg-gradient-to-br from-indigo-500 to-purple-600',
-  'bg-gradient-to-br from-rose-400 to-orange-300',
-  'bg-gradient-to-br from-sky-400 to-blue-600',
-  'bg-gradient-to-br from-emerald-400 to-cyan-400',
-];
 
 export default function FollowerCard({
   id,
@@ -44,7 +33,6 @@ export default function FollowerCard({
   const { mutate: addFollower } = useAddFollower();
   const { mutate: deleteFollower } = useDeleteFollower();
 
-  // stable gradient from id
   const gradientClass = useMemo(
     () => gradientSchemes[id % gradientSchemes.length],
     [id]
@@ -59,10 +47,9 @@ export default function FollowerCard({
   };
 
   return (
-    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
+    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow transition hover:shadow-md">
       <div className="flex items-center gap-3">
         <Avatar className="h-10 w-10">
-          {/* Always keep both Image and Fallback mounted */}
           <AvatarImage
             src={!imgError && image ? image : undefined}
             alt={fullName}
@@ -70,25 +57,25 @@ export default function FollowerCard({
             className={imgError || !image ? 'hidden' : ''}
           />
           <AvatarFallback
-            className={`${gradientClass} relative overflow-hidden font-bold text-white`}
+            className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
           >
-            {/* Shine effect */}
-            <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-            <span className="relative z-10 drop-shadow-sm">
-              {initials || 'U'}
-            </span>
+            {/* Subtle shine effect for dynamic look */}
+            <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+            <span className="relative z-10 text-sm">{initials || 'U'}</span>
           </AvatarFallback>
         </Avatar>
 
-        <div className="text-sm">
+        <div className="text-sm text-gray-800">
           <p className="font-semibold">{fullName || 'User'}</p>
         </div>
       </div>
 
       <button
         onClick={handleFollowToggle}
-        className={`rounded-full px-4 py-1 text-sm text-white ${
-          following ? 'bg-blue-700' : 'bg-[#4d4ee2]'
+        className={`rounded-full px-4 py-1 text-sm font-medium text-white transition-colors ${
+          following
+            ? 'bg-blue-700 hover:bg-blue-800'
+            : 'bg-blue-500 hover:bg-blue-600'
         }`}
       >
         {following ? 'Unfollow' : 'Follow'}

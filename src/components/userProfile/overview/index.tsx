@@ -73,14 +73,14 @@ export default function Overview({ user, activitiesQuery }: OverviewProps) {
                 date={activity.date}
                 caloriesBurned={activity.caloriesBurned}
                 distance={activity.distance}
-                userAvatar={user.profileImageUrl || '/Assets/user.jpg'}
+                userAvatar={user.profileImageUrl}
                 activityMap={activity.imageLink ? [activity.imageLink] : []}
                 description={activity.description}
                 Likes={activity.likeCount}
                 isLike={activity.isLike}
                 comment={{
                   name: user.firstName,
-                  avatar: user.profileImageUrl || '/Assets/user.jpg',
+                  avatar: user.profileImageUrl,
                   message: activity.description || '',
                   timeAgo: '',
                 }}
