@@ -43,7 +43,7 @@ export class AxiosConfig {
         ...baseHeaders,
         ...headers,
       },
-      withCredentials: true,
+      withCredentials: true, // ✅ allow cookies/session sharing
       timeout: 20000,
     });
   }
@@ -58,7 +58,10 @@ export class AxiosConfig {
     this.requestInterceptor = this.axiosInstance.interceptors.request.use(
       (config) => {
         const token = getToken();
-        config.headers.Authorization = token;
+        if (token) {
+          // ✅ Use Bearer format
+          config.headers.Authorization = `Bearer ${token}`;
+        }
         if (onRequest) onRequest(config);
         return config;
       }
@@ -78,7 +81,8 @@ export class AxiosConfig {
         return response;
       },
       (error: AxiosError) => {
-        if (error.status === 401) {
+        // ✅ Fix: use error.response?.status
+        if (error.response?.status === 401) {
           const domain =
             env.NEXT_PUBLIC_NODE_ENV === 'production' ? 'waitnjoy.com' : '';
 
@@ -125,6 +129,7 @@ export class AxiosConfig {
     this.responseInterceptor = null;
   }
 }
+
 export class AxiosConfigApi {
   private readonly axiosInstance: Axios;
   private requestInterceptor: number | null = null;
@@ -141,7 +146,7 @@ export class AxiosConfigApi {
         ...baseHeaders,
         ...headers,
       },
-      withCredentials: true,
+      withCredentials: true, // ✅ allow cookies/session sharing
       timeout: 20000,
     });
   }
@@ -156,7 +161,10 @@ export class AxiosConfigApi {
     this.requestInterceptor = this.axiosInstance.interceptors.request.use(
       (config) => {
         const token = getToken();
-        config.headers.Authorization = token;
+        if (token) {
+          // ✅ Use Bearer format
+          config.headers.Authorization = `Bearer ${token}`;
+        }
         if (onRequest) onRequest(config);
         return config;
       }
@@ -176,7 +184,8 @@ export class AxiosConfigApi {
         return response;
       },
       (error: AxiosError) => {
-        if (error.status === 401) {
+        // ✅ Fix: use error.response?.status
+        if (error.response?.status === 401) {
           const domain =
             env.NEXT_PUBLIC_NODE_ENV === 'production' ? 'waitnjoy.com' : '';
 
