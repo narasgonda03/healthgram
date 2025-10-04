@@ -54,7 +54,7 @@ export default function FollowersList() {
               id={follower.friendId}
               firstName={follower.friendFirstName}
               lastName={follower.friendLastName}
-              image={follower.friendImageLink || '/user.svg'}
+              image={follower.friendImageLink}
               isFollowing={true}
             />
           ))
