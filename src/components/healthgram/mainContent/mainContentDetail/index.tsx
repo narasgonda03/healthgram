@@ -21,6 +21,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 export default function ActivityCardDetail() {
   const params = useParams();
@@ -241,19 +242,13 @@ export default function ActivityCardDetail() {
     <div className="w-full max-w-4xl rounded-lg border bg-white p-2 shadow-sm md:p-4">
       {/* Header */}
       <div className="flex items-start">
-        <img
-          src={
-            imageLink ||
-            'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-          }
-          onError={(e) =>
-            (e.currentTarget.src =
-              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-          }
-          alt={title}
-          width={80}
-          height={80}
-          className="h-20 w-20 rounded-full object-cover"
+        <UserAvatar
+          id={userProfile?.id || 0}
+          firstName={userName.split(' ')[0]}
+          lastName={userName.split(' ')[1] || ''}
+          image={imageLink || userProfile?.profileImageUrl || null}
+          size="h-20 w-20"
+          textSize="text-lg"
         />
 
         <div className="ml-6 flex flex-1 flex-col">
@@ -370,17 +365,13 @@ export default function ActivityCardDetail() {
             {likes.length > 0 ? (
               likes.map((like: any) => (
                 <div key={like.id} className="flex items-center space-x-3">
-                  <img
-                    src={
-                      like.friendImageLink ||
-                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                    }
-                    onError={(e) =>
-                      (e.currentTarget.src =
-                        'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                    }
-                    alt={`${like.friendFirstName} ${like.friendLastName}`}
-                    className="h-10 w-10 rounded-full object-cover"
+                  <UserAvatar
+                    id={like.friendId}
+                    firstName={like.friendFirstName}
+                    lastName={like.friendLastName}
+                    image={like.friendImageLink || null}
+                    size="h-10 w-10"
+                    textSize="text-sm"
                   />
                   <div>
                     <p className="font-medium">
@@ -405,18 +396,15 @@ export default function ActivityCardDetail() {
 
           {/* Add Comment Input */}
           <div className="mb-4 flex items-center gap-2">
-            <img
-              src={
-                userProfile?.profileImageUrl ||
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-              }
-              onError={(e) =>
-                (e.currentTarget.src =
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-              }
-              alt="Your profile"
-              className="h-8 w-8 rounded-full"
+            <UserAvatar
+              id={userProfile?.id || 0}
+              firstName={userProfile?.firstName || 'User'}
+              lastName={userProfile?.lastName || ''}
+              image={userProfile?.profileImageUrl || null}
+              size="h-8 w-8"
+              textSize="text-xs"
             />
+
             <input
               type="text"
               className="flex-1 rounded-2xl border border-gray-300 p-2 text-sm"
@@ -442,18 +430,15 @@ export default function ActivityCardDetail() {
             {displayedComments.length > 0 ? (
               displayedComments.map((comment: any) => (
                 <div key={comment.id} className="flex space-x-3">
-                  <img
-                    src={
-                      comment.friendImageLink ||
-                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                    }
-                    onError={(e) =>
-                      (e.currentTarget.src =
-                        'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                    }
-                    alt={`${comment.friendFirstName} ${comment.friendLastName}`}
-                    className="h-8 w-8 rounded-full object-cover"
+                  <UserAvatar
+                    id={comment.friendId}
+                    firstName={comment.friendFirstName}
+                    lastName={comment.friendLastName}
+                    image={comment.friendImageLink || null}
+                    size="h-8 w-8"
+                    textSize="text-xs"
                   />
+
                   <div className="flex-1">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-2">

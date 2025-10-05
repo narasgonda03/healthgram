@@ -1,11 +1,11 @@
 'use client';
-
 import {
   useAddFollower,
   useDeleteFollower,
 } from '@/hooks/likesComments/follower.action';
 import { useState, useMemo } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 type Props = {
@@ -24,58 +24,65 @@ export default function FollowerCard({
   isFollowing,
 }: Props) {
   const fullName = `${firstName} ${lastName}`.trim();
-  const initials =
-    `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase();
-
   const [following, setFollowing] = useState(isFollowing);
-  const [imgError, setImgError] = useState(false);
 
   const { mutate: addFollower } = useAddFollower();
   const { mutate: deleteFollower } = useDeleteFollower();
 
-  const gradientClass = useMemo(
-    () => gradientSchemes[id % gradientSchemes.length],
-    [id]
-  );
-
   const handleFollowToggle = () => {
     if (following) {
-      deleteFollower(id, { onSuccess: () => setFollowing(false) });
+      deleteFollower(id, {
+        onSuccess: () => setFollowing(false),
+      });
     } else {
-      addFollower({ friendId: id }, { onSuccess: () => setFollowing(true) });
+      addFollower(
+        { friendId: id },
+        {
+          onSuccess: () => setFollowing(true),
+        }
+      );
     }
   };
 
+  const initials =
+    `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`.toUpperCase();
+  const gradient = useMemo(() => {
+    const index =
+      ((firstName?.charCodeAt(0) ?? 0) + (lastName?.charCodeAt(0) ?? 0)) %
+      gradientSchemes.length;
+    return gradientSchemes[index];
+  }, [firstName, lastName]);
+
   return (
-    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow transition hover:shadow-md">
+    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
       <div className="flex items-center gap-3">
         <Avatar className="h-10 w-10">
-          <AvatarImage
-            src={!imgError && image ? image : undefined}
-            alt={fullName}
-            onError={() => setImgError(true)}
-            className={imgError || !image ? 'hidden' : ''}
-          />
+          {image ? (
+            <AvatarImage
+              src={image}
+              alt={fullName || 'User'}
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+            />
+          ) : null}
           <AvatarFallback
-            className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+            className={cn(
+              'flex items-center justify-center text-sm font-semibold text-white',
+              gradient
+            )}
           >
-            {/* Subtle shine effect for dynamic look */}
-            <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-            <span className="relative z-10 text-sm">{initials || 'U'}</span>
+            {initials || 'U'}
           </AvatarFallback>
         </Avatar>
 
-        <div className="text-sm text-gray-800">
+        <div className="text-sm">
           <p className="font-semibold">{fullName || 'User'}</p>
         </div>
       </div>
 
       <button
         onClick={handleFollowToggle}
-        className={`rounded-full px-4 py-1 text-sm font-medium text-white transition-colors ${
-          following
-            ? 'bg-blue-700 hover:bg-blue-800'
-            : 'bg-blue-500 hover:bg-blue-600'
+        className={`rounded-full px-4 py-1 text-sm text-white ${
+          following ? 'bg-blue-700' : 'bg-[#4d4ee2]'
         }`}
       >
         {following ? 'Unfollow' : 'Follow'}

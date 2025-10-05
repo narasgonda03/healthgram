@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
-import Image from 'next/image';
 import ProfileStats from './profile-Status';
 import { useSearchParams } from 'next/navigation';
 import ProfileFeaturesTab from '../features-tab';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useActivities } from '@/hooks/activity/activity.action';
 import { Skeleton } from '../ui/skeleton';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 const UserProfileDashboard: React.FC = () => {
   const { profile } = useUserProfile();
@@ -135,27 +136,34 @@ const UserProfileDashboard: React.FC = () => {
   }
 
   const user = profile.data;
+  const initials =
+    `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase();
+  const gradient =
+    gradientSchemes[
+      ((user?.id ?? user?.firstName?.charCodeAt(0) ?? 0) +
+        (user?.lastName?.charCodeAt(0) ?? 0)) %
+        gradientSchemes.length
+    ];
 
   return (
     <div className="mx-auto min-h-screen max-w-6xl bg-white px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
         <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
-          <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-gray-200 sm:h-32 sm:w-32">
-            <Image
-              src={
-                user?.profileImageUrl ||
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-              }
-              onError={(e) =>
-                (e.currentTarget.src =
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-              }
-              alt={user?.name || 'User Avatar'}
-              fill
-              className="object-cover"
-              unoptimized
+          <Avatar className="h-24 w-24 sm:h-32 sm:w-32">
+            <AvatarImage
+              src={user?.profileImageUrl ?? undefined}
+              alt={`${user?.firstName} ${user?.lastName}`}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src =
+                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg';
+              }}
             />
-          </div>
+            <AvatarFallback
+              className={`${gradient} flex items-center justify-center text-2xl font-semibold text-white`}
+            >
+              {initials || '?'}
+            </AvatarFallback>
+          </Avatar>
 
           <div className="mt-4 text-center sm:mt-6 lg:text-left">
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
@@ -165,14 +173,14 @@ const UserProfileDashboard: React.FC = () => {
             <div className="mt-3 flex items-center justify-center space-x-3 lg:justify-start">
               <button
                 onClick={() => setActiveTab('Following')}
-                className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:text-black"
+                className="text-sm font-medium text-gray-700 transition-colors hover:text-black"
               >
                 {user?.following} Following
               </button>
 
               <button
                 onClick={() => setActiveTab('Followers')}
-                className="border-gray-300 text-sm font-medium text-gray-700 transition-colors hover:text-black"
+                className="text-sm font-medium text-gray-700 transition-colors hover:text-black"
               >
                 {user?.followers} Followers
               </button>

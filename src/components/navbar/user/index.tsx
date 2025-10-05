@@ -6,8 +6,8 @@ import { env } from '@/lib/config/env';
 import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { cn } from '@/lib/utils';
-import { useEffect, useMemo, useState } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useEffect, useState, useMemo } from 'react';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 const User: React.FC = () => {
@@ -19,17 +19,17 @@ const User: React.FC = () => {
     setMounted(true);
   }, []);
 
-  // Prepare safe fallbacks
-  const fullName = `${user?.firstName ?? ''} ${user?.lastName ?? ''}`.trim();
+  // 🧿 Compute initials and gradient color for fallback
   const initials =
     `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase();
-
-  const gradientClass = useMemo(() => {
-    const id = user?.id ?? fullName.length; // fallback key
-    return gradientSchemes[id % gradientSchemes.length];
-  }, [user?.id, fullName]);
-
-  // Avoid hydration mismatch
+  const gradient = useMemo(() => {
+    const index =
+      ((user?.firstName?.charCodeAt(0) ?? 0) +
+        (user?.lastName?.charCodeAt(0) ?? 0)) %
+      gradientSchemes.length;
+    return gradientSchemes[index];
+  }, [user]);
+  // Prevent hydration mismatch
   if (!mounted) return null;
 
   if (!user) {
@@ -60,22 +60,24 @@ const User: React.FC = () => {
               user.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
-            <Avatar className="size-full rounded-full">
+            <Avatar className="size-full">
               <AvatarImage
                 src={
                   !imgError && user.displayImageLink
                     ? user.displayImageLink
                     : undefined
                 }
-                alt={fullName}
+                alt={`${user.firstName} ${user.lastName}`}
                 onError={() => setImgError(true)}
                 className={imgError || !user.displayImageLink ? 'hidden' : ''}
               />
               <AvatarFallback
-                className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                className={cn(
+                  'flex items-center justify-center text-lg font-semibold text-white',
+                  gradient
+                )}
               >
-                <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-                <span className="relative z-10 text-sm">{initials || 'U'}</span>
+                {initials || '?'}
               </AvatarFallback>
             </Avatar>
 
@@ -93,8 +95,8 @@ const User: React.FC = () => {
         </div>
 
         {/* User name */}
-        <p className="mt-1 text-center text-heading-2-medium text-primary-600">
-          {fullName}
+        <p className="mt-2 text-center text-heading-2-medium text-primary-600">
+          {user.firstName + ' ' + user.lastName}
         </p>
       </div>
     </Link>

@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useMemo } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 import { gradientSchemes } from '@/lib/utils/gradientSchemes';
+import { useMemo } from 'react';
 
 type Props = {
   firstName: string;
@@ -12,7 +13,6 @@ type Props = {
   message: string;
   time: string;
   postImage?: string;
-  id?: number; // optional to vary gradient based on user id
 };
 
 export default function LikesCommentsCard({
@@ -22,50 +22,48 @@ export default function LikesCommentsCard({
   message,
   time,
   postImage,
-  id = 0,
 }: Props) {
   const fullName = `${firstName} ${lastName}`.trim();
   const initials =
-    `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase() || 'U';
-  const [imgError, setImgError] = useState(false);
+    `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`.toUpperCase();
 
-  // Generate gradient based on id (to make each user have a unique tone)
-  const gradientClass = useMemo(
-    () => gradientSchemes[id % gradientSchemes.length],
-    [id]
-  );
+  const gradient = useMemo(() => {
+    const index =
+      ((firstName?.charCodeAt(0) ?? 0) + (lastName?.charCodeAt(0) ?? 0)) %
+      gradientSchemes.length;
+    return gradientSchemes[index];
+  }, [firstName, lastName]);
 
   return (
-    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow transition hover:shadow-md">
+    <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
       <div className="flex items-center gap-3">
-        {/* Profile Image or Fallback */}
         <Avatar className="h-10 w-10">
-          <AvatarImage
-            src={!imgError && image ? image : undefined}
-            alt={fullName}
-            onError={() => setImgError(true)}
-            className={imgError || !image ? 'hidden' : ''}
-          />
+          {image ? (
+            <AvatarImage
+              src={image}
+              alt={fullName || 'User'}
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+            />
+          ) : null}
           <AvatarFallback
-            className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+            className={cn(
+              'flex items-center justify-center text-sm font-semibold text-white',
+              gradient
+            )}
           >
-            {/* Shine animation overlay */}
-            <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-            <span className="relative z-10 text-sm">{initials}</span>
+            {initials || 'U'}
           </AvatarFallback>
         </Avatar>
 
-        {/* Message Section */}
         <div className="text-sm">
-          <p className="font-semibold text-gray-800">
+          <p className="font-semibold">
             {fullName || 'Unknown'}{' '}
-            <span className="font-medium text-gray-700">{message}</span>{' '}
-            <span className="text-xs text-gray-500">{time}</span>
+            <span className="font-medium text-gray-800">{message}</span>{' '}
+            <span className="font-medium text-gray-500">{time}</span>
           </p>
         </div>
       </div>
 
-      {/* Post Thumbnail (if available) */}
       {postImage && !postImage.includes('Default_pfp.svg') && (
         <div className="h-10 w-10 overflow-hidden rounded-md">
           <Image

@@ -1,17 +1,32 @@
 'use client';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import ProfileSidebar from '../sidebar/profileSidebar';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePathname } from 'next/navigation'; // ⬅️ import this
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
+import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 export default function Profile() {
   const { profile } = useUserProfile();
-  const pathname = usePathname(); // ⬅️ get current route
+  const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const data = profile?.data;
+  const initials =
+    `${data?.firstName?.[0] ?? ''}${data?.lastName?.[0] ?? ''}`.toUpperCase();
+
+  const gradient = useMemo(() => {
+    const index =
+      ((data?.id ?? data?.firstName?.charCodeAt(0) ?? 0) +
+        (data?.lastName?.charCodeAt(0) ?? 0)) %
+      gradientSchemes.length;
+    return gradientSchemes[index];
+  }, [data]);
+
   if (profile.isLoading) {
     return (
       <div className="box-shadow mt-6 rounded-xl bg-white p-4 text-center">
@@ -51,8 +66,6 @@ export default function Profile() {
     );
   }
 
-  const data = profile.data;
-
   return (
     <div className="box-shadow relative mt-6 rounded-xl bg-white p-4 text-center">
       {/* Menu Button */}
@@ -68,21 +81,22 @@ export default function Profile() {
 
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
-          <Image
-            src={
-              data?.profileImageUrl ||
-              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-            }
-            onError={(e) =>
-              (e.currentTarget.src =
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-            }
-            alt="userProfile"
-            width={96}
-            height={96}
-            className="h-24 w-24 rounded-full object-cover"
-            unoptimized
-          />
+          <Avatar className="h-24 w-24">
+            <AvatarImage
+              src={data?.profileImageUrl || undefined}
+              alt="userProfile"
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+            />
+            <AvatarFallback
+              className={cn(
+                'flex items-center justify-center text-2xl font-semibold text-white',
+                'rounded-full',
+                gradient
+              )}
+            >
+              {initials || 'U'}
+            </AvatarFallback>
+          </Avatar>
         </div>
         <h2 className="text-lg font-semibold">
           {data?.firstName} {data?.lastName}

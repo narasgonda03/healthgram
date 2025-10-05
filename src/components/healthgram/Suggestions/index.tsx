@@ -1,13 +1,13 @@
 'use client';
-
 import React, { useState } from 'react';
-import { Input } from '../../ui/input';
+import { Input } from '@/components/ui/input';
 import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommendation.action';
 import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 import { gradientSchemes } from '@/lib/utils/gradientSchemes';
 
 export default function SuggestionsList() {
@@ -49,12 +49,18 @@ export default function SuggestionsList() {
   }
 
   const users: UserRecommendation[] = recommendations.data?.data ?? [];
-
   const filteredUsers = users.filter((user) =>
     `${user.firstName} ${user.lastName}`
       .toLowerCase()
       .includes(search.toLowerCase())
   );
+
+  const getGradient = (firstName: string, lastName: string) => {
+    const index =
+      ((firstName?.charCodeAt(0) ?? 0) + (lastName?.charCodeAt(0) ?? 0)) %
+      gradientSchemes.length;
+    return gradientSchemes[index];
+  };
 
   return (
     <div className="box-shadow mt-6 rounded-xl bg-white p-4">
@@ -72,12 +78,10 @@ export default function SuggestionsList() {
         {filteredUsers.length === 0 ? (
           <p className="text-center text-sm text-gray-500">No users found</p>
         ) : (
-          filteredUsers.map((user, index) => {
-            const fullName = `${user.firstName} ${user.lastName}`.trim();
+          filteredUsers.map((user) => {
             const initials =
-              `${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase();
-            const gradientClass =
-              gradientSchemes[index % gradientSchemes.length];
+              `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase();
+            const gradient = getGradient(user.firstName, user.lastName);
 
             return (
               <div
@@ -86,25 +90,29 @@ export default function SuggestionsList() {
               >
                 <div className="flex items-center gap-2">
                   <Avatar className="h-[50px] w-[50px]">
-                    <AvatarImage
-                      src={user.profileImageLink || undefined}
-                      alt={fullName}
-                      onError={(e) => (e.currentTarget.style.display = 'none')}
-                    />
+                    {user.profileImageLink ? (
+                      <AvatarImage
+                        src={user.profileImageLink}
+                        alt={`${user.firstName} ${user.lastName}`}
+                        onError={(e) =>
+                          (e.currentTarget.style.display = 'none')
+                        }
+                      />
+                    ) : null}
                     <AvatarFallback
-                      className={`${gradientClass} relative overflow-hidden font-semibold text-white`}
+                      className={cn(
+                        'flex items-center justify-center text-sm font-semibold text-white',
+                        gradient
+                      )}
                     >
-                      <div className="animate-shine absolute inset-0 translate-x-[-100%] -skew-x-12 transform bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-                      <span className="relative z-10 text-base">
-                        {initials || 'U'}
-                      </span>
+                      {initials || 'U'}
                     </AvatarFallback>
                   </Avatar>
 
                   <div>
                     <Link href={`/healthgram/profile/${user.userId}`}>
                       <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
-                        {fullName}
+                        {user.firstName} {user.lastName}
                       </p>
                     </Link>
                     <p className="text-xs text-gray-500">
@@ -115,7 +123,7 @@ export default function SuggestionsList() {
 
                 <button
                   onClick={() => followUser({ friendId: user.userId })}
-                  className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white transition hover:bg-[#2d1fb4]"
+                  className="text-xm rounded-3xl bg-[#3E2ED1] px-8 py-1 text-white"
                 >
                   Follow
                 </button>
