@@ -30,7 +30,7 @@ const Navbar: React.FC = () => {
           <Link href={homeUrl}>Home</Link>
           {/* <Link href={'/service-coming-soon'}>Healthgram</Link> */}
           <Link href={healthEventsUrl}>Health Events</Link>
-          <Link href={homeUrl}>Services</Link>
+          <Link href={homeUrl}>HealthGram</Link>
         </div>
         <div className="hidden desktop:block">
           <User />
