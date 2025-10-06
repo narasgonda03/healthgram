@@ -5,6 +5,7 @@ import { useActivityFeed } from '@/hooks/activity/useActivityFeed';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useRef, useEffect } from 'react';
+//import { pagination } from '@/components/healthgram/mainContent/skeleton'
 
 export default function MainContentAndCards() {
   const {
@@ -126,10 +127,7 @@ export default function MainContentAndCards() {
           <div>No activities found.</div>
         )}
 
-        {isFetchingNextPage &&
-          [...Array(2)].map((_, i) => (
-            <Skeleton key={i} className="h-[135px] w-full rounded-lg" />
-          ))}
+        <Skeleton />
 
         {/* Invisible div to trigger fetching next page */}
         <div ref={loaderRef} className="h-1" />
