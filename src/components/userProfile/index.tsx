@@ -21,9 +21,9 @@ const UserProfilePage: React.FC = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const today = new Date();
-  const last28Days = Array.from({ length: 28 }, (_, i) => {
+  const last30Days = Array.from({ length: 30 }, (_, i) => {
     const date = new Date();
-    date.setDate(today.getDate() - (27 - i));
+    date.setDate(today.getDate() - (29 - i));
     return date;
   });
 
@@ -65,7 +65,7 @@ const UserProfilePage: React.FC = () => {
                 ))}
               </div>
               <div className="mt-2 grid grid-cols-7 gap-4">
-                {Array.from({ length: 28 }).map((_, i) => (
+                {Array.from({ length: 30 }).map((_, i) => (
                   <Skeleton key={i} className="h-3 w-3 rounded-full" />
                 ))}
               </div>
@@ -187,8 +187,11 @@ const UserProfilePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right section with 28-day activity dots */}
-        <div className="flex items-end justify-center lg:justify-end">
+        {/* Right section with 30-day activity dots */}
+        <div className="flex flex-col items-center justify-center lg:items-end lg:justify-end">
+          <h3 className="mb-2 text-sm font-semibold text-gray-600 sm:text-base md:text-lg">
+            Activity (Last {last30Days.length} Days)
+          </h3>
           <div className="h-auto max-w-md text-center font-sans">
             <div className="grid grid-cols-7 gap-2 text-xs font-medium text-black sm:gap-4 sm:text-sm md:text-base">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
@@ -196,17 +199,17 @@ const UserProfilePage: React.FC = () => {
               ))}
             </div>
             <div className="mt-2 grid grid-cols-7 gap-2 sm:gap-4 md:gap-6">
-              {Array.from({ length: (last28Days[0].getDay() + 6) % 7 }).map(
+              {Array.from({ length: (last30Days[0].getDay() + 6) % 7 }).map(
                 (_, i) => (
                   <div key={`empty-${i}`} />
                 )
               )}
 
-              {last28Days.map((date, i) => {
+              {last30Days.map((date, i) => {
                 const dateKey = date.toDateString();
                 const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
-                const showDate = isHovered || (!hoveredIndex && i === 27);
+                const showDate = isHovered || (!hoveredIndex && i === 29);
 
                 return (
                   <div
@@ -233,6 +236,16 @@ const UserProfilePage: React.FC = () => {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-3 flex items-center justify-center gap-4 text-xs text-gray-600 sm:text-sm">
+              <div className="flex items-center gap-1">
+                <span className="font-semibold text-green-500">●</span>
+                <span>Activity posted</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="font-semibold text-black">●</span>
+                <span>Current date</span>
+              </div>
             </div>
           </div>
         </div>
