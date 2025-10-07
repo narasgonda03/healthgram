@@ -55,14 +55,22 @@ export default function SuggestionsList() {
       u.mutualFriendsCount,
     ])
   );
-
   const users: UserRecommendation[] =
     search.trim().length > 0
-      ? (searchResults.data?.data?.map((user: any) => ({
-          ...user,
-          mutualFriendsCount:
-            recommendationMap.get(user.userId) ?? user.mutualFriendsCount ?? 0,
-        })) ?? [])
+      ? (searchResults.data?.data?.map((user: any) => {
+          const fromRecommendations = recommendationMap.get(user.userId);
+          const mutualCount =
+            user.mutualFriends !== undefined
+              ? user.mutualFriends
+              : fromRecommendations !== undefined
+                ? fromRecommendations
+                : 0;
+
+          return {
+            ...user,
+            mutualFriendsCount: mutualCount,
+          };
+        }) ?? [])
       : (recommendations.data?.data?.map((user: any) => ({
           ...user,
           mutualFriendsCount: user.mutualFriendsCount ?? 0,
@@ -86,7 +94,7 @@ export default function SuggestionsList() {
         ) : (
           users.map((user) => (
             <div
-              key={user.userId}
+              key={user.userId || user.username}
               className="mb-[10px] flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
