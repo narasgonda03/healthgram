@@ -2,6 +2,7 @@ import { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { AxiosConfig } from '../config/axios';
 
 export interface UserRecommendation {
+  username: number;
   userId: number;
   firstName: string;
   lastName: string;
