@@ -11,14 +11,8 @@ interface OverviewProps {
 }
 
 export default function Overview({ user, activitiesQuery }: OverviewProps) {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-    isError,
-  } = activitiesQuery;
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isError } =
+    activitiesQuery;
 
   const allActivities =
     data?.pages.flatMap((page: any) => page.activities) || [];
@@ -35,10 +29,6 @@ export default function Overview({ user, activitiesQuery }: OverviewProps) {
   const handleShowLess = () => {
     setVisibleCount((prev) => Math.max(5, prev - 5));
   };
-
-  if (isLoading) {
-    return <div className="py-4 text-center">Loading activities...</div>;
-  }
 
   if (isError) {
     return (

@@ -50,7 +50,6 @@ export default function MainContentAndCards() {
             </div>
           )}
 
-          {isLoading && <div>Loading...</div>}
           {isError && <div>Error loading activities.</div>}
           {activities.length > 0 ? (
             activities.map((activity: any) => {
