@@ -90,6 +90,7 @@ export default function Overview({
                 Likes={activity.likeCount}
                 isLike={activity.isLike}
                 updatedAt={activity.updatedAt}
+                createdAt={activity.createdAt}
                 isOwnActivity={true}
                 comment={{
                   name: user.firstName,

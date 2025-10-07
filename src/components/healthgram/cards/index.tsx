@@ -117,7 +117,7 @@ export const ActivityCard = ({
   Likes,
   isLike,
   activityMap,
-  updatedAt,
+  // updatedAt,
   createdAt,
   isOwnActivity = false,
   onActivityDeleted,
@@ -287,17 +287,17 @@ export const ActivityCard = ({
 
   // Check if activity can be edited (within 24 hours)
   const canEditActivity = useMemo(() => {
-    if (!isOwnActivity || !updatedAt) {
+    if (!isOwnActivity || !createdAt) {
       console.log(
-        `Activity ${id}: Cannot edit - not own activity or no updatedAt`
+        `Activity ${id}: Cannot edit - not own activity or no createdAt`
       );
       return false;
     }
 
-    const editable = isActivityEditable(updatedAt);
+    const editable = isActivityEditable(createdAt);
     console.log(`Activity ${id}: Editability result:`, editable);
     return editable;
-  }, [isOwnActivity, updatedAt, id]);
+  }, [isOwnActivity, createdAt, id]);
 
   // Check if activity can be deleted (always true for own activities)
   const canDeleteActivity = useMemo(() => {

@@ -95,6 +95,7 @@ export default function Overview({
                 description={activity.description}
                 Likes={activity.likeCount}
                 isLike={activity.isLike}
+                createdAt={activity.createdAt}
                 comment={{
                   name: user.firstName,
                   avatar: user.profileImageUrl || '/Assets/user.jpg',
