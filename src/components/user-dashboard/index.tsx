@@ -80,6 +80,7 @@ const UserProfileDashboard: React.FC = () => {
           <div className="flex space-x-6 text-lg font-semibold">
             <span className="text-blue-600">Overview</span>
             <span className="text-gray-500">Following</span>
+            <span className="text-gray-500">Followers</span>
           </div>
         </div>
         <div className="mt-6 flex flex-col gap-6 lg:flex-row">

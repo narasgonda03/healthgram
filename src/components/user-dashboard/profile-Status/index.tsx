@@ -47,7 +47,6 @@ const ProfileStats = () => {
         <div className="flex items-center gap-6">
           {/* <Image src="/user1.png" alt="User 1" width={40} height={40} /> */}
           <div className="w-fit">
-            {isLoading && <div>Loading stats...</div>}
             {error && <div className="text-red-500">Failed to load stats.</div>}
             {!isLoading && !error && stats && (
               <div className="flex items-center justify-center">

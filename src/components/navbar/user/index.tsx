@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/auth/auth.action';
 import { env } from '@/lib/config/env';
 import Link from 'next/link';
-import Cookies from 'js-cookie';
+
 import { cn } from '@/lib/utils';
 import { useEffect, useState, useMemo } from 'react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -33,19 +33,12 @@ const User: React.FC = () => {
   if (!mounted) return null;
 
   if (!user) {
-    const domain =
-      env.NEXT_PUBLIC_NODE_ENV === 'production' ? 'waitnjoy.com' : '';
-
-    Cookies.remove('access_token', { path: '/', domain });
-    Cookies.remove('refresh_token', { path: '/', domain });
-
     return (
       <Link href="/">
         <Button>Login</Button>
       </Link>
     );
   }
-
   const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
   const accountUrl = `${mainAppUrl}/account`;
 

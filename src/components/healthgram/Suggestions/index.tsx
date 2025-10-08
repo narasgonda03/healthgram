@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { useUserRecommendations } from '@/hooks/userRecommendation/userRecommendation.action';
+import { useUserSearch } from '@/hooks/userRecommendation/userSearch.action';
 import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -14,6 +15,8 @@ export default function SuggestionsList() {
   const [search, setSearch] = useState<string>('');
   const { recommendations } = useUserRecommendations({ page: 1 });
   const { mutate: followUser } = useAddFollower();
+
+  const { searchResults } = useUserSearch(search, { page: 1 });
 
   if (recommendations.isLoading) {
     return (
@@ -48,12 +51,32 @@ export default function SuggestionsList() {
     );
   }
 
-  const users: UserRecommendation[] = recommendations.data?.data ?? [];
-  const filteredUsers = users.filter((user) =>
-    `${user.firstName} ${user.lastName}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  const recommendationMap = new Map(
+    (recommendations.data?.data ?? []).map((u) => [
+      u.userId,
+      u.mutualFriendsCount,
+    ])
   );
+  const users: UserRecommendation[] =
+    search.trim().length > 0
+      ? (searchResults.data?.data?.map((user: any) => {
+          const fromRecommendations = recommendationMap.get(user.userId);
+          const mutualCount =
+            user.mutualFriends !== undefined
+              ? user.mutualFriends
+              : fromRecommendations !== undefined
+                ? fromRecommendations
+                : 0;
+
+          return {
+            ...user,
+            mutualFriendsCount: mutualCount,
+          };
+        }) ?? [])
+      : (recommendations.data?.data?.map((user: any) => ({
+          ...user,
+          mutualFriendsCount: user.mutualFriendsCount ?? 0,
+        })) ?? []);
 
   const getGradient = (firstName: string, lastName: string) => {
     const index =
@@ -75,10 +98,10 @@ export default function SuggestionsList() {
       <h3 className="mb-2 text-lg font-semibold text-black">Suggestions</h3>
 
       <div className="max-h-72 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-gray-100 scrollbar-thumb-gray-400">
-        {filteredUsers.length === 0 ? (
+        {users.length === 0 ? (
           <p className="text-center text-sm text-gray-500">No users found</p>
         ) : (
-          filteredUsers.map((user) => {
+          users.map((user) => {
             const initials =
               `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase();
             const gradient = getGradient(user.firstName, user.lastName);
@@ -115,6 +138,7 @@ export default function SuggestionsList() {
                         {user.firstName} {user.lastName}
                       </p>
                     </Link>
+
                     <p className="text-xs text-gray-500">
                       {user.mutualFriendsCount} mutual friends
                     </p>
