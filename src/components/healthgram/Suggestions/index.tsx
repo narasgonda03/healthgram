@@ -26,7 +26,7 @@ export default function SuggestionsList() {
           {[...Array(4)].map((_, i) => (
             <div key={i} className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Skeleton className="h-[50px] w-[50px] rounded-full" />
+                <Skeleton className="h-12 w-12 rounded-full" />
                 <div className="space-y-2">
                   <Skeleton className="h-4 w-32" />
                   <Skeleton className="h-3 w-24" />
@@ -89,7 +89,7 @@ export default function SuggestionsList() {
                 className="mb-[10px] flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className="h-[50px] w-[50px]">
+                  <Avatar className="h-12 w-12">
                     {user.profileImageLink ? (
                       <AvatarImage
                         src={user.profileImageLink}
