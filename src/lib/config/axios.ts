@@ -60,7 +60,7 @@ export class AxiosConfig {
         const token = getToken();
         if (token) {
           // ✅ Use Bearer format
-          config.headers.Authorization = `Bearer ${token}`;
+          config.headers.Authorization = token;
         }
         if (onRequest) onRequest(config);
         return config;
@@ -163,7 +163,7 @@ export class AxiosConfigApi {
         const token = getToken();
         if (token) {
           // ✅ Use Bearer format
-          config.headers.Authorization = `Bearer ${token}`;
+          config.headers.Authorization = token;
         }
         if (onRequest) onRequest(config);
         return config;
