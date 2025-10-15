@@ -23,4 +23,4 @@ jobs:
             git pull origin dev
             /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm install
             /home/ubuntu/.nvm/versions/node/v20.18.1/bin/pnpm build
-            pm2 restart 6
+            pm2 restart healthgram
