@@ -21,6 +21,9 @@ export default function Overview({
   const { fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } =
     activitiesQuery;
 
+  // const allActivities =
+  //   data?.pages.flatMap((page: any) => page.activities) || [];
+
   const [visibleCount, setVisibleCount] = useState(5);
 
   const handleLoadMore = () => {
