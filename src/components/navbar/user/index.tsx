@@ -1,10 +1,8 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/auth/auth.action';
 import { env } from '@/lib/config/env';
 import Link from 'next/link';
-
 import { cn } from '@/lib/utils';
 import { useEffect, useState, useMemo } from 'react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -15,9 +13,7 @@ const User: React.FC = () => {
   const [mounted, setMounted] = useState(false);
   const [imgError, setImgError] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  useEffect(() => setMounted(true), []);
 
   // 🧿 Compute initials and gradient color for fallback
   const initials =
@@ -32,15 +28,18 @@ const User: React.FC = () => {
   // Prevent hydration mismatch
   if (!mounted) return null;
 
-  if (!user) {
-    return (
-      <Link href="/">
-        <Button>Login</Button>
-      </Link>
-    );
-  }
   const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
   const accountUrl = `${mainAppUrl}/account`;
+
+  if (!user) {
+    // optional skeleton
+    return (
+      <div className="flex flex-col items-center">
+        <div className="size-[50px] animate-pulse rounded-full bg-muted" />
+        <p className="mt-2 h-4 w-24 animate-pulse rounded bg-muted" />
+      </div>
+    );
+  }
 
   return (
     <Link href={accountUrl}>

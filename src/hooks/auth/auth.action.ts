@@ -1,70 +1,56 @@
-// hooks/useAuth.ts
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
 import { useLocalStorage } from 'usehooks-ts';
-import Cookies from 'js-cookie';
-import axios from 'axios';
 import { User, userSchema } from '@/lib/validators/auth';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.main.com';
+import { AuthService } from '@/lib/services/auth.service';
 
 export const useAuth = () => {
   const [user, setUser, removeUser] = useLocalStorage<User | null>(
     'user',
-    null
+    null,
+    {
+      initializeWithValue: true,
+      deserializer: (value) => {
+        if (!value) return null;
+        try {
+          const parsed = JSON.parse(value);
+          return userSchema.parse(parsed) as User;
+        } catch {
+          // If corrupted, clear by returning null
+          return null;
+        }
+      },
+      // serializer left default (JSON.stringify)
+    }
   );
-  const [loading, setLoading] = useState(true);
 
-  const fetchProfile = useCallback(async () => {
-    try {
-      const res = await axios.get(`${API_URL}/profile/`, {
-        withCredentials: true, // important for cookies
-      });
-
-      const parsedUser = userSchema.parse(res.data);
-      setUser(parsedUser);
-
-      // ✅ Save token in both localStorage + cookies (shared domain)
-      const access = res.data?.access || Cookies.get('access_token');
-      const refresh = res.data?.refresh || Cookies.get('refresh_token');
-
-      if (access)
-        Cookies.set('access_token', access, {
-          domain: '.waitnjoy.com',
-          path: '/',
-        });
-      if (refresh)
-        Cookies.set('refresh_token', refresh, {
-          domain: '.waitnjoy.com',
-          path: '/',
-        });
-    } catch (err: any) {
-      console.error('Fetch profile failed', err);
-
-      // ❌ On 401 → clear everything
-      if (err.response?.status === 401) {
-        Cookies.remove('access_token', { domain: '.waitnjoy.com', path: '/' });
-        Cookies.remove('refresh_token', { domain: '.waitnjoy.com', path: '/' });
-        removeUser();
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [setUser, removeUser]);
-
+  // Bootstrap from API when no user is in LS
   useEffect(() => {
-    // If no user in state, try fetching with token
-    if (!user) {
-      fetchProfile();
-    } else {
-      setLoading(false);
-    }
-  }, [user, fetchProfile]);
+    let cancelled = false;
 
-  const logout = useCallback(() => {
-    Cookies.remove('access_token', { domain: '.waitnjoy.com', path: '/' });
-    Cookies.remove('refresh_token', { domain: '.waitnjoy.com', path: '/' });
-    removeUser();
-  }, [removeUser]);
+    const loadProfile = async () => {
+      if (user) return;
+      try {
+        const data = await AuthService.getUserProfile();
+        const validated = userSchema.parse(data) as User;
+        if (!cancelled) setUser(validated);
+      } catch {
+        // optional: removeUser() to clear corrupt LS
+        // keep silently null on 401/403
+      }
+    };
 
-  return { user, setUser, removeUser, loading, fetchProfile, logout };
+    loadProfile();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, setUser]);
+
+  const refreshUser = useCallback(async () => {
+    const data = await AuthService.getUserProfile();
+    const validated = userSchema.parse(data) as User;
+    setUser(validated);
+    return validated;
+  }, [setUser]);
+
+  return { user, setUser, removeUser, refreshUser };
 };
