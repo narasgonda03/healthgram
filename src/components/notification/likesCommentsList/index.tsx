@@ -10,8 +10,8 @@ export default function LikesCommentsList() {
   const { data: likesData } = useActivityLikes();
 
   const notifications = [
-    ...(likesData?.data || []).map((like: any) => ({
-      id: `like-${like.id}`,
+    ...(likesData?.data || []).map((like: any, index: number) => ({
+      id: `like-${like.id || index}`,
       firstName: like.friendFirstName || 'Unknown',
       lastName: like.friendLastName || 'Unknown',
       message: 'liked your post',
@@ -20,11 +20,11 @@ export default function LikesCommentsList() {
       time: '1w',
     })),
 
-    ...(likesComments.data?.data || []).map((comment: any) => ({
-      id: `comment-${comment.commentId}`,
+    ...(likesComments.data?.data || []).map((comment: any, index: number) => ({
+      id: `comment-${comment.commentId || index}`,
       firstName: comment.friendFirstName || 'Unknown',
       lastName: comment.friendLastName || 'Unknown',
-      message: comment.description,
+      message: comment.description || 'commented on your post',
       image: comment.friendImageLink || '/user.svg',
       postImage: comment.activityImageLink || '/Default_pfp.svg',
       time: '1w',

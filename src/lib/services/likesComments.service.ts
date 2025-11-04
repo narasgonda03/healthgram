@@ -27,9 +27,7 @@ export class LikesCommentsService {
 
   static async getLikesComments() {
     try {
-      const response = await this.client.get(
-        'api/healthgram/comment-likes/list'
-      );
+      const response = await this.client.get('/api/healthgram/comments/list');
       return response.data;
     } catch (error) {
       console.error(error);
