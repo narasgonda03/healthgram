@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const User: React.FC = () => {
-  const { user } = useAuth();
+  const { data: user, isLoading } = useAuth().user;
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -18,7 +18,7 @@ const User: React.FC = () => {
   const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
   const accountUrl = `${mainAppUrl}/account`;
 
-  if (!user) {
+  if (!isLoading && !user) {
     // optional skeleton
     return (
       <div className="flex flex-col items-center">
@@ -35,23 +35,23 @@ const User: React.FC = () => {
           <div
             className={cn(
               'relative size-[50px] rounded-full border-4',
-              user.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
+              user?.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
             <Avatar className="size-full">
               <AvatarImage
                 src={
-                  user.displayImageLink ||
+                  user?.displayImageLink ||
                   'https://ik.imagekit.io/g8p2yoxuc/user.svg?updatedAt=1743447473379'
                 }
-                alt={user.firstName}
+                alt={user?.firstName}
               />
               <AvatarFallback>
-                {user.firstName?.split('')[0]}
-                {user.lastName?.split('')[0]}
+                {user?.firstName?.split('')[0]}
+                {user?.lastName?.split('')[0]}
               </AvatarFallback>
             </Avatar>
-            {user.isDoctorVerified && (
+            {user?.isDoctorVerified && (
               <div className="absolute bottom-1 right-1 z-10 translate-x-1/2 translate-y-1/2">
                 <img
                   src="https://ik.imagekit.io/g8p2yoxuc/verify.png?updatedAt=1750783407040"
@@ -63,7 +63,7 @@ const User: React.FC = () => {
           </div>
         </div>
         <p className="text-center text-heading-2-medium text-primary-600">
-          {user.firstName + ' ' + user.lastName}
+          {user?.firstName + ' ' + user?.lastName}
         </p>
       </div>
     </Link>
