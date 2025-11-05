@@ -34,7 +34,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 🧠 Optional: Cache the Next.js build cache (.next/cache)
       - name: Cache Next.js build cache
         uses: actions/cache@v4
         with:
@@ -43,39 +42,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-
 
-      - name: Debug environment
-        run: |
-          echo "NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}"
-          echo "NEXT_PUBLIC_PAYMENT_URL=${{ secrets.NEXT_PUBLIC_PAYMENT_URL }}"
-          echo "NEXT_PUBLIC_PDF_URL=${{ secrets.NEXT_PUBLIC_PDF_URL }}"
-          echo "NEXT_PUBLIC_NODE_ENV=${{ secrets.NEXT_PUBLIC_NODE_ENV }}"
-          echo "Runner OS: ${{ runner.os }}"
-          echo "Node version:"
-          node -v
-          echo "PNPM version:"
-          pnpm -v
-          echo "Current directory: $(pwd)"
-          ls -la
-
       - name: Build project
         run: pnpm build
 
-           # Step 7: Verify build output
-      - name: Verify build output
-        run: |
-          echo "Checking build output..."
-          echo "Current directory: $(pwd)"
-          echo "Contents of current directory:"
-          ls -la
-          echo "Searching for .next directory recursively:"
-          find . -type d -name ".next" || true
-
-      # Step 8: Upload .next build as an artifact
       - name: Upload .next build
         uses: actions/upload-artifact@v4
         with:
           name: next-build
           path: ${{ github.workspace }}/.next/cache
           if-no-files-found: error
-
-
