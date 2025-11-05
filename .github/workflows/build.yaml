@@ -1,4 +1,5 @@
 name: CI Build Check
+
 on:
   push:
   pull_request:
@@ -13,46 +14,69 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     strategy:
       matrix:
         node-version: [20]
 
     steps:
-      - uses: actions/checkout@v4
+      # Step 1: Checkout the repository
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      # Step 2: Set up pnpm
       - name: Install pnpm
         uses: pnpm/action-setup@v4
 
+      # Step 3: Set up Node.js and enable pnpm caching
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'pnpm'
 
+      # Step 4: Install dependencies
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 🧩 Cache Next.js build cache
-      - name: Restore Next.js build cache
-        uses: actions/cache@v4
-        with:
-          path: .next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-
-
+      # Step 5: Debug environment variables
       - name: Debug environment variables
         run: |
           echo "NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}"
           echo "NEXT_PUBLIC_PAYMENT_URL=${{ secrets.NEXT_PUBLIC_PAYMENT_URL }}"
+          echo "NEXT_PUBLIC_PDF_URL=${{ secrets.NEXT_PUBLIC_PDF_URL }}"
+          echo "NEXT_PUBLIC_NODE_ENV=${{ secrets.NEXT_PUBLIC_NODE_ENV }}"
+          echo "Runner OS: ${{ runner.os }}"
+          echo "Node version:"
+          node -v
+          echo "PNPM version:"
+          pnpm -v
+          echo "Current directory: $(pwd)"
+          ls -la
 
+      # Step 6: Build the project
       - name: Build project
         run: pnpm build
 
-      # 🧱 Optionally store built output for other jobs or deploy steps
+      # Step 7: Verify build output
+      - name: Verify build output
+        run: |
+          echo "Checking build output..."
+          echo "Contents of current directory:"
+          ls -la
+          if [ -d ".next" ]; then
+            echo ".next directory found ✅"
+            ls -la .next
+          else
+            echo ".next directory NOT found ❌"
+            echo "Listing all files recursively for debugging:"
+            find . -type d | grep next || true
+          fi
+
+      # Step 8: Upload .next build as an artifact
       - name: Upload .next build
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: next-build
           path: .next
+          if-no-files-found: error
