@@ -7,9 +7,7 @@ import { useAddFollower } from '@/hooks/likesComments/follower.action';
 import { UserRecommendation } from '@/lib/services/userRecommendation.service';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { cn } from '@/lib/utils';
-import { gradientSchemes } from '@/lib/utils/gradientSchemes';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 export default function SuggestionsList() {
   const [search, setSearch] = useState<string>('');
@@ -78,13 +76,6 @@ export default function SuggestionsList() {
           mutualFriendsCount: user.mutualFriendsCount ?? 0,
         })) ?? []);
 
-  const getGradient = (firstName: string, lastName: string) => {
-    const index =
-      ((firstName?.charCodeAt(0) ?? 0) + (lastName?.charCodeAt(0) ?? 0)) %
-      gradientSchemes.length;
-    return gradientSchemes[index];
-  };
-
   return (
     <div className="box-shadow mt-6 rounded-xl bg-white p-4">
       <h3 className="mb-4 text-lg font-semibold text-black">Quick Search</h3>
@@ -102,39 +93,24 @@ export default function SuggestionsList() {
           <p className="text-center text-sm text-gray-500">No users found</p>
         ) : (
           users.map((user) => {
-            const initials =
-              `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase();
-            const gradient = getGradient(user.firstName, user.lastName);
-
             return (
               <div
                 key={user.userId}
                 className="mb-[10px] flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className="h-12 w-12">
-                    {user.profileImageLink ? (
-                      <AvatarImage
-                        src={user.profileImageLink}
-                        alt={`${user.firstName} ${user.lastName}`}
-                        onError={(e) =>
-                          (e.currentTarget.style.display = 'none')
-                        }
-                      />
-                    ) : null}
-                    <AvatarFallback
-                      className={cn(
-                        'flex items-center justify-center text-sm font-semibold text-white',
-                        gradient
-                      )}
-                    >
-                      {initials || 'U'}
-                    </AvatarFallback>
-                  </Avatar>
+                  <UserAvatar
+                    id={user.userId}
+                    firstName={user.firstName}
+                    lastName={user.lastName}
+                    image={user.profileImageLink}
+                    size="h-12 w-12"
+                    textSize="flex items-center justify-center text-sm font-semibold text-white"
+                  />
 
                   <div>
                     <Link href={`/healthgram/profile/${user.userId}`}>
-                      <p className="text-[14.9px] font-medium leading-[100%] tracking-normal text-gray-800">
+                      <p className="text-14 font-medium leading-[100%] tracking-normal text-gray-800">
                         {user.firstName} {user.lastName}
                       </p>
                     </Link>

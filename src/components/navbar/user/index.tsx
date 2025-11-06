@@ -4,27 +4,15 @@ import { useAuth } from '@/hooks/auth/auth.action';
 import { env } from '@/lib/config/env';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { useEffect, useState, useMemo } from 'react';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { gradientSchemes } from '@/lib/utils/gradientSchemes';
+import { useEffect, useState } from 'react';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 const User: React.FC = () => {
   const { user } = useAuth();
   const [mounted, setMounted] = useState(false);
-  const [imgError, setImgError] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  // 🧿 Compute initials and gradient color for fallback
-  const initials =
-    `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase();
-  const gradient = useMemo(() => {
-    const index =
-      ((user?.firstName?.charCodeAt(0) ?? 0) +
-        (user?.lastName?.charCodeAt(0) ?? 0)) %
-      gradientSchemes.length;
-    return gradientSchemes[index];
-  }, [user]);
   // Prevent hydration mismatch
   if (!mounted) return null;
 
@@ -52,26 +40,14 @@ const User: React.FC = () => {
               user.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
-            <Avatar className="size-full">
-              <AvatarImage
-                src={
-                  !imgError && user.displayImageLink
-                    ? user.displayImageLink
-                    : undefined
-                }
-                alt={`${user.firstName} ${user.lastName}`}
-                onError={() => setImgError(true)}
-                className={imgError || !user.displayImageLink ? 'hidden' : ''}
-              />
-              <AvatarFallback
-                className={cn(
-                  'flex items-center justify-center text-lg font-semibold text-white',
-                  gradient
-                )}
-              >
-                {initials || '?'}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              id={user.id}
+              firstName={user.firstName}
+              lastName={user.lastName}
+              image={user.displayImageLink}
+              size="size-full"
+              textSize="text-sm"
+            />
 
             {/* Verified badge */}
             {user.isDoctorVerified && (

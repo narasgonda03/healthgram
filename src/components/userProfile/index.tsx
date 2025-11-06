@@ -9,8 +9,7 @@ import {
 import ProfileStats from './profileStats';
 import ProfileFeaturesTab from './featuresTab';
 import { Skeleton } from '../ui/skeleton';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { gradientSchemes } from '@/lib/utils/gradientSchemes';
+import { UserAvatar } from '../ui/UserAvatar';
 
 const UserProfilePage: React.FC = () => {
   const params = useParams();
@@ -135,14 +134,6 @@ const UserProfilePage: React.FC = () => {
   }
 
   const user = profile.data?.data ?? profile.data;
-  const initials =
-    `${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase();
-  const gradient =
-    gradientSchemes[
-      ((user?.id ?? user?.firstName?.charCodeAt(0) ?? 0) +
-        (user?.lastName?.charCodeAt(0) ?? 0)) %
-        gradientSchemes.length
-    ];
 
   if (!user) {
     return <div className="mt-10 text-center text-gray-500">No user found</div>;
@@ -153,21 +144,14 @@ const UserProfilePage: React.FC = () => {
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
         {/* Left section with profile info */}
         <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
-          <Avatar className="h-24 w-24 sm:h-32 sm:w-32">
-            <AvatarImage
-              src={user?.profileImageUrl ?? undefined}
-              alt={`${user?.firstName} ${user?.lastName}`}
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src =
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg';
-              }}
-            />
-            <AvatarFallback
-              className={`${gradient} flex items-center justify-center text-2xl font-semibold text-white`}
-            >
-              {initials || '?'}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            id={user.id}
+            firstName={user.firstName}
+            lastName={user.lastName}
+            image={user.profileImageUrl}
+            size="h-24 w-24"
+            textSize="flex items-center justify-center text-2xl font-semibold text-white"
+          />
 
           <div className="mt-4 text-center sm:mt-6 lg:text-left">
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">

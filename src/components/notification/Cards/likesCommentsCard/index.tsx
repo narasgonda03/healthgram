@@ -1,12 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { cn } from '@/lib/utils';
-import { gradientSchemes } from '@/lib/utils/gradientSchemes';
-import { useMemo } from 'react';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 type Props = {
+  id: number;
   firstName: string;
   lastName: string;
   image?: string | null;
@@ -16,6 +14,7 @@ type Props = {
 };
 
 export default function LikesCommentsCard({
+  id,
   firstName,
   lastName,
   image,
@@ -24,36 +23,18 @@ export default function LikesCommentsCard({
   postImage,
 }: Props) {
   const fullName = `${firstName} ${lastName}`.trim();
-  const initials =
-    `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`.toUpperCase();
-
-  const gradient = useMemo(() => {
-    const index =
-      ((firstName?.charCodeAt(0) ?? 0) + (lastName?.charCodeAt(0) ?? 0)) %
-      gradientSchemes.length;
-    return gradientSchemes[index];
-  }, [firstName, lastName]);
 
   return (
     <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
       <div className="flex items-center gap-3">
-        <Avatar className="h-10 w-10">
-          {image ? (
-            <AvatarImage
-              src={image}
-              alt={fullName || 'User'}
-              onError={(e) => (e.currentTarget.style.display = 'none')}
-            />
-          ) : null}
-          <AvatarFallback
-            className={cn(
-              'flex items-center justify-center text-sm font-semibold text-white',
-              gradient
-            )}
-          >
-            {initials || 'U'}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar
+          id={id}
+          firstName={firstName}
+          lastName={lastName}
+          image={image}
+          size="h-10 w-10"
+          textSize="flex items-center justify-center text-sm font-semibold text-white"
+        />
 
         <div className="text-sm">
           <p className="font-semibold">

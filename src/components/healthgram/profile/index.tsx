@@ -1,14 +1,12 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import ProfileSidebar from '../sidebar/profileSidebar';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePathname } from 'next/navigation'; // ⬅️ import this
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { cn } from '@/lib/utils';
-import { gradientSchemes } from '@/lib/utils/gradientSchemes';
+import { usePathname } from 'next/navigation';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 export default function Profile() {
   const { profile } = useUserProfile();
@@ -16,16 +14,6 @@ export default function Profile() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const data = profile?.data;
-  const initials =
-    `${data?.firstName?.[0] ?? ''}${data?.lastName?.[0] ?? ''}`.toUpperCase();
-
-  const gradient = useMemo(() => {
-    const index =
-      ((data?.id ?? data?.firstName?.charCodeAt(0) ?? 0) +
-        (data?.lastName?.charCodeAt(0) ?? 0)) %
-      gradientSchemes.length;
-    return gradientSchemes[index];
-  }, [data]);
 
   if (profile.isLoading) {
     return (
@@ -81,22 +69,14 @@ export default function Profile() {
 
       <Link href="/user-dashboard">
         <div className="mb-4 flex justify-center">
-          <Avatar className="h-24 w-24">
-            <AvatarImage
-              src={data?.profileImageUrl || undefined}
-              alt="userProfile"
-              onError={(e) => (e.currentTarget.style.display = 'none')}
-            />
-            <AvatarFallback
-              className={cn(
-                'flex items-center justify-center text-2xl font-semibold text-white',
-                'rounded-full',
-                gradient
-              )}
-            >
-              {initials || 'U'}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            id={data.id}
+            firstName={data.firstName}
+            lastName={data.lastName}
+            image={data?.profileImageUrl}
+            size="h-24 w-24"
+            textSize="text-2xl"
+          />
         </div>
         <h2 className="text-lg font-semibold">
           {data?.firstName} {data?.lastName}
