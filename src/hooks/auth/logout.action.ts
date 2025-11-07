@@ -1,12 +1,10 @@
 import Cookies from 'js-cookie';
 import { useToast } from '../use-toast';
 import { env } from '@/lib/config/env';
-import { useAuth } from './auth.action';
 import { useRouter } from 'next/navigation';
 
 export const useLogout = () => {
   const { toast } = useToast();
-  const { removeUser } = useAuth();
   const router = useRouter();
 
   const logout = async () => {
@@ -18,7 +16,6 @@ export const useLogout = () => {
 
       Cookies.remove('access_token', { path: '/', domain });
       Cookies.remove('refresh_token', { path: '/', domain });
-      removeUser();
 
       // Show toast first
       toast({

@@ -81,7 +81,7 @@ export const userSchema = z.object({
   emailId: z.string().email(),
   mobileNumber: z.string(), // you can add regex for number validation if needed
   dob: z.string(), // if you want to validate date format strictly, use regex
-  gender: z.enum(['M', 'F', 'O']), // 'O' for others, if applicable
+  gender: z.enum(['M', 'F', 'O', '']), // 'O' for others, if applicable
   type: z.enum(['doctor', 'customer']), // assuming only these two roles
   isDoctorVerified: z.boolean().optional(),
   address: z.string().nullable(),
