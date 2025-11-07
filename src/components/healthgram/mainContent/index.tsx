@@ -5,7 +5,6 @@ import { useActivityFeed } from '@/hooks/activity/useActivityFeed';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useUserProfile } from '@/hooks/profile/userProfile.action';
 import { useRef, useEffect } from 'react';
-//import { pagination } from '@/components/healthgram/mainContent/skeleton'
 
 export default function MainContentAndCards() {
   const {
@@ -23,7 +22,7 @@ export default function MainContentAndCards() {
 
   const loaderRef = useRef<HTMLDivElement | null>(null);
 
-  // IntersectionObserver for smooth infinite scroll
+  // Infinite scroll using IntersectionObserver
   useEffect(() => {
     if (!hasNextPage || isFetchingNextPage) return;
 
@@ -35,7 +34,7 @@ export default function MainContentAndCards() {
       },
       {
         root: null,
-        rootMargin: '200px', // preload next page when 200px from bottom
+        rootMargin: '200px', // start loading next page earlier
         threshold: 0,
       }
     );
@@ -50,6 +49,7 @@ export default function MainContentAndCards() {
 
   if (error) console.error('Activity Feed Error:', error);
 
+  // Loading skeleton
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -65,12 +65,15 @@ export default function MainContentAndCards() {
                 <Skeleton className="h-3 w-20" />
               </div>
             </div>
+
             <Skeleton className="h-40 w-full rounded-lg" />
+
             <div className="flex justify-between gap-2">
               <Skeleton className="h-4 w-16" />
               <Skeleton className="h-4 w-16" />
               <Skeleton className="h-4 w-16" />
             </div>
+
             <div className="flex justify-start gap-4">
               <Skeleton className="h-4 w-12" />
               <Skeleton className="h-4 w-12" />
@@ -81,6 +84,7 @@ export default function MainContentAndCards() {
     );
   }
 
+  // Error state
   if (isError) return <div>Error loading activities.</div>;
 
   return (
@@ -128,9 +132,15 @@ export default function MainContentAndCards() {
           <div>No activities found.</div>
         )}
 
-        <Skeleton />
+        {/* Loader skeleton at the bottom */}
+        {isFetchingNextPage && (
+          <div className="space-y-3 rounded-xl border bg-white p-4 shadow-sm">
+            <Skeleton className="h-10 w-10 rounded-full" />
+            <Skeleton className="h-40 w-full rounded-lg" />
+          </div>
+        )}
 
-        {/* Invisible div to trigger fetching next page */}
+        {/* Invisible div to trigger next page load */}
         <div ref={loaderRef} className="h-1" />
       </div>
     </div>

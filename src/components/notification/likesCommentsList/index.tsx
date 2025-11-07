@@ -15,20 +15,20 @@ export default function LikesCommentsList() {
   // Combine both data sources
   const notifications = [
     ...(activityLikes.data || []).map((like: any, index: number) => ({
-      id: `like-${like.id || index}`,
+      id: like.id ?? index,
       firstName: like.friendFirstName || 'Unknown',
       lastName: like.friendLastName || 'Unknown',
       message: 'liked your post',
-      image: like.friendImageLink || '/user.svg',
+      image: like.friendImageLink,
       postImage: like.activityImageLink || '/Default_pfp.svg',
       time: '1w',
     })),
     ...(likesComments.data || []).map((comment: any, index: number) => ({
-      id: `comment-${comment.commentId || index}`,
+      id: comment.commentId ?? index,
       firstName: comment.friendFirstName || 'Unknown',
       lastName: comment.friendLastName || 'Unknown',
       message: comment.description || 'commented on your post',
-      image: comment.friendImageLink || '/user.svg',
+      image: comment.friendImageLink,
       postImage: comment.activityImageLink || '/Default_pfp.svg',
       time: '1w',
     })),
@@ -55,7 +55,7 @@ export default function LikesCommentsList() {
         {[...Array(4)].map((_, i) => (
           <div key={i} className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Skeleton className="h-[50px] w-[50px] rounded-full" />
+              <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-2">
                 <Skeleton className="h-4 w-32" />
                 <Skeleton className="h-3 w-24" />
@@ -83,6 +83,7 @@ export default function LikesCommentsList() {
           .map((item) => (
             <LikesCommentsCard
               key={item.id}
+              id={item.id}
               firstName={item.firstName}
               lastName={item.lastName}
               image={item.image}

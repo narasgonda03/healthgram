@@ -27,7 +27,7 @@ export default function FollowsList() {
         {[...Array(4)].map((_, i) => (
           <div key={i} className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Skeleton className="h-[50px] w-[50px] rounded-full" />
+              <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-2">
                 <Skeleton className="h-4 w-32" />
               </div>
@@ -52,7 +52,7 @@ export default function FollowsList() {
               id={follower.friendId}
               firstName={follower.friendFirstName || 'Unknown'}
               lastName={follower.friendLastName || 'Unknown'}
-              image={follower.friendImageLink || '/user.svg'}
+              image={follower.friendImageLink}
               isFollowing={follower.isFollowing ?? true}
             />
           ))

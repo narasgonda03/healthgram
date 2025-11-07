@@ -84,7 +84,7 @@ export default function Overview({
                 date={activity.date}
                 caloriesBurned={activity.caloriesBurned}
                 distance={activity.distance}
-                userAvatar={user.profileImageUrl || '/Assets/user.jpg'}
+                userAvatar={user.profileImageUrl}
                 activityMap={activity.imageLink ? [activity.imageLink] : []}
                 description={activity.description}
                 Likes={activity.likeCount}
@@ -94,7 +94,7 @@ export default function Overview({
                 isOwnActivity={true}
                 comment={{
                   name: user.firstName,
-                  avatar: user.profileImageUrl || '/Assets/user.jpg',
+                  avatar: user.profileImageUrl,
                   message: activity.description || '',
                   timeAgo: '',
                 }}

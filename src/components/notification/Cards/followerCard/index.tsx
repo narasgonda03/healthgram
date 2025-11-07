@@ -1,15 +1,16 @@
+'use client';
 import {
   useAddFollower,
   useDeleteFollower,
 } from '@/hooks/likesComments/follower.action';
-import Image from 'next/image';
 import { useState } from 'react';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 type Props = {
   id: number;
   firstName: string;
   lastName: string;
-  image: string;
+  image?: string | null;
   isFollowing: boolean;
 };
 
@@ -44,17 +45,20 @@ export default function FollowerCard({
   return (
     <div className="flex items-center justify-between rounded-lg bg-white p-3 shadow">
       <div className="flex items-center gap-3">
-        <Image
-          src={image}
-          alt={fullName}
-          width={40}
-          height={40}
-          className="h-10 w-10 rounded-full object-cover"
+        <UserAvatar
+          id={id}
+          firstName={firstName}
+          lastName={lastName}
+          image={image}
+          size="h-10 w-10"
+          textSize="text-sm"
         />
+
         <div className="text-sm">
-          <p className="font-semibold">{fullName || 'User'} </p>
+          <p className="font-semibold">{fullName || 'User'}</p>
         </div>
       </div>
+
       <button
         onClick={handleFollowToggle}
         className={`rounded-full px-4 py-1 text-sm text-white ${

@@ -5,7 +5,7 @@ import { env } from '@/lib/config/env';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useEffect, useState } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 const User: React.FC = () => {
   const { data: user, isLoading } = useAuth().user;
@@ -13,6 +13,7 @@ const User: React.FC = () => {
 
   useEffect(() => setMounted(true), []);
 
+  // Prevent hydration mismatch
   if (!mounted) return null;
 
   const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
@@ -32,25 +33,23 @@ const User: React.FC = () => {
     <Link href={accountUrl}>
       <div className="flex flex-col items-center">
         <div className="relative flex items-center justify-center">
+          {/* Avatar with doctor verification ring */}
           <div
             className={cn(
               'relative size-[50px] rounded-full border-4',
               user?.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
-            <Avatar className="size-full">
-              <AvatarImage
-                src={
-                  user?.displayImageLink ||
-                  'https://ik.imagekit.io/g8p2yoxuc/user.svg?updatedAt=1743447473379'
-                }
-                alt={user?.firstName}
-              />
-              <AvatarFallback>
-                {user?.firstName?.split('')[0]}
-                {user?.lastName?.split('')[0]}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              id={user?.id}
+              firstName={user?.firstName}
+              lastName={user?.lastName}
+              image={user?.displayImageLink}
+              size="size-full"
+              textSize="text-sm"
+            />
+
+            {/* Verified badge */}
             {user?.isDoctorVerified && (
               <div className="absolute bottom-1 right-1 z-10 translate-x-1/2 translate-y-1/2">
                 <img

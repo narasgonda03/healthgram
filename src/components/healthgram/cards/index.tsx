@@ -26,6 +26,7 @@ import { useDeleteComment } from '@/hooks/comments/useComments';
 import { isActivityEditable } from '@/lib/utils/activityUtils';
 import { useDeleteActivity } from '@/hooks/activity/useDeleteActivity';
 import { useRouter } from 'next/navigation';
+import { UserAvatar } from '@/components/ui/UserAvatar';
 
 type ActivityProps = {
   userName: string;
@@ -352,18 +353,15 @@ export const ActivityCard = ({
     <div className="box-shadow mt-2 w-full space-y-4 rounded-xl bg-white p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <img
-            src={
-              userAvatar ||
-              'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-            }
-            onError={(e) =>
-              (e.currentTarget.src =
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-            }
-            alt={userName}
-            className="h-[38px] w-[38px] rounded-full bg-cover"
+          <UserAvatar
+            id={userId}
+            firstName={userName.split(' ')[0]}
+            lastName={userName.split(' ')[1]}
+            image={userAvatar}
+            size="h-[38px] w-[38px]"
+            textSize="text-sm"
           />
+
           <div>
             <Link href={`/healthgram/profile/${userId}`}>
               <p className="cursor-pointer font-semibold hover:text-blue-500">
@@ -511,17 +509,13 @@ export const ActivityCard = ({
       {showComments && (
         <>
           <div className="mt-2 flex items-center gap-2">
-            <img
-              src={
-                data?.profileImageUrl ||
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-              }
-              onError={(e) =>
-                (e.currentTarget.src =
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-              }
-              alt={userName}
-              className="h-8 w-8 rounded-full"
+            <UserAvatar
+              id={profile?.data?.id}
+              firstName={profile?.data?.firstName}
+              lastName={profile?.data?.lastName}
+              image={profile?.data?.profileImageUrl}
+              size="h-8 w-8"
+              textSize="text-xs"
             />
             <input
               type="text"
@@ -546,17 +540,13 @@ export const ActivityCard = ({
         {!showComments ? (
           latestComment && (
             <div className="mb-2 flex space-x-3">
-              <img
-                src={
-                  latestComment.friendImageLink ||
-                  'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                }
-                onError={(e) =>
-                  (e.currentTarget.src =
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                }
-                alt="latest-comment"
-                className="h-8 w-8 rounded-full"
+              <UserAvatar
+                id={latestComment.friendId}
+                firstName={latestComment.friendFirstName}
+                lastName={latestComment.friendLastName}
+                image={latestComment.friendImageLink}
+                size="h-8 w-8"
+                textSize="text-xs"
               />
               <div className="w-full">
                 <div className="flex justify-between text-sm">
@@ -578,18 +568,15 @@ export const ActivityCard = ({
           <div className="max-h-60 space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300">
             {sortedComments.map((c: any) => (
               <div key={c.id} className="relative flex space-x-3">
-                <img
-                  src={
-                    c.friendImageLink ||
-                    'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-                  }
-                  onError={(e) =>
-                    (e.currentTarget.src =
-                      'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg')
-                  }
-                  alt={c.friendFirstName}
-                  className="h-8 w-8 rounded-full"
+                <UserAvatar
+                  id={c.friendId}
+                  firstName={c.friendFirstName}
+                  lastName={c.friendLastName}
+                  image={c.friendImageLink}
+                  size="h-8 w-8"
+                  textSize="text-xs"
                 />
+
                 <div className="w-full">
                   <div className="flex items-center justify-between text-sm">
                     <p className="font-medium hover:text-blue-500">

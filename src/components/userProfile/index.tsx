@@ -6,10 +6,10 @@ import {
   useViewProfile,
   useUserActivities,
 } from '@/hooks/profile/useViewProfile';
-import Image from 'next/image';
 import ProfileStats from './profileStats';
 import ProfileFeaturesTab from './featuresTab';
 import { Skeleton } from '../ui/skeleton';
+import { UserAvatar } from '../ui/UserAvatar';
 
 const UserProfilePage: React.FC = () => {
   const params = useParams();
@@ -21,9 +21,9 @@ const UserProfilePage: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const today = new Date();
-  const last28Days = Array.from({ length: 28 }, (_, i) => {
+  const last30Days = Array.from({ length: 30 }, (_, i) => {
     const date = new Date();
-    date.setDate(today.getDate() - (27 - i));
+    date.setDate(today.getDate() - (29 - i));
     return date;
   });
 
@@ -94,7 +94,7 @@ const UserProfilePage: React.FC = () => {
                 ))}
               </div>
               <div className="mt-2 grid grid-cols-7 gap-4">
-                {Array.from({ length: 28 }).map((_, i) => (
+                {Array.from({ length: 30 }).map((_, i) => (
                   <Skeleton key={i} className="h-3 w-3 rounded-full" />
                 ))}
               </div>
@@ -174,18 +174,14 @@ const UserProfilePage: React.FC = () => {
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
         {/* Left section with profile info */}
         <div className="flex flex-col items-center lg:w-1/3 lg:items-start">
-          <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-gray-200 sm:h-32 sm:w-32">
-            <Image
-              src={
-                user.profileImageUrl ||
-                'https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg'
-              }
-              alt={user.firstName || 'User Avatar'}
-              fill
-              className="object-cover"
-              unoptimized
-            />
-          </div>
+          <UserAvatar
+            id={user.id}
+            firstName={user.firstName}
+            lastName={user.lastName}
+            image={user.profileImageUrl}
+            size="h-24 w-24"
+            textSize="flex items-center justify-center text-2xl font-semibold text-white"
+          />
 
           <div className="mt-4 text-center sm:mt-6 lg:text-left">
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
@@ -205,8 +201,11 @@ const UserProfilePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right section with 28-day activity dots */}
-        <div className="flex items-end justify-center lg:justify-end">
+        {/* Right section with 30-day activity dots */}
+        <div className="flex flex-col items-center justify-center lg:items-end lg:justify-end">
+          <h3 className="mb-2 text-sm font-semibold text-gray-600 sm:text-base md:text-lg">
+            Activity (Last {last30Days.length} Days)
+          </h3>
           <div className="h-auto max-w-md text-center font-sans">
             <div className="grid grid-cols-7 gap-2 text-xs font-medium text-black sm:gap-4 sm:text-sm md:text-base">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
@@ -214,20 +213,20 @@ const UserProfilePage: React.FC = () => {
               ))}
             </div>
             <div className="mt-2 grid grid-cols-7 gap-2 sm:gap-4 md:gap-6">
-              {Array.from({ length: (last28Days[0].getDay() + 6) % 7 }).map(
+              {Array.from({ length: (last30Days[0].getDay() + 6) % 7 }).map(
                 (_, i) => (
                   <div key={`empty-${i}`} />
                 )
               )}
 
-              {last28Days.map((date, i) => {
+              {last30Days.map((date, i) => {
                 const dateKey = date.toDateString();
                 const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
                 const isSelected =
                   selectedDate && selectedDate.toDateString() === dateKey;
                 const showDate =
-                  isHovered || isSelected || (!hoveredIndex && i === 27);
+                  isHovered || isSelected || (!hoveredIndex && i === 29);
 
                 return (
                   <div
@@ -255,6 +254,16 @@ const UserProfilePage: React.FC = () => {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-3 flex items-center justify-center gap-4 text-xs text-gray-600 sm:text-sm">
+              <div className="flex items-center gap-1">
+                <span className="font-semibold text-green-500">●</span>
+                <span>Activity posted</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="font-semibold text-black">●</span>
+                <span>Current date</span>
+              </div>
             </div>
           </div>
         </div>
