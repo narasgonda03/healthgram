@@ -78,6 +78,7 @@ export default function MainContentAndCards() {
                   Likes={activity.likeCount}
                   isLike={activity.isLike}
                   updatedAt={activity.updatedAt} // Pass updatedAt
+                  createdAt={activity.createdAt}
                   isOwnActivity={isOwnActivity} // Determine if it's own activity
                   comment={{
                     name: activity.userFirstName,

@@ -19,11 +19,15 @@ const FeaturesTab = [
 interface ProfileFeaturesTabProps {
   user: any;
   activitiesQuery: UseInfiniteQueryResult<any, Error>;
+  filteredActivities: any[];
+  selectedDate: Date | null;
 }
 
 export default function ProfileFeaturesTab({
   user,
   activitiesQuery,
+  filteredActivities,
+  selectedDate,
 }: ProfileFeaturesTabProps) {
   const [activeTab, setActiveTab] = useState('Overview');
 
@@ -48,7 +52,12 @@ export default function ProfileFeaturesTab({
       </div>
       <div className="mt-4">
         {activeTab === 'Overview' && (
-          <Overview user={user} activitiesQuery={activitiesQuery} />
+          <Overview
+            user={user}
+            activitiesQuery={activitiesQuery}
+            filteredActivities={filteredActivities}
+            selectedDate={selectedDate}
+          />
         )}
         {/* {activeTab === 'Trophy case' && <TrophyCase user={user} />} */}
         {/* {activeTab === 'Following' && <Following user={user} />} */}
