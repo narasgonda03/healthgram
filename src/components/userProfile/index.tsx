@@ -18,6 +18,7 @@ const UserProfilePage: React.FC = () => {
   const { activitiesQuery, allActivities } = useUserActivities(userId);
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const today = new Date();
   const last28Days = Array.from({ length: 28 }, (_, i) => {
@@ -39,6 +40,35 @@ const UserProfilePage: React.FC = () => {
 
     return dates;
   }, [allActivities]);
+
+  const filteredActivities = useMemo(() => {
+    if (!selectedDate) return allActivities;
+
+    return allActivities.filter((activity: any) => {
+      const [datePart] = activity.updatedAt.split(' ');
+      const [day, month, year] = datePart.split('-').map(Number);
+      const activityDate = new Date(year, month - 1, day);
+
+      return activityDate.toDateString() === selectedDate.toDateString();
+    });
+  }, [allActivities, selectedDate]);
+
+  const handleDateClick = (date: Date) => {
+    const dateKey = date.toDateString();
+    const hasActivity = activityDates.has(dateKey);
+
+    if (hasActivity) {
+      if (selectedDate && selectedDate.toDateString() === dateKey) {
+        setSelectedDate(null);
+      } else {
+        setSelectedDate(date);
+      }
+    }
+  };
+
+  React.useEffect(() => {
+    return () => setSelectedDate(null);
+  }, [userId]);
 
   if (profile.isLoading) {
     return (
@@ -194,7 +224,10 @@ const UserProfilePage: React.FC = () => {
                 const dateKey = date.toDateString();
                 const hasActivity = activityDates.has(dateKey);
                 const isHovered = hoveredIndex === i;
-                const showDate = isHovered || (!hoveredIndex && i === 27);
+                const isSelected =
+                  selectedDate && selectedDate.toDateString() === dateKey;
+                const showDate =
+                  isHovered || isSelected || (!hoveredIndex && i === 27);
 
                 return (
                   <div
@@ -205,6 +238,7 @@ const UserProfilePage: React.FC = () => {
                       className="absolute inset-0 z-10 cursor-pointer"
                       onMouseEnter={() => setHoveredIndex(i)}
                       onMouseLeave={() => setHoveredIndex(null)}
+                      onClick={() => handleDateClick(date)}
                     />
 
                     <div
@@ -230,7 +264,12 @@ const UserProfilePage: React.FC = () => {
       <div className="mt-6 lg:mt-8">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="lg:w-2/3">
-            <ProfileFeaturesTab user={user} activitiesQuery={activitiesQuery} />
+            <ProfileFeaturesTab
+              user={user}
+              activitiesQuery={activitiesQuery}
+              filteredActivities={filteredActivities}
+              selectedDate={selectedDate}
+            />
           </div>
           <div className="lg:w-1/3">
             <ProfileStats user={user} />

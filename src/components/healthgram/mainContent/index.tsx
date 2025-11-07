@@ -104,6 +104,7 @@ export default function MainContentAndCards() {
                 steps={activity.steps}
                 locality={activity.locality}
                 state={activity.state}
+                createdAt={activity.createdAt}
                 date={activity.date}
                 caloriesBurned={activity.caloriesBurned}
                 distance={activity.distance}
