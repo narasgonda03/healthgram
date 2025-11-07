@@ -1,15 +1,36 @@
 import { LikesCommentsService } from '@/lib/services/likesComments.service';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 
 export const useLikesComments = () => {
-  const likesComments = useQuery({
+  const likesComments = useInfiniteQuery({
     queryKey: ['likesComments'],
-    queryFn: async () => {
-      const data = await LikesCommentsService.getLikesComments();
-      return data;
+    queryFn: async ({ pageParam = 1 }) => {
+      const response = await LikesCommentsService.getLikesComments(pageParam);
+      return response;
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (!lastPage.next) return null;
+
+      const params = new URLSearchParams(new URL(lastPage.next).search);
+      return Number(params.get('page'));
     },
   });
-  return { likesComments };
+
+  return {
+    likesComments: {
+      data: likesComments.data?.pages.flatMap((page) => page.data) || [],
+      fetchNextPage: likesComments.fetchNextPage,
+      hasNextPage: likesComments.hasNextPage,
+      isFetchingNextPage: likesComments.isFetchingNextPage,
+      isLoading: likesComments.isLoading,
+      error: likesComments.error,
+    },
+  };
 };
 
 export const useAddLikeComment = () => {

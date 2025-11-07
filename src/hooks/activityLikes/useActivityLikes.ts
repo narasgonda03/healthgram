@@ -1,11 +1,37 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from '@tanstack/react-query';
 import { ActivityService } from '@/lib/services/activityLikes.service';
 
 export const useActivityLikes = (params?: any) => {
-  return useQuery({
+  const activityLikes = useInfiniteQuery({
     queryKey: ['activity-likes-list', params],
-    queryFn: () => ActivityService.getActivityLikes(params),
+    queryFn: async ({ pageParam = 1 }) => {
+      const response = await ActivityService.getActivityLikes(pageParam);
+      return response;
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (!lastPage.next) return null;
+
+      const params = new URLSearchParams(new URL(lastPage.next).search);
+      return Number(params.get('page'));
+    },
   });
+
+  return {
+    activityLikes: {
+      data: activityLikes.data?.pages.flatMap((page) => page.data) || [],
+      fetchNextPage: activityLikes.fetchNextPage,
+      hasNextPage: activityLikes.hasNextPage,
+      isFetchingNextPage: activityLikes.isFetchingNextPage,
+      isLoading: activityLikes.isLoading,
+      error: activityLikes.error,
+    },
+  };
 };
 
 export const useAddActivityLike = () => {

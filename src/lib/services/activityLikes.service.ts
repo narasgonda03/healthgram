@@ -25,10 +25,10 @@ export class ActivityService {
     onError: ActivityService.handleError,
   }).get();
 
-  static async getActivityLikes(params?: any) {
+  static async getActivityLikes(page: number = 1) {
     const response = await this.client.get(
       'api/healthgram/activity-likes/list',
-      { params }
+      { params: { page } }
     );
     return response.data;
   }
