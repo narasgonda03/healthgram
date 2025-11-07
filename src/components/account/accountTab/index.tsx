@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLogout } from '@/hooks/auth/logout.action';
 
 const AccountTabs = () => {
-  const { user } = useAuth();
+  const { data: user } = useAuth().user;
   const { logout } = useLogout();
 
   const handleLogout = () => {
@@ -15,7 +15,7 @@ const AccountTabs = () => {
   return (
     <>
       <div className="grid grid-cols-4 gap-2">
-        {user?.type === 'customer' && (
+        {user && user?.type === 'customer' && (
           <Link href="user-dashboard">
             <div className="box-shadow flex h-full flex-col items-center gap-1 rounded-md bg-white p-3 desktop:flex-row desktop:gap-2 desktop:p-4">
               <img

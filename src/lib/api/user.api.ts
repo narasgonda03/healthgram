@@ -10,6 +10,8 @@ export class UserApi {
 
   async getUserProfile() {
     const response = await this.axios.get('/api/home/user-data');
+    console.log(response.data.data);
+
     return userSchema.parse(response.data.data);
   }
 }
