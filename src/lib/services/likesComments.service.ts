@@ -25,11 +25,11 @@ export class LikesCommentsService {
     onError: LikesCommentsService.handleError,
   }).get();
 
-  static async getLikesComments() {
+  static async getLikesComments(page: number = 1) {
     try {
-      const response = await this.client.get(
-        'api/healthgram/comment-likes/list'
-      );
+      const response = await this.client.get('/api/healthgram/comments/list', {
+        params: { page },
+      });
       return response.data;
     } catch (error) {
       console.error(error);

@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 
 const User: React.FC = () => {
-  const { user } = useAuth();
+  const { data: user, isLoading } = useAuth().user;
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -19,7 +19,7 @@ const User: React.FC = () => {
   const mainAppUrl = env.NEXT_PUBLIC_MAIN_APP_URL;
   const accountUrl = `${mainAppUrl}/account`;
 
-  if (!user) {
+  if (!isLoading && !user) {
     // optional skeleton
     return (
       <div className="flex flex-col items-center">
@@ -37,20 +37,20 @@ const User: React.FC = () => {
           <div
             className={cn(
               'relative size-[50px] rounded-full border-4',
-              user.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
+              user?.isDoctorVerified ? 'border-[#29b3ff]' : 'border-transparent'
             )}
           >
             <UserAvatar
-              id={user.id}
-              firstName={user.firstName}
-              lastName={user.lastName}
-              image={user.displayImageLink}
+              id={user?.id}
+              firstName={user?.firstName}
+              lastName={user?.lastName}
+              image={user?.displayImageLink}
               size="size-full"
               textSize="text-sm"
             />
 
             {/* Verified badge */}
-            {user.isDoctorVerified && (
+            {user?.isDoctorVerified && (
               <div className="absolute bottom-1 right-1 z-10 translate-x-1/2 translate-y-1/2">
                 <img
                   src="https://ik.imagekit.io/g8p2yoxuc/verify.png?updatedAt=1750783407040"
@@ -61,10 +61,8 @@ const User: React.FC = () => {
             )}
           </div>
         </div>
-
-        {/* User name */}
-        <p className="mt-2 text-center text-heading-2-medium text-primary-600">
-          {user.firstName + ' ' + user.lastName}
+        <p className="text-center text-heading-2-medium text-primary-600">
+          {user?.firstName + ' ' + user?.lastName}
         </p>
       </div>
     </Link>

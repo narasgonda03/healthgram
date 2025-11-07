@@ -1,5 +1,6 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import MainContentAndCards from './mainContent';
 import Profile from './profile';
 import SuggestionsList from './Suggestions';
@@ -17,6 +18,14 @@ const HealthGramHomePage = () => {
           </div>
           <div className="hidden h-[407px] w-full rounded-lg opacity-100 lg:sticky lg:top-24 lg:mb-32 lg:block lg:flex-1">
             <SuggestionsList />
+          </div>
+          <div className="fixed bottom-10 right-4 z-50 flex w-full flex-col items-end gap-3">
+            <a
+              href="/create-post"
+              className="flex size-16 items-center justify-center rounded-full bg-primary-500 text-white shadow-lg transition-colors duration-200 ease-linear hover:bg-primary-600 desktop:size-16"
+            >
+              <Plus size={30} className="text-white" />
+            </a>
           </div>
         </div>
       </div>
