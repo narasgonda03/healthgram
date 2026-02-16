@@ -51,12 +51,14 @@ class ApiSdk {
             window.location.href =
               process.env.NODE_ENV === 'production'
                 ? 'https://waitnjoy.com/login'
-                : 'http://localhost:3000/login';
+                : // : 'http://localhost:3000/login'
+                  'https://localhost.com/login';
           else
             return permanentRedirect(
               process.env.NODE_ENV === 'production'
                 ? 'https://waitnjoy.com/login'
-                : 'http://localhost:3000/login'
+                : // : 'http://localhost:3000/login'
+                  'https://localhost.com/login'
             );
         }
         return Promise.reject(err.message);

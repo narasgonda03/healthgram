@@ -1,13 +1,12 @@
 'use client';
 
-import HealthGramHomePage from '@/components/healthgram';
 import React from 'react';
+import HealthGramHomePage from '@/components/healthgram';
 
 export default function Home() {
   return (
-    <div>
+    <main>
       <HealthGramHomePage />
-      {/* <ProfileFeaturesTab /> */}
-    </div>
+    </main>
   );
 }

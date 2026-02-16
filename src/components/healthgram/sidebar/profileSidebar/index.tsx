@@ -55,12 +55,12 @@ const ProfileSidebar: React.FC = () => {
       </div>
 
       <nav className="flex flex-col space-y-4 text-left">
-        <a
+        <Link
           href="/create-post"
-          className="block w-full border-b border-white/30 pb-2 transition hover:text-gray-300"
+          className="border-b border-white/30 pb-2 transition hover:text-gray-300"
         >
           Create Post
-        </a>
+        </Link>
 
         <Link
           href="/user-dashboard"
@@ -68,12 +68,21 @@ const ProfileSidebar: React.FC = () => {
         >
           Profile
         </Link>
-        <a
+
+        {/* NEW LINK ADDED */}
+        <Link
+          href="/activity-tracker"
+          className="border-b border-white/30 pb-2 transition hover:text-gray-300"
+        >
+          Activity Tracker
+        </Link>
+
+        <Link
           href="/notification"
-          className="block w-full border-b border-white/30 pb-2 transition hover:text-gray-300"
+          className="border-b border-white/30 pb-2 transition hover:text-gray-300"
         >
           Notifications
-        </a>
+        </Link>
       </nav>
     </div>
   );
