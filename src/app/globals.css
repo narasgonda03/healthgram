@@ -1,12 +1,16 @@
+/* ⭐ MUST BE FIRST LINE */
+@import "leaflet/dist/leaflet.css";
+
+/* Tailwind */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import "leaflet/dist/leaflet.css";
 
 img {
   font-size: 8px;
 }
 
+/* ================= ROOT THEME ================= */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -28,131 +32,48 @@ img {
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
     --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
+
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
   }
+
   button:focus {
     outline: none;
   }
-}
 
-/* @layer base {
   * {
     @apply border-border;
   }
-} */
 
-body {
-  background-color: #f8f9ff;
-  color: black;
-  font-family: var(--font-inter), sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
 }
 
+/* ================= GLOBAL BODY ================= */
+body {
+  background: #f4f6f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hide scrollbar */
 .hide-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
+/* Remove number input arrows */
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-input[type='number'] {
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
+/* ================= OLD PROJECT STYLES ================= */
 
-/* 
-.text-heading-1 {
-  font-family: Inter;
-  font-size: 1.25rem;
-  font-style: normal;
-  font-weight: 500;
-}
-
-.text-heading-2 {
-  font-family: Inter;
-  font-size: 1rem;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.text-heading-3 {
-  font-family: Inter;
-  font-size: 0.875rem;
-  font-style: normal;
-  font-weight: 500;
-}
-
-.text-description {
-  font-family: Inter;
-  font-size: 0.75rem;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.text-title {
-  font-family: Inter;
-  font-size: 0.5rem;
-  font-style: normal;
-  font-weight: 400;
-} */
-
-.box-shadow {
-  box-shadow: 4px 4px 14px 0px #4d4fb426;
-}
-
-.test {
-  border: 1px solid red;
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-/* Page background */
-body {
-  background: #f4f6f9;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Main card */
 .activity-card {
   width: 360px;
   margin: auto;
@@ -162,7 +83,6 @@ body {
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* Header section */
 .activity-header-gradient {
   padding: 30px;
   text-align: center;
@@ -170,7 +90,6 @@ body {
   color: white;
 }
 
-/* Stats boxes */
 .stat-box-blue,
 .stat-box-emerald {
   border-radius: 10px;
@@ -180,7 +99,6 @@ body {
   border: 1px solid #e2e8f0;
 }
 
-/* Buttons */
 .btn-start,
 .btn-post {
   width: 100%;
@@ -191,32 +109,13 @@ body {
   cursor: pointer;
 }
 
-.btn-start {
-  background: #4f46e5;
-  color: white;
-}
-
-.btn-post {
-  background: #111827;
-  color: white;
-}
-
-.btn-pause,
-.btn-resume,
-.btn-stop {
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
+.btn-start { background: #4f46e5; color: white; }
+.btn-post { background: #111827; color: white; }
 
 .btn-pause { background: #f59e0b; }
 .btn-resume { background: #10b981; }
 .btn-stop { background: #ef4444; }
 
-/* Live tracking dot */
 .pulse-indicator {
   display: flex;
   justify-content: center;

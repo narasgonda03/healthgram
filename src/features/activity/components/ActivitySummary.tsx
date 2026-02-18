@@ -1,50 +1,28 @@
 'use client';
 
 interface Props {
-  distance: number;
-  duration: number;
   steps: number;
-  type: string;
-  onSave: () => void;
-  onCancel: () => void;
+  calories: number;
+  onClose: () => void;
 }
 
-export default function ActivitySummary({
-  distance,
-  duration,
-  steps,
-  type,
-  onSave,
-  onCancel,
-}: Props) {
-  const mins = Math.floor(duration / 60);
-  const secs = duration % 60;
-
+export default function ActivitySummary({ steps, calories, onClose }: Props) {
   return (
-    <div className="activity-card p-8 text-center">
-      <h1 className="mb-6 text-2xl font-bold">Activity Summary</h1>
+    <div className="fixed inset-0 flex items-center justify-center bg-black/60">
+      <div className="w-[320px] rounded-3xl bg-white p-8 text-center">
+        <h1 className="mb-4 text-2xl font-bold">🎉 Congratulations!</h1>
+        <p className="mb-2 text-lg">
+          You walked <b>{steps}</b> steps
+        </p>
+        <p className="mb-6 text-lg">
+          Calories burned 🔥 <b>{calories}</b>
+        </p>
 
-      <div className="space-y-3 text-lg">
-        <p>
-          <b>Activity:</b> {type}
-        </p>
-        <p>
-          <b>Distance:</b> {distance.toFixed(2)} km
-        </p>
-        <p>
-          <b>Duration:</b> {mins}:{secs.toString().padStart(2, '0')}
-        </p>
-        <p>
-          <b>Steps:</b> {steps}
-        </p>
-      </div>
-
-      <div className="mt-8 flex justify-center gap-4">
-        <button onClick={onCancel} className="btn-stop">
-          Discard
-        </button>
-        <button onClick={onSave} className="btn-start">
-          Save Activity
+        <button
+          onClick={onClose}
+          className="rounded-full bg-green-500 px-6 py-3 text-white"
+        >
+          Done
         </button>
       </div>
     </div>

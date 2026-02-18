@@ -52,13 +52,13 @@ class ApiSdk {
               process.env.NODE_ENV === 'production'
                 ? 'https://waitnjoy.com/login'
                 : // : 'http://localhost:3000/login'
-                  'https://localhost.com/login';
+                  'https://10.173.13.155:3000/login';
           else
             return permanentRedirect(
               process.env.NODE_ENV === 'production'
                 ? 'https://waitnjoy.com/login'
                 : // : 'http://localhost:3000/login'
-                  'https://localhost.com/login'
+                  'https://10.173.13.155:3000/login'
             );
         }
         return Promise.reject(err.message);
